@@ -48,7 +48,7 @@ export function AdminToast({ result, onDismiss }: AdminToastProps) {
       <button
         type="button"
         onClick={dismiss}
-        className="text-surface-400 hover:text-accent mt-2 text-xs font-black tracking-widest uppercase"
+        className="text-surface-400 hover:text-accent mt-2 text-xs font-black tracking-widest uppercase transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
       >
         Dismiss
       </button>

@@ -28,3 +28,13 @@ export type AdminProduct = {
 export type AdminProductDetail = AdminProduct & {
   images: AdminProductImage[];
 };
+
+export type AdminProductOption = {
+  id: string;
+  name: string;
+  slug: string;
+  sku: string;
+  priceEgp: number;
+  stock: number;
+  isPublished: boolean;
+};

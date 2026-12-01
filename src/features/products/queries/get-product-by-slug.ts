@@ -6,7 +6,6 @@ import { createPublicClient } from "@/lib/supabase/server";
 
 import { findCategoryRefById } from "@/features/categories/queries/find-category-ref-by-id";
 import { DEFAULT_PRODUCT_IMAGE } from "@/features/products/config/defaults";
-import { DEFAULT_PRODUCT_DETAILS } from "@/features/products/config/detail-defaults";
 import { toProductCard } from "@/features/products/lib/map-product-row";
 import { detailProductRowSchema } from "@/features/products/schemas/listing";
 import { parseProductSpecs } from "@/features/products/schemas/product";
@@ -29,10 +28,6 @@ export async function getProductBySlug(slug: string): Promise<ProductDetailData 
   cacheLife("hours");
 
   const parsedSlug = slugSchema.safeParse(slug);
-  const fallback = parsedSlug.success
-    ? (DEFAULT_PRODUCT_DETAILS.find((item) => item.slug === parsedSlug.data) ?? null)
-    : null;
-
   if (!parsedSlug.success) return null;
 
   try {
@@ -43,14 +38,14 @@ export async function getProductBySlug(slug: string): Promise<ProductDetailData 
       .eq("slug", parsedSlug.data)
       .maybeSingle();
 
-    if (error || !data) return fallback;
+    if (error || !data) return null;
 
     const parsed = detailProductRowSchema.safeParse(data);
-    if (!parsed.success) return fallback;
+    if (!parsed.success) return null;
 
     const row = parsed.data;
     const category = await findCategoryRefById(client, row.category_id);
-    if (!category.available) return fallback;
+    if (!category.available) return null;
 
     const loaded = await loadProductImages(client, [row.id], row.name);
     const images: ProductImageData[] = loaded[row.id]?.length
@@ -65,6 +60,6 @@ export async function getProductBySlug(slug: string): Promise<ProductDetailData 
       images,
     };
   } catch {
-    return fallback;
+    return null;
   }
 }

@@ -1,13 +1,13 @@
 import { ADMIN_PRODUCT_FIELDS as F } from "@/features/products/schemas/admin-product";
 
 export const PRODUCT_INPUT_CLASS =
-  "border-surface-700 bg-surface-900 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent h-11 w-full rounded-md border px-4 text-sm";
+  "border-surface-700 bg-surface-900 text-white focus-visible:outline-none h-11 w-full rounded-md border px-4 text-sm";
 
 export const PRODUCT_CHECKBOX_CLASS =
-  "accent-accent border-surface-600 bg-surface-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent h-4 w-4 rounded";
+  "accent-accent border-surface-600 bg-surface-900 focus-visible:outline-none h-4 w-4 rounded";
 
 export const PRODUCT_CANCEL_CLASS =
-  "border-surface-700 text-surface-300 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent inline-flex h-11 items-center rounded border px-6 text-xs font-black uppercase tracking-[0.12em]";
+  "border-surface-700 text-surface-300 hover:border-accent transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)] hover:text-accent transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)] focus-visible:outline-none inline-flex h-11 items-center rounded border px-6 text-xs font-black uppercase tracking-[0.12em]";
 
 export const PRODUCT_CORE_FIELDS = [
   { key: F.name, id: "product-name", label: "Name" },

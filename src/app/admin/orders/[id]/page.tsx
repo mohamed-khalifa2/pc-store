@@ -36,7 +36,7 @@ export default async function AdminOrderPage({ params }: AdminOrderPageProps) {
           <div className="flex flex-wrap items-center gap-4">
             <Link
               href={ADMIN_ROUTES.orders}
-              className="text-surface-400 hover:text-accent text-xs font-black uppercase"
+              className="text-surface-400 hover:text-accent text-xs font-black uppercase transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
             >
               All orders
             </Link>

@@ -3,16 +3,11 @@ import { Suspense } from "react";
 
 import { ProductDetail } from "@/features/products/components/ProductDetail";
 import { ProductDetailSkeleton } from "@/features/products/components/ProductDetailSkeleton";
-import { DEFAULT_PRODUCT_SLUGS } from "@/features/products/config/detail-defaults";
 import { buildProductMetadata } from "@/features/products/lib/product-metadata";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
 };
-
-export function generateStaticParams() {
-  return DEFAULT_PRODUCT_SLUGS.map((slug) => ({ slug }));
-}
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;

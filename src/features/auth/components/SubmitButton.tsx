@@ -2,7 +2,7 @@
 
 import { useFormStatus } from "react-dom";
 
-import { Button } from "@/components/ui/Button";
+import { LoadingButton } from "@/components/ui/LoadingButton";
 
 type SubmitButtonProps = {
   label: string;
@@ -13,8 +13,14 @@ export function SubmitButton({ label, pendingLabel }: SubmitButtonProps) {
   const { pending } = useFormStatus();
 
   return (
-    <Button type="submit" size="lg" className="w-full" disabled={pending} aria-busy={pending}>
-      {pending ? pendingLabel : label}
-    </Button>
+    <LoadingButton
+      type="submit"
+      size="lg"
+      className="w-full"
+      loading={pending}
+      loadingText={pendingLabel}
+    >
+      {label}
+    </LoadingButton>
   );
 }

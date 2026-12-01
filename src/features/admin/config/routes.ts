@@ -3,7 +3,6 @@ export const ADMIN_ROUTES = {
   banners: "/admin/banners",
   bannerNew: "/admin/banners/new",
   banner: (id: string) => `/admin/banners/${id}`,
-  content: "/admin/content",
   bundles: "/admin/bundles",
   bundleNew: "/admin/bundles/new",
   bundle: (id: string) => `/admin/bundles/${id}`,

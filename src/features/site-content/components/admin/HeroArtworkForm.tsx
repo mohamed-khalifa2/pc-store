@@ -9,7 +9,7 @@ import { FormField } from "@/features/admin/components/FormField";
 import { ImageUploader } from "@/features/admin/components/ImageUploader";
 import { ADMIN_COPY } from "@/features/admin/config/copy";
 import { initialAdminResult, type AdminActionResult } from "@/features/admin/lib/action-result";
-import { HERO_ARTWORK, HERO_IMAGE_PREFIX } from "@/features/scroll-hero/config/hero-artwork";
+import { HERO_IMAGE_PREFIX } from "@/features/scroll-hero/config/hero-artwork";
 import { updateSiteContent } from "@/features/site-content/actions/update-site-content";
 import { SITE_CONTENT_KEYS } from "@/features/site-content/config/keys";
 import type { AdminSiteContentEntry } from "@/features/site-content/types.admin";
@@ -36,14 +36,14 @@ export function HeroArtworkForm({ entries }: HeroArtworkFormProps) {
 
   const storedPath = stringValue(entries, IMAGE_KEY);
   const initialPaths = storedPath?.startsWith(`${HERO_IMAGE_PREFIX}/`) ? [storedPath] : [];
-  const altValue = stringValue(entries, ALT_KEY) ?? HERO_ARTWORK.alt;
+  const altValue = stringValue(entries, ALT_KEY) ?? "";
 
   return (
     <form action={formAction} className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
       <input type="hidden" name="contentKeys" value={CONTENT_KEYS} readOnly />
       <FormField
         label="Hero artwork"
-        hint="Use a transparent PNG. The default artwork stays live until you upload a replacement."
+        hint="Upload a transparent PNG or WebP. The storefront hero stays empty until artwork is uploaded here."
         error={state.fieldErrors[IMAGE_KEY]?.[0]}
       >
         <ImageUploader
@@ -52,11 +52,9 @@ export function HeroArtworkForm({ entries }: HeroArtworkFormProps) {
           bucket={STORAGE_BUCKETS.siteAssets}
           prefix={HERO_IMAGE_PREFIX}
           initialPaths={initialPaths}
-          fallback={HERO_ARTWORK.src}
           fit="contain"
         />
       </FormField>
-      <input type="hidden" name={`value.${IMAGE_KEY}`} value={HERO_ARTWORK.src} readOnly />
       <FormField
         label="Image description"
         hint="Describe the artwork for screen readers."

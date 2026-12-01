@@ -71,7 +71,7 @@ function SortButton({
       aria-label={label}
       onClick={onClick}
       className={cn(
-        "border-surface-700 text-surface-300 hover:border-accent hover:text-accent",
+        "border-surface-700 text-surface-300 hover:border-accent hover:text-accent transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]",
         "flex h-8 w-8 items-center justify-center rounded border text-sm",
       )}
     >

@@ -33,7 +33,7 @@ export function ParallaxBanner({
 
   return (
     <div ref={rootRef} className={cn("bg-black-900 relative overflow-hidden", className)}>
-      <div ref={imageRef} className="absolute inset-x-0 -inset-y-12">
+      <div ref={imageRef} className="bg-surface-800 absolute inset-x-0 -inset-y-12">
         <Image
           src={banner.imageUrl}
           alt=""
@@ -42,7 +42,10 @@ export function ParallaxBanner({
           placeholder="blur"
           blurDataURL={BLUR_PLACEHOLDER}
           unoptimized={isRemoteUrl(banner.imageUrl)}
-          className="hidden object-cover sm:block"
+          className="hidden object-cover opacity-0 transition-opacity duration-[var(--duration-normal)] data-[loaded=true]:opacity-100 motion-reduce:transition-none sm:block"
+          onLoad={(event) => {
+            event.currentTarget.dataset.loaded = "true";
+          }}
         />
         <Image
           src={banner.mobileImageUrl ?? banner.imageUrl}
@@ -52,7 +55,10 @@ export function ParallaxBanner({
           placeholder="blur"
           blurDataURL={BLUR_PLACEHOLDER}
           unoptimized={isRemoteUrl(banner.mobileImageUrl ?? banner.imageUrl)}
-          className="object-cover sm:hidden"
+          className="object-cover opacity-0 transition-opacity duration-[var(--duration-normal)] data-[loaded=true]:opacity-100 motion-reduce:transition-none sm:hidden"
+          onLoad={(event) => {
+            event.currentTarget.dataset.loaded = "true";
+          }}
         />
       </div>
       <div

@@ -23,7 +23,7 @@ export function CartLineItem({ line }: CartLineItemProps) {
 
   return (
     <li className="border-surface-800 flex gap-4 border-b py-5 first:pt-0 last:border-b-0 last:pb-0">
-      <div className="bg-black-900 size-20 shrink-0 overflow-hidden rounded-lg">
+      <div className="bg-surface-800 size-20 shrink-0 overflow-hidden rounded-lg">
         <Image
           src={line.imageUrl}
           alt={line.name}
@@ -33,7 +33,10 @@ export function CartLineItem({ line }: CartLineItemProps) {
           placeholder="blur"
           blurDataURL={BLUR_PLACEHOLDER}
           unoptimized={isRemoteUrl(line.imageUrl)}
-          className="size-20 object-cover"
+          className="size-20 object-cover opacity-0 transition-opacity duration-[var(--duration-normal)] data-[loaded=true]:opacity-100 motion-reduce:transition-none"
+          onLoad={(event) => {
+            event.currentTarget.dataset.loaded = "true";
+          }}
         />
       </div>
 

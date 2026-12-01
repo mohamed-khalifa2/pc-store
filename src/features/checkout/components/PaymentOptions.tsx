@@ -16,7 +16,9 @@ export function PaymentOptions({ error }: { error?: string }) {
             key={option.id}
             htmlFor={option.id}
             className={`border-surface-700 bg-surface-900 flex cursor-pointer items-start gap-4 rounded-md border p-4 ${
-              option.available ? "hover:border-accent" : "cursor-not-allowed opacity-50"
+              option.available
+                ? "hover:border-accent transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
+                : "cursor-not-allowed opacity-50"
             }`}
           >
             <input

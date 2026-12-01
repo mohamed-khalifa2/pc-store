@@ -18,7 +18,7 @@ export function AdminPagination({ page, pageCount, hrefFor }: AdminPaginationPro
         {page > 1 ? (
           <Link
             href={hrefFor(page - 1)}
-            className="border-surface-700 text-surface-300 hover:border-accent hover:text-accent rounded border px-4 py-2 text-xs font-bold uppercase"
+            className="border-surface-700 text-surface-300 hover:border-accent hover:text-accent rounded border px-4 py-2 text-xs font-bold uppercase transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
           >
             Previous
           </Link>
@@ -26,7 +26,7 @@ export function AdminPagination({ page, pageCount, hrefFor }: AdminPaginationPro
         {page < pageCount ? (
           <Link
             href={hrefFor(page + 1)}
-            className="border-surface-700 text-surface-300 hover:border-accent hover:text-accent rounded border px-4 py-2 text-xs font-bold uppercase"
+            className="border-surface-700 text-surface-300 hover:border-accent hover:text-accent rounded border px-4 py-2 text-xs font-bold uppercase transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
           >
             Next
           </Link>

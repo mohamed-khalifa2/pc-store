@@ -2,50 +2,33 @@ import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
 import { Section } from "@/components/ui/Section";
 
-import { DEFAULT_TRUST_POINTS } from "@/features/home/config/brand-items";
+import { HOME_LAYOUT } from "@/features/home/config/layout";
 import { WHY_US_ICONS } from "@/features/home/config/why-us-icons";
-import type { HomeSection } from "@/features/home/types";
 
-type WhyUsSectionProps = {
-  section: HomeSection;
-};
-
-export function WhyUsSection({ section }: WhyUsSectionProps) {
-  const rawPoints = section.body.points;
-  const points = Array.isArray(rawPoints)
-    ? rawPoints.filter((point): point is string => typeof point === "string")
-    : [...DEFAULT_TRUST_POINTS];
-  const badges = points.length > 0 ? points : [...DEFAULT_TRUST_POINTS];
-
+export function WhyUsSection() {
   return (
     <Section className="border-surface-800 border-b">
       <Container className="space-y-10">
         <div className="space-y-3">
-          <Heading level={2}>{section.title ?? "Why PC//STORE"}</Heading>
-          {section.subtitle && <p className="text-surface-400 text-lg">{section.subtitle}</p>}
+          <Heading level={2}>{HOME_LAYOUT.whyUs.title}</Heading>
+          <p className="text-surface-400 text-lg">{HOME_LAYOUT.whyUs.subtitle}</p>
         </div>
-        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {badges.map((point, index) => {
-            const Icon = WHY_US_ICONS[index % WHY_US_ICONS.length]!;
-
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {HOME_LAYOUT.whyUs.points.map((point, index) => {
+            const Icon = WHY_US_ICONS[index % WHY_US_ICONS.length];
             return (
-              <li
-                key={`${point}-${index}`}
-                className="rounded-card border-surface-800 bg-surface-900/60 hover:border-accent-strong border p-6 transition-colors"
+              <div
+                key={point}
+                className="border-surface-800 bg-surface-900/50 rounded-card flex flex-col items-center space-y-5 border p-7 text-center"
               >
-                <div className="flex items-start justify-between">
-                  <span className="bg-accent/10 text-accent grid size-11 place-items-center rounded-xl">
-                    <Icon className="size-5" />
-                  </span>
-                  <span className="text-surface-400 font-mono text-xs font-black tracking-[0.2em]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+                <div className="bg-accent/10 text-accent ring-accent/15 grid size-14 place-items-center rounded-2xl ring-1">
+                  <Icon className="size-7" aria-hidden="true" />
                 </div>
-                <h3 className="mt-5 text-lg font-black text-white">{point}</h3>
-              </li>
+                <p className="text-lg font-black tracking-tight text-white sm:text-xl">{point}</p>
+              </div>
             );
           })}
-        </ol>
+        </div>
       </Container>
     </Section>
   );

@@ -9,7 +9,7 @@ import { ADMIN_PRODUCT_FIELDS, ADMIN_SPECS_MAX } from "@/features/products/schem
 export type AdminSpecFormRow = { key: string; value: string };
 
 const CELL_INPUT =
-  "border-surface-700 bg-surface-900 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent h-10 w-full rounded-md border px-3 text-sm";
+  "border-surface-700 bg-surface-900 text-white focus-visible:outline-none h-10 w-full rounded-md border px-3 text-sm";
 
 type SpecsEditorProps = {
   initialSpecs: readonly AdminSpecFormRow[];

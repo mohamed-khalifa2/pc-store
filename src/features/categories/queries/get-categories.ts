@@ -5,7 +5,7 @@ import { CACHE_TAGS, STORAGE_BUCKETS } from "@/lib/constants";
 import { resolveAssetUrl } from "@/lib/format/asset-url";
 import { createPublicClient } from "@/lib/supabase/server";
 
-import { DEFAULT_CATEGORIES } from "@/features/categories/config/defaults";
+import { CATEGORY_FALLBACK_IMAGE } from "@/features/categories/config/images";
 import { categoryRowSchema } from "@/features/categories/schemas/category";
 import type { CategoryCardData } from "@/features/categories/types";
 
@@ -16,8 +16,6 @@ export async function getCategories(): Promise<CategoryCardData[]> {
   cacheTag(CACHE_TAGS.categories);
   cacheLife("hours");
 
-  const defaults = DEFAULT_CATEGORIES.map((category) => ({ ...category }));
-
   try {
     const client = createPublicClient();
     const { data, error } = await client
@@ -26,12 +24,12 @@ export async function getCategories(): Promise<CategoryCardData[]> {
       .eq("is_published", true)
       .order("sort_order", { ascending: true });
 
-    if (error) return defaults;
+    if (error) return [];
 
     const parsed = z.array(categoryRowSchema).safeParse(data ?? []);
-    if (!parsed.success || parsed.data.length === 0) return defaults;
+    if (!parsed.success) return [];
 
-    return parsed.data.map((row, index) => ({
+    return parsed.data.map((row) => ({
       id: row.id,
       name: row.name,
       slug: row.slug,
@@ -39,10 +37,10 @@ export async function getCategories(): Promise<CategoryCardData[]> {
       imageUrl: resolveAssetUrl(
         row.image_path,
         STORAGE_BUCKETS.siteAssets,
-        defaults[index % defaults.length].imageUrl,
+        CATEGORY_FALLBACK_IMAGE,
       ),
     }));
   } catch {
-    return defaults;
+    return [];
   }
 }

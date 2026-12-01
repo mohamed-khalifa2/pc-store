@@ -40,7 +40,7 @@ export function BannerTable({ banners }: { banners: readonly AdminBanner[] }) {
         <div>
           <Link
             href={ADMIN_ROUTES.banner(banner.id)}
-            className="hover:text-accent font-bold text-white"
+            className="hover:text-accent font-bold text-white transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
           >
             {banner.name}
           </Link>

@@ -6,7 +6,6 @@ import { resolveAssetUrl } from "@/lib/format/asset-url";
 import { safeHref } from "@/lib/format/safe-href";
 import { createPublicClient } from "@/lib/supabase/server";
 
-import { DEFAULT_BANNERS } from "@/features/banners/config/defaults";
 import { BANNER_PLACEMENTS } from "@/features/banners/config/placements";
 import { BANNER_VARIANTS } from "@/features/banners/config/variants";
 import { bannerRowSchema } from "@/features/banners/schemas/banner";
@@ -23,14 +22,15 @@ export async function getActiveBanners(
     const supabase = createPublicClient();
     const { data, error } = await supabase.from("banners").select("*").eq("is_active", true);
 
-    if (error) return [...DEFAULT_BANNERS];
+    if (error) return [];
 
     const parsed = z.array(bannerRowSchema).safeParse(data ?? []);
-    const rows = parsed.success ? parsed.data.filter((row) => row.placement === placement) : [];
-    if (rows.length === 0) return [...DEFAULT_BANNERS];
+    if (!parsed.success) return [];
+
+    const rows = parsed.data.filter((row) => row.placement === placement);
 
     return rows.map((row, index) => {
-      const fallback = DEFAULT_BANNERS[index % DEFAULT_BANNERS.length]!;
+      const imageUrl = resolveAssetUrl(row.image_path, STORAGE_BUCKETS.banners, "");
       return {
         id: row.id,
         name: row.name,
@@ -38,16 +38,16 @@ export async function getActiveBanners(
         subheadline: row.subheadline,
         ctaLabel: row.cta_label,
         ctaHref: safeHref(row.cta_href, ROUTES.products),
-        imageUrl: resolveAssetUrl(row.image_path, STORAGE_BUCKETS.banners, fallback.imageUrl),
+        imageUrl,
         mobileImageUrl: resolveAssetUrl(
           row.mobile_image_path ?? row.image_path,
           STORAGE_BUCKETS.banners,
-          fallback.mobileImageUrl,
+          imageUrl,
         ),
         variant: BANNER_VARIANTS[index % BANNER_VARIANTS.length]!,
       };
     });
   } catch {
-    return [...DEFAULT_BANNERS];
+    return [];
   }
 }

@@ -1,5 +1,7 @@
 import type { RefObject } from "react";
 
+import { cn } from "@/lib/utils/cn";
+
 import { HeroArtwork } from "@/features/scroll-hero/components/HeroArtwork";
 import { HeroCopy } from "@/features/scroll-hero/components/HeroCopy";
 import { HeroFeatureIcons } from "@/features/scroll-hero/components/HeroFeatureIcons";
@@ -14,7 +16,8 @@ type HeroHeaderProps = {
   imageRef?: RefObject<HTMLDivElement | null>;
   glowRef?: RefObject<HTMLDivElement | null>;
   copyRef?: RefObject<HTMLDivElement | null>;
-  interactive?: boolean;
+  imageLoaded?: boolean;
+  onImageLoad?: () => void;
 };
 
 export function HeroHeader({
@@ -26,10 +29,13 @@ export function HeroHeader({
   imageRef,
   glowRef,
   copyRef,
-  interactive = false,
+  imageLoaded = false,
+  onImageLoad,
 }: HeroHeaderProps) {
+  const hasArtwork = Boolean(imageSrc);
+
   return (
-    <div className="relative isolate flex min-h-[calc(100svh-5rem)] flex-col overflow-hidden">
+    <div className="relative isolate flex h-dvh min-h-dvh flex-col overflow-hidden">
       <div
         ref={glowRef}
         aria-hidden="true"
@@ -40,18 +46,27 @@ export function HeroHeader({
         className="from-black-950 via-black-900 to-black-950 pointer-events-none absolute inset-0 bg-gradient-to-br opacity-80"
       />
 
-      <div className="max-w-container-store relative mx-auto grid min-h-0 flex-1 items-center gap-10 px-5 py-12 sm:gap-12 sm:px-8 sm:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-12 lg:py-12">
-        <div ref={copyRef} className="order-2 lg:order-1">
+      <div
+        className={cn(
+          "max-w-container-store relative mx-auto grid min-h-0 flex-1 items-center gap-10 px-5 py-12 sm:gap-12 sm:px-8 sm:py-16 lg:gap-16 lg:px-12 lg:py-12",
+          hasArtwork && "lg:grid-cols-[0.9fr_1.1fr]",
+        )}
+      >
+        <div ref={copyRef} className={cn(hasArtwork && "order-2 lg:order-1")}>
           <HeroCopy title={title} subtitle={subtitle} steps={steps} />
         </div>
-        <div className="order-1 lg:order-2">
-          <HeroArtwork
-            src={imageSrc}
-            alt={imageAlt}
-            imageRef={imageRef}
-            interactive={interactive}
-          />
-        </div>
+        {imageSrc ? (
+          <div className="order-1 lg:order-2">
+            <div
+              className={cn(
+                "transition-opacity duration-[var(--duration-normal)]",
+                !imageLoaded && "opacity-0",
+              )}
+            >
+              <HeroArtwork src={imageSrc} alt={imageAlt} imageRef={imageRef} onLoad={onImageLoad} />
+            </div>
+          </div>
+        ) : null}
       </div>
 
       <HeroFeatureIcons />

@@ -5,6 +5,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { STORAGE_BUCKETS } from "@/lib/constants";
 import type { Database } from "@/lib/supabase/types";
 
+import { sanitizeImageFile } from "@/features/admin/lib/sanitize-image";
+
 import {
   adminFailure,
   adminSuccess,
@@ -64,9 +66,15 @@ export async function uploadImage(
     return adminFailure<string>(ADMIN_UPLOAD_ERRORS.tooLarge);
   }
 
-  const path = storagePath(prefix, file);
-  const { error } = await client.storage.from(bucket).upload(path, file, {
-    contentType: file.type,
+  const sanitized = await sanitizeImageFile(file);
+  if (!sanitized.ok) return adminFailure<string>(sanitized.error ?? ADMIN_UPLOAD_ERRORS.failed);
+
+  const safeFile = sanitized.data;
+  if (!safeFile) return adminFailure<string>(ADMIN_UPLOAD_ERRORS.failed);
+
+  const path = storagePath(prefix, safeFile);
+  const { error } = await client.storage.from(bucket).upload(path, safeFile, {
+    contentType: safeFile.type,
     cacheControl: "3600",
     upsert: false,
   });

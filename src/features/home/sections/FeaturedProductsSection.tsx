@@ -4,16 +4,13 @@ import { LinkButton } from "@/components/ui/LinkButton";
 import { Section } from "@/components/ui/Section";
 import { ROUTES } from "@/lib/constants";
 
-import type { HomeSection } from "@/features/home/types";
-import type { ProductCardData } from "@/features/products/types";
+import { HOME_LAYOUT } from "@/features/home/config/layout";
 import { ProductCard } from "@/features/products/components/ProductCard";
+import type { ProductCardData } from "@/features/products/types";
 
-type FeaturedProductsSectionProps = {
-  section: HomeSection;
-  products: ProductCardData[];
-};
+type FeaturedProductsSectionProps = { products: ProductCardData[] };
 
-export function FeaturedProductsSection({ section, products }: FeaturedProductsSectionProps) {
+export function FeaturedProductsSection({ products }: FeaturedProductsSectionProps) {
   if (products.length === 0) return null;
 
   return (
@@ -21,8 +18,8 @@ export function FeaturedProductsSection({ section, products }: FeaturedProductsS
       <Container className="space-y-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="space-y-3">
-            <Heading level={2}>{section.title ?? "Featured products"}</Heading>
-            {section.subtitle && <p className="text-surface-400 text-lg">{section.subtitle}</p>}
+            <Heading level={2}>{HOME_LAYOUT.featuredProducts.title}</Heading>
+            <p className="text-surface-400 text-lg">{HOME_LAYOUT.featuredProducts.subtitle}</p>
           </div>
           <LinkButton href={ROUTES.products} variant="secondary">
             View all

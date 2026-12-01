@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { Button } from "@/components/ui/Button";
+import { LoadingButton } from "@/components/ui/LoadingButton";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { CART_MAX_QUANTITY } from "@/lib/constants";
 
@@ -18,9 +18,13 @@ export function AddToCartButton({ productId, stock }: AddToCartButtonProps) {
   const addItem = useCartStore((state) => state.addItem);
   const [quantity, setQuantity] = useState(1);
 
-  if (stock <= 0) return <Button disabled>{PRODUCT_COPY.outOfStock}</Button>;
+  if (stock <= 0) return <LoadingButton disabled>{PRODUCT_COPY.outOfStock}</LoadingButton>;
 
   const max = Math.min(stock, CART_MAX_QUANTITY);
+
+  function handleAdd() {
+    addItem(productId, quantity);
+  }
 
   return (
     <div className="flex flex-wrap items-center gap-3">
@@ -32,9 +36,9 @@ export function AddToCartButton({ productId, stock }: AddToCartButtonProps) {
         increaseLabel={PRODUCT_COPY.increaseQuantity}
         onChange={setQuantity}
       />
-      <Button type="button" onClick={() => addItem(productId, quantity)}>
+      <LoadingButton type="button" className="min-w-40" onClick={handleAdd}>
         {PRODUCT_COPY.addToCart}
-      </Button>
+      </LoadingButton>
     </div>
   );
 }

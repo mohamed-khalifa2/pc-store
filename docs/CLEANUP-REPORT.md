@@ -63,12 +63,12 @@ The following items have zero references across the entire codebase (no imports,
 
 ### 2.1 Unused Files (4 files)
 
-| Path                                              | Why Unused                                                                                                                                                                                                                                 | Evidence                                                                                                                                 |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/features/admin/components/AdminOverview.tsx` | Legacy placeholder overview component from early Phase 1. The real `/admin` page uses `OverviewStats` and `RecentOrdersTable` with `getAdminOverview()`.                                                                                   | `git grep AdminOverview` returns only its own declaration in `AdminOverview.tsx`. Knip reports as unused file. Zero JSX references.      |
-| `src/features/categories/queries/index.ts`        | Barrel re-export file. All modules import query functions directly from specific files (e.g. `@/features/categories/queries/get-categories`). [AGENTS.md](file:///c:/projects/pc-store/AGENTS.md) explicitly prohibits barrel-file cycles. | `git grep 'from "@/features/categories/queries"'` returns zero references. Knip reports unused file.                                     |
-| `src/features/products/queries/index.ts`          | Barrel re-export file. All callers import directly from individual query files (e.g. `@/features/products/queries/get-products`).                                                                                                          | `git grep 'from "@/features/products/queries"'` returns zero references. Knip reports unused file.                                       |
-| `src/features/home/config/highlights.ts`          | Phase 1 static constants (`HOME_BADGE_LABEL`, `HOME_HIGHLIGHTS`). Home page sections now derive dynamically from `home_sections` database table and `site_content`.                                                                        | `git grep "HOME_HIGHLIGHTS"` and `git grep "HOME_BADGE_LABEL"` return zero references outside `highlights.ts`. Knip reports unused file. |
+| Path                                              | Why Unused                                                                                                                                                                                                                                | Evidence                                                                                                                                 |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/features/admin/components/AdminOverview.tsx` | Legacy placeholder overview component from early Phase 1. The real `/admin` page uses `OverviewStats` and `RecentOrdersTable` with `getAdminOverview()`.                                                                                  | `git grep AdminOverview` returns only its own declaration in `AdminOverview.tsx`. Knip reports as unused file. Zero JSX references.      |
+| `src/features/categories/queries/index.ts`        | Barrel re-export file. All modules import query functions directly from specific files (e.g. `@/features/categories/queries/get-categories`). [AGENTS.md](file:///c:/projects/phantom/AGENTS.md) explicitly prohibits barrel-file cycles. | `git grep 'from "@/features/categories/queries"'` returns zero references. Knip reports unused file.                                     |
+| `src/features/products/queries/index.ts`          | Barrel re-export file. All callers import directly from individual query files (e.g. `@/features/products/queries/get-products`).                                                                                                         | `git grep 'from "@/features/products/queries"'` returns zero references. Knip reports unused file.                                       |
+| `src/features/home/config/highlights.ts`          | Phase 1 static constants (`HOME_BADGE_LABEL`, `HOME_HIGHLIGHTS`). Home page sections now derive dynamically from `home_sections` database table and `site_content`.                                                                       | `git grep "HOME_HIGHLIGHTS"` and `git grep "HOME_BADGE_LABEL"` return zero references outside `highlights.ts`. Knip reports unused file. |
 
 ### 2.2 Unused Public Template Assets (5 files)
 
@@ -140,13 +140,13 @@ The following items appear unused by static analysis tools, but may serve archit
    - _Status_: Flagged by Knip as an unused file.
    - _Context_: Implements `createClient()` using `@supabase/ssr` `createBrowserClient<Database>`.
    - _Why it's unused now_: All current queries, mutations, and session reads execute server-side via Server Components, Server Actions (`server.ts`), and proxy (`proxy-session.ts`).
-   - _Indirect value_: [AGENTS.md](file:///c:/projects/pc-store/AGENTS.md) explicitly lists `lib/supabase/(client.ts, server.ts, proxy-session.ts, admin.ts, types.ts)` in the required folder structure. If browser subscriptions (e.g. Supabase Realtime for order tracking) are added, this is the standard client.
+   - _Indirect value_: [AGENTS.md](file:///c:/projects/phantom/AGENTS.md) explicitly lists `lib/supabase/(client.ts, server.ts, proxy-session.ts, admin.ts, types.ts)` in the required folder structure. If browser subscriptions (e.g. Supabase Realtime for order tracking) are added, this is the standard client.
    - _Recommendation_: **KEEP** or confirm removal.
 2. **`react-hook-form` in `package.json:32`**:
    - _Status_: Flagged by Knip and Depcheck as an unused dependency.
    - _Context_: Installed during Phase 1 (`react-hook-form 7.92.0`).
    - _Why it's unused now_: In Phases 3, 5, and 6, forms were built with native React 19 `useActionState` and Server Actions directly with Zod validation.
-   - _Indirect value_: [AGENTS.md](file:///c:/projects/pc-store/AGENTS.md) states: _"Validation: Zod. Forms: React Hook Form where needed"_.
+   - _Indirect value_: [AGENTS.md](file:///c:/projects/phantom/AGENTS.md) states: _"Validation: Zod. Forms: React Hook Form where needed"_.
    - _Recommendation_: Confirm whether to uninstall `react-hook-form` to trim `node_modules` or keep for complex client-side forms.
 3. **Redundant `.gitkeep` files in populated directories**:
    - _Status_: 50+ `.gitkeep` files exist in directories that now contain `.ts` / `.tsx` files (e.g. `src/features/auth/actions/.gitkeep`).
@@ -256,7 +256,7 @@ All remaining TODO comments represent documented stubs for future external integ
 
 ## 7. Files Over 150 Lines That Should Be Split
 
-_[AGENTS.md](file:///c:/projects/pc-store/AGENTS.md) architectural rule: "NO GOD FILES. Max ~150 lines per file, one responsibility per file, one component per file. If a file grows past that, split it."_
+_[AGENTS.md](file:///c:/projects/phantom/AGENTS.md) architectural rule: "NO GOD FILES. Max ~150 lines per file, one responsibility per file, one component per file. If a file grows past that, split it."_
 
 While ESLint currently passes because `max-lines` is configured with `skipBlankLines: true, skipComments: true`, the following files exceed 150 total physical lines and should be refactored into smaller, focused single-responsibility files:
 

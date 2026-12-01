@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
+import { HomeHeroSkeleton } from "@/features/home/components/HomeHeroSkeleton";
 import { HeroHeader } from "@/features/scroll-hero/components/HeroHeader";
 import { SmoothScrollProvider } from "@/features/scroll-hero/components/SmoothScrollProvider";
 import { HERO_STEPS, type HeroStep } from "@/features/scroll-hero/config/steps";
@@ -25,6 +26,7 @@ export function ScrollHero({
   steps = HERO_STEPS,
 }: ScrollHeroProps) {
   const reducedMotion = usePrefersReducedMotion();
+  const [imageLoaded, setImageLoaded] = useState(!imageSrc);
   const rootRef = useRef<HTMLElement | null>(null);
   const imageRef = useRef<HTMLDivElement | null>(null);
   const glowRef = useRef<HTMLDivElement | null>(null);
@@ -35,23 +37,29 @@ export function ScrollHero({
     imageRef,
     glowRef,
     copyRef,
-    enabled: !reducedMotion,
+    enabled: !reducedMotion && imageLoaded,
   });
+
+  const showSkeleton = Boolean(imageSrc) && !imageLoaded;
 
   return (
     <section ref={rootRef} aria-label="Featured PC build" className="relative isolate">
       <SmoothScrollProvider />
-      <HeroHeader
-        title={title}
-        subtitle={subtitle}
-        imageSrc={imageSrc}
-        imageAlt={imageAlt}
-        steps={steps}
-        imageRef={imageRef}
-        glowRef={glowRef}
-        copyRef={copyRef}
-        interactive={!reducedMotion}
-      />
+      {showSkeleton ? <HomeHeroSkeleton /> : null}
+      <div className={showSkeleton ? "hidden" : undefined}>
+        <HeroHeader
+          title={title}
+          subtitle={subtitle}
+          imageSrc={imageSrc}
+          imageAlt={imageAlt}
+          steps={steps}
+          imageRef={imageRef}
+          glowRef={glowRef}
+          copyRef={copyRef}
+          imageLoaded={imageLoaded}
+          onImageLoad={() => setImageLoaded(true)}
+        />
+      </div>
     </section>
   );
 }

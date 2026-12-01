@@ -7,11 +7,12 @@ export const PRIMARY_NAV_ITEMS = [
 ] as const;
 
 export const FOOTER_NAV_ITEMS = [
-  { label: "Products", href: ROUTES.products },
-  { label: "Bundles", href: ROUTES.bundles },
-  { label: "Categories", href: ROUTES.categories },
-  { label: "Orders", href: ROUTES.orders },
-  { label: "About", href: ROUTES.about },
-  { label: "Terms & policies", href: ROUTES.terms },
-  { label: "Login", href: ROUTES.login },
+  { label: "Home", href: ROUTES.home },
+  { label: "About us", href: ROUTES.about },
+] as const;
+
+export const FOOTER_POLICY_ITEMS = [
+  { label: "About us", href: ROUTES.about },
+  { label: "Refund policy", href: ROUTES.refundPolicy },
+  { label: "Terms and conditions", href: ROUTES.terms },
 ] as const;

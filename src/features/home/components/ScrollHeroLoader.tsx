@@ -2,12 +2,12 @@
 
 import dynamic from "next/dynamic";
 
+import { HomeHeroSkeleton } from "@/features/home/components/HomeHeroSkeleton";
 import { HERO_STEPS, type HeroStep } from "@/features/scroll-hero/config/steps";
-import { HeroHeader } from "@/features/scroll-hero/components/HeroHeader";
 
 const ScrollHero = dynamic(
   () => import("@/features/scroll-hero/components/ScrollHero").then((module) => module.ScrollHero),
-  { ssr: false, loading: () => <HeroHeader /> },
+  { ssr: false, loading: () => <HomeHeroSkeleton /> },
 );
 
 type ScrollHeroLoaderProps = {

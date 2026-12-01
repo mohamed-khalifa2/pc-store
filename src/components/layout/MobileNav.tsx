@@ -9,6 +9,8 @@ import { CloseIcon } from "@/components/ui/icons/CloseIcon";
 import { MenuIcon } from "@/components/ui/icons/MenuIcon";
 import { NAV_LABELS } from "@/lib/constants";
 
+import { HeaderSearch } from "@/components/layout/HeaderSearch";
+
 export function MobileNav() {
   const [isOpen, setIsOpen] = useState(false);
   const panelId = useId();
@@ -29,16 +31,24 @@ export function MobileNav() {
       <nav
         id={panelId}
         aria-label={NAV_LABELS.mobile}
-        hidden={!isOpen}
-        className="border-surface-800 bg-black-950/95 absolute inset-x-0 top-20 border-b px-5 py-6 shadow-2xl shadow-black backdrop-blur-xl sm:px-8"
+        aria-hidden={!isOpen}
+        className={`border-surface-800 bg-black-950/95 absolute inset-x-0 top-20 border-b px-5 py-6 shadow-2xl shadow-black backdrop-blur-xl transition-[opacity,transform,visibility] duration-[var(--duration-normal)] ease-[var(--ease-out-expo)] sm:px-8 ${
+          isOpen
+            ? "visible translate-y-0 opacity-100"
+            : "pointer-events-none invisible -translate-y-2 opacity-0"
+        }`}
       >
+        <div className="mb-5 lg:hidden">
+          <HeaderSearch onSubmit={() => setIsOpen(false)} />
+        </div>
         <ul className="flex flex-col">
           {PRIMARY_NAV_ITEMS.map((item) => (
             <li key={item.href} className="border-surface-800 border-b last:border-b-0">
               <Link
                 href={item.href}
-                className="hover:text-accent block py-3 text-base font-black tracking-[0.12em] text-white uppercase transition-colors"
+                className="text-surface-200 hover:text-accent block py-3 text-base font-black tracking-[0.12em] uppercase transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
                 onClick={() => setIsOpen(false)}
+                tabIndex={isOpen ? 0 : -1}
               >
                 {item.label}
               </Link>

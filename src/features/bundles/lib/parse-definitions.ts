@@ -1,7 +1,4 @@
-import {
-  DEFAULT_BUNDLE_DEFINITIONS,
-  type BundleDefinition,
-} from "@/features/bundles/config/bundles";
+import type { BundleDefinition } from "@/features/bundles/config/bundles";
 import { bundleDefinitionsSchema } from "@/features/bundles/schemas/bundle";
 
 export function parseBundleDefinitions(value: unknown): BundleDefinition[] {
@@ -11,10 +8,10 @@ export function parseBundleDefinitions(value: unknown): BundleDefinition[] {
     try {
       candidate = JSON.parse(value);
     } catch {
-      return [...DEFAULT_BUNDLE_DEFINITIONS];
+      return [];
     }
   }
 
   const parsed = bundleDefinitionsSchema.safeParse(candidate);
-  return parsed.success ? [...parsed.data] : [...DEFAULT_BUNDLE_DEFINITIONS];
+  return parsed.success ? [...parsed.data] : [];
 }

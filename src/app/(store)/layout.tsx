@@ -6,9 +6,9 @@ import { CartDrawer } from "@/features/cart/components/CartDrawer";
 
 export default function StoreLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-dvh flex-col">
       <Header />
-      <main className="flex-1">{children}</main>
+      <main className="min-h-0 flex-1">{children}</main>
       <Footer />
       <CartDrawer />
     </div>

@@ -11,7 +11,7 @@ import { buildPageNumbers } from "@/features/products/lib/pagination";
 import type { ProductFilters } from "@/features/products/schemas/filters";
 
 const LINK_CLASS =
-  "border-surface-700 text-surface-400 hover:border-accent hover:text-accent inline-flex size-10 items-center justify-center rounded-md border text-sm font-black transition-colors duration-[var(--duration-normal)]";
+  "border-surface-700 text-surface-400 hover:border-accent transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)] hover:text-accent transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)] inline-flex size-10 items-center justify-center rounded-md border text-sm font-black transition-colors duration-[var(--duration-normal)]";
 
 type ProductPaginationProps = {
   filters: ProductFilters;

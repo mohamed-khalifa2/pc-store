@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-black-950: #050505;
-  --color-black-900: #0a0a0a;
-  --color-black-850: #0f0f0f;
-  --color-surface-900: #141414;
-  --color-surface-800: #1c1c1c;
-  --color-surface-700: #2a2a2a;
-  --color-surface-500: #737373;
-  --color-surface-400: #a3a3a3;
-  --color-surface-300: #c2c2c2;
-  --color-surface-200: #d4d4d4;
+  --color-black-950: #070a08;
+  --color-black-900: #0d1210;
+  --color-black-850: #121815;
+  --color-surface-900: #161d19;
+  --color-surface-800: #1d2621;
+  --color-surface-700: #2b3630;
+  --color-surface-500: #77827b;
+  --color-surface-400: #a6b0aa;
+  --color-surface-300: #c4ccc7;
+  --color-surface-200: #d8ddd9;
   --color-accent: #b8ff2e;
   --color-accent-strong: #7fd400;
   --color-accent-soft: #d4ff7a;
+  --color-highlight: #c9b37a;
   --color-danger: #ff6b6b;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
@@ -22,10 +23,11 @@
   --spacing-section: 6rem;
   --container-store: 84rem;
   --radius-card: 1rem;
-  --shadow-card-hover: 0 18px 50px -28px var(--color-accent);
+  --shadow-card-hover: 0 18px 50px -28px rgb(184 255 46 / 0.22);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --duration-normal: 200ms;
+  --duration-normal: 450ms;
+  --duration-slow: 700ms;
   --animate-marquee: marquee 28s linear infinite;
   --animate-hero-float: hero-float 7s ease-in-out infinite;
   --animate-hero-glow: hero-glow 11s ease-in-out infinite;
@@ -86,12 +88,27 @@
     color-scheme: dark;
   }
 
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
   html {
     scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-black-950 font-sans text-white antialiased;
+    @apply font-sans text-white antialiased;
+    background-color: var(--color-black-950);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgb(184 255 46 / 0.08), transparent 60%),
+      linear-gradient(180deg, #0b110e 0%, var(--color-black-950) 45%, #050706 100%);
   }
 
   ::selection {
@@ -99,7 +116,7 @@
   }
 
   *:focus-visible {
-    @apply ring-accent ring-offset-black-950 ring-2 ring-offset-2 outline-none;
+    @apply outline-none;
   }
 
   @media (prefers-reduced-motion: reduce) {

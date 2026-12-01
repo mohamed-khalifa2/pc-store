@@ -1,5 +1,3 @@
-import { formatEgp } from "@/lib/format/currency";
-
 import type { AdminOverviewData } from "@/features/admin/queries/get-admin-overview";
 
 type OverviewStat = {
@@ -8,27 +6,32 @@ type OverviewStat = {
   hint: string;
 };
 
+function draftLabel(total: number, published: number): string {
+  const drafts = Math.max(0, total - published);
+  return drafts === 1 ? "1 draft" : `${drafts} drafts`;
+}
+
 export function OverviewStats({ data }: { data: AdminOverviewData }) {
   const stats: OverviewStat[] = [
     {
-      label: "Orders today",
-      value: String(data.ordersToday),
-      hint: "Placed since midnight UTC",
+      label: "Products",
+      value: String(data.products.published),
+      hint: `${data.products.total} in catalog · ${draftLabel(data.products.total, data.products.published)}`,
     },
     {
-      label: "Revenue today",
-      value: formatEgp(data.revenueToday),
-      hint: "Across today's orders",
+      label: "Categories",
+      value: String(data.categories),
+      hint: "Live store taxonomy",
     },
     {
-      label: "Low stock",
-      value: String(data.lowStockProducts),
-      hint: "Products at or below the stock threshold",
+      label: "Bundles",
+      value: String(data.bundles),
+      hint: "Storefront bundle definitions",
     },
     {
-      label: "Pending",
-      value: String(data.pendingOrders),
-      hint: "Orders awaiting fulfilment",
+      label: "Active banners",
+      value: String(data.banners.active),
+      hint: `${data.banners.total} total in rotation`,
     },
   ];
 

@@ -42,15 +42,20 @@ export function ProductFilterForm({
       method="get"
       action={action}
       aria-label={PRODUCT_COPY.filters}
-      className="border-surface-800 bg-surface-900/50 rounded-card border p-5 sm:p-6"
+      className="rounded-card border-surface-700/80 from-surface-900/90 to-black-900/80 border bg-gradient-to-b p-5 shadow-[0_24px_80px_-48px_rgba(0,0,0,0.9)] sm:p-6"
     >
       <div className="mb-6 flex items-center gap-3">
-        <span className="bg-accent/10 text-accent grid size-9 place-items-center rounded-lg">
+        <span className="bg-accent/10 text-accent ring-accent/20 grid size-10 place-items-center rounded-xl ring-1">
           <FilterIcon />
         </span>
-        <h2 className="text-sm font-black tracking-[0.16em] text-white uppercase">
-          {PRODUCT_COPY.filters}
-        </h2>
+        <div>
+          <h2 className="text-sm font-black tracking-[0.16em] text-white uppercase">
+            {PRODUCT_COPY.filters}
+          </h2>
+          <p className="text-surface-400 mt-1 text-xs tracking-[0.08em] uppercase">
+            Refine by category, price, and availability
+          </p>
+        </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -104,7 +109,7 @@ export function ProductFilterForm({
 
         <label
           htmlFor={PRODUCT_SEARCH_PARAMS.inStock}
-          className="border-surface-700 bg-surface-900/40 flex h-11 items-center gap-3 self-end rounded-md border px-4 text-sm text-white"
+          className="border-surface-700 bg-black-900/40 hover:border-surface-500 hover:bg-surface-900/60 flex h-12 items-center gap-3 self-end rounded-xl border px-4 text-sm text-white transition-[border-color,background-color] duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
         >
           <input
             id={PRODUCT_SEARCH_PARAMS.inStock}
@@ -123,7 +128,7 @@ export function ProductFilterForm({
           </Button>
           <Link
             href={resetFiltersHref(action, fixedCategorySlug)}
-            className="text-surface-400 hover:text-accent text-xs font-black tracking-[0.12em] uppercase transition-colors"
+            className="text-surface-400 hover:text-accent text-xs font-black tracking-[0.12em] uppercase transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
           >
             {PRODUCT_COPY.resetFilters}
           </Link>

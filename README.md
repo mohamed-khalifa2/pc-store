@@ -1,4 +1,4 @@
-# PC//STORE
+# PHANTOM
 
 Next.js 16 + Supabase foundation for a PC parts store and admin dashboard.
 

@@ -18,7 +18,11 @@ export function Skeleton({ className, radius = "md", ...props }: SkeletonProps) 
   return (
     <div
       aria-hidden="true"
-      className={cn("bg-surface-800 animate-pulse", SKELETON_RADII[radius], className)}
+      className={cn(
+        "bg-surface-800 animate-pulse motion-reduce:animate-none",
+        SKELETON_RADII[radius],
+        className,
+      )}
       {...props}
     />
   );

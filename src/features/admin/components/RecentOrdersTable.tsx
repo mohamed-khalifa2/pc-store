@@ -18,7 +18,7 @@ const columns: DataTableColumn<OrderSummary>[] = [
     cell: (order) => (
       <Link
         href={ADMIN_ROUTES.order(order.id)}
-        className="text-accent hover:text-accent-strong font-mono text-xs font-bold"
+        className="text-accent hover:text-accent ease-[var(--ease-out-expo)]-strong font-mono text-xs font-bold transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
       >
         {order.order_number}
       </Link>

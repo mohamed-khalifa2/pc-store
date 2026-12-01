@@ -11,9 +11,9 @@ import {
 } from "@/features/products/schemas/admin-product";
 
 const INPUT =
-  "border-surface-700 bg-surface-900 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent h-11 w-full rounded-md border px-4 text-sm";
+  "border-surface-700 bg-surface-900 text-white focus-visible:outline-none h-11 w-full rounded-md border px-4 text-sm";
 const RESET_LINK =
-  "border-surface-700 text-surface-300 hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent inline-flex h-9 items-center rounded border px-4 text-xs font-black uppercase tracking-[0.12em]";
+  "border-surface-700 text-surface-300 hover:border-accent transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)] hover:text-accent transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)] focus-visible:outline-none inline-flex h-9 items-center rounded border px-4 text-xs font-black uppercase tracking-[0.12em]";
 
 const STATUS_OPTIONS = [
   { value: ADMIN_PUBLISHED_FILTER.all, label: "All statuses" },

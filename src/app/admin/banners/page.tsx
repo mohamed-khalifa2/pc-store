@@ -3,7 +3,6 @@ import { LinkButton } from "@/components/ui/LinkButton";
 import { AdminPageHeader } from "@/features/admin/components/AdminPageHeader";
 import { AdminPanel } from "@/features/admin/components/AdminPanel";
 import { ADMIN_ROUTES } from "@/features/admin/config/routes";
-import { BannerSortControls } from "@/features/banners/components/admin/BannerSortControls";
 import { BannerTable } from "@/features/banners/components/admin/BannerTable";
 import { getAdminBanners } from "@/features/banners/queries/get-admin-banners";
 import { HeroArtworkForm } from "@/features/site-content/components/admin/HeroArtworkForm";
@@ -21,16 +20,16 @@ export default async function AdminBannersPage() {
     <div className="space-y-8">
       <AdminPageHeader
         title="Hero & banners"
-        description="Replace the storefront hero artwork, then schedule campaign banners."
+        description="Manage the storefront hero artwork and campaign banners. The hero is always first on the home page."
         action={newBannerAction}
       />
       <AdminPanel
         title="Storefront hero artwork"
-        description="The full-screen image on the home page. Upload a replacement or keep the default."
+        description="The hero is always first on the home page. Upload or replace the image here; the hero cannot be hidden or deleted."
       >
         <HeroArtworkForm entries={content} />
       </AdminPanel>
-      <AdminPanel title="All banners" description="Every campaign, ordered by display position.">
+      <AdminPanel title="All banners" description="Add, edit, or delete campaign banners.">
         {banners.length === 0 ? (
           <EmptyState
             title="No banners yet"
@@ -41,14 +40,6 @@ export default async function AdminBannersPage() {
           <BannerTable banners={banners} />
         )}
       </AdminPanel>
-      {banners.length > 1 ? (
-        <AdminPanel
-          title="Display order"
-          description="Move banners up or down, then save the order."
-        >
-          <BannerSortControls banners={banners} />
-        </AdminPanel>
-      ) : null}
     </div>
   );
 }

@@ -19,7 +19,6 @@ export const bundleDefinitionSchema = z.object({
 
 export const bundleDefinitionsSchema = z
   .array(bundleDefinitionSchema)
-  .min(1, "Keep at least one bundle.")
   .max(12)
   .refine(
     (definitions) => new Set(definitions.map((item) => item.id)).size === definitions.length,

@@ -64,7 +64,7 @@ export function AdminOrderTable({ rows }: AdminOrderTableProps) {
       cell: (row) => (
         <Link
           href={ADMIN_ROUTES.order(row.id)}
-          className="text-surface-400 hover:text-accent text-xs font-bold uppercase"
+          className="text-surface-400 hover:text-accent text-xs font-bold uppercase transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
         >
           View
         </Link>

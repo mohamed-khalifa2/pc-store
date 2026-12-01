@@ -98,7 +98,7 @@ export function ProductTable({ rows }: { rows: readonly AdminProductListRow[] })
           <div className="flex items-center gap-2">
             <Link
               href={ADMIN_ROUTES.product(row.id)}
-              className="border-surface-700 text-surface-300 hover:border-accent hover:text-accent focus-visible:ring-accent rounded border px-3 py-2 text-xs font-black uppercase focus-visible:ring-2 focus-visible:outline-none"
+              className="border-surface-700 text-surface-300 hover:border-accent hover:text-accent rounded border px-3 py-2 text-xs font-black uppercase transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)] focus-visible:outline-none"
             >
               {ADMIN_COPY.edit}
             </Link>

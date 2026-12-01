@@ -9,9 +9,7 @@ type ImageUploaderItemProps = {
   path?: string;
   error?: string;
   busy?: boolean;
-  canMoveUp?: boolean;
-  canMoveDown?: boolean;
-  onMove?: (direction: -1 | 1) => void;
+  onChange?: () => void;
   onRemove: () => void;
   onRetry?: () => void;
 };
@@ -22,9 +20,7 @@ export function ImageUploaderItem({
   path,
   error,
   busy = false,
-  canMoveUp = false,
-  canMoveDown = false,
-  onMove,
+  onChange,
   onRemove,
   onRetry,
 }: ImageUploaderItemProps) {
@@ -52,27 +48,14 @@ export function ImageUploaderItem({
           <p className="text-surface-400 truncate font-mono text-xs">{path}</p>
         )}
       </div>
-      {onMove ? (
-        <>
-          <button
-            type="button"
-            aria-label={ADMIN_COPY.moveUp}
-            disabled={!canMoveUp}
-            onClick={() => onMove(-1)}
-            className="text-surface-300 hover:text-accent disabled:text-surface-600 px-1"
-          >
-            ↑
-          </button>
-          <button
-            type="button"
-            aria-label={ADMIN_COPY.moveDown}
-            disabled={!canMoveDown}
-            onClick={() => onMove(1)}
-            className="text-surface-300 hover:text-accent disabled:text-surface-600 px-1"
-          >
-            ↓
-          </button>
-        </>
+      {onChange ? (
+        <button
+          type="button"
+          onClick={onChange}
+          className="text-surface-300 hover:text-accent px-1 text-xs font-bold transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
+        >
+          Change
+        </button>
       ) : null}
       {onRetry ? (
         <button type="button" onClick={onRetry} className="text-accent px-1 text-xs font-bold">

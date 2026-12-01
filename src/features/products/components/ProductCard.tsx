@@ -20,9 +20,9 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <Link
       href={ROUTES.product(product.slug)}
-      className="rounded-card border-surface-800 bg-surface-900/60 group hover:border-accent-strong hover:shadow-card-hover relative block border p-4 transition-[transform,border-color,box-shadow] duration-[var(--duration-normal)] ease-[var(--ease-out-expo)] hover:-translate-y-1 focus-visible:-translate-y-1"
+      className="rounded-card border-surface-800 bg-surface-900/60 group hover:border-accent ease-[var(--ease-out-expo)]-strong hover:shadow-card-hover relative block border p-4 transition-[transform,border-color,box-shadow] transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)] hover:-translate-y-1 focus-visible:-translate-y-1"
     >
-      <div className="bg-black-900 relative aspect-[4/3] overflow-hidden rounded-xl">
+      <div className="bg-surface-800 relative aspect-[4/3] overflow-hidden rounded-xl">
         <Image
           src={product.imageUrl}
           alt={product.name}
@@ -31,7 +31,10 @@ export function ProductCard({ product }: ProductCardProps) {
           placeholder="blur"
           blurDataURL={BLUR_PLACEHOLDER}
           unoptimized={isRemoteUrl(product.imageUrl)}
-          className="object-cover opacity-85 transition-[transform,opacity] duration-500 group-hover:scale-105 group-hover:opacity-100"
+          className="object-cover opacity-0 transition-[transform,opacity] duration-[var(--duration-slow)] group-hover:scale-105 group-hover:opacity-100 data-[loaded=true]:opacity-85 data-[loaded=true]:group-hover:opacity-100 motion-reduce:transition-none"
+          onLoad={(event) => {
+            event.currentTarget.dataset.loaded = "true";
+          }}
         />
         <div
           aria-hidden="true"

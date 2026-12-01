@@ -14,7 +14,7 @@ type CategoryHeroProps = {
 export function CategoryHero({ category }: CategoryHeroProps) {
   return (
     <section className="border-surface-800 relative overflow-hidden border-b">
-      <div className="relative h-64 sm:h-80">
+      <div className="bg-surface-800 relative h-64 sm:h-80">
         <Image
           src={category.imageUrl}
           alt=""
@@ -23,7 +23,10 @@ export function CategoryHero({ category }: CategoryHeroProps) {
           placeholder="blur"
           blurDataURL={BLUR_PLACEHOLDER}
           unoptimized={isRemoteUrl(category.imageUrl)}
-          className="object-contain p-8 opacity-60"
+          className="object-contain p-8 opacity-0 transition-opacity duration-[var(--duration-normal)] data-[loaded=true]:opacity-60 motion-reduce:transition-none"
+          onLoad={(event) => {
+            event.currentTarget.dataset.loaded = "true";
+          }}
         />
         <div className="from-black-950 via-black-950/70 absolute inset-0 bg-gradient-to-t to-transparent" />
       </div>

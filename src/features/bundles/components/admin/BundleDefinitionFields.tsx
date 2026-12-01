@@ -1,17 +1,24 @@
 import { Input } from "@/components/ui/Input";
 import { FormField } from "@/features/admin/components/FormField";
 import type { AdminFieldErrors } from "@/features/admin/lib/action-result";
+import { BundleProductPicker } from "@/features/bundles/components/admin/BundleProductPicker";
 import type { BundleDefinition } from "@/features/bundles/config/bundles";
+import type { AdminProductOption } from "@/features/products/types.admin";
 
 const TEXTAREA_CLASS =
   "bg-surface-900 border-surface-700 min-h-24 w-full rounded-md border px-4 py-3 text-sm text-white";
 
 type BundleDefinitionFieldsProps = {
   definition?: BundleDefinition;
+  productOptions: AdminProductOption[];
   errors: AdminFieldErrors;
 };
 
-export function BundleDefinitionFields({ definition, errors }: BundleDefinitionFieldsProps) {
+export function BundleDefinitionFields({
+  definition,
+  productOptions,
+  errors,
+}: BundleDefinitionFieldsProps) {
   const errorFor = (field: string) => errors[field]?.[0];
   const id = definition?.id ?? "";
 
@@ -52,20 +59,13 @@ export function BundleDefinitionFields({ definition, errors }: BundleDefinitionF
           required
         />
       </FormField>
-      <FormField
-        label="Product slugs"
-        htmlFor="bundle-products"
-        hint="Two to six slugs, separated by lines or commas."
-        error={errorFor("productSlugs")}
-      >
-        <textarea
-          id="bundle-products"
-          name="productSlugs"
-          defaultValue={definition?.productSlugs.join("\n") ?? ""}
-          className={TEXTAREA_CLASS}
-          required
+      <div className="md:col-span-2">
+        <BundleProductPicker
+          options={productOptions}
+          defaultSelected={definition?.productSlugs ?? []}
+          error={errorFor("productSlugs") ?? errorFor("form")}
         />
-      </FormField>
+      </div>
       <div className="md:col-span-2">
         <FormField label="Description" htmlFor="bundle-description" error={errorFor("description")}>
           <textarea

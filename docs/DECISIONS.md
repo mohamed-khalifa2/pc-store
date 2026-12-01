@@ -276,7 +276,7 @@ Official docs were checked before implementation. Direct fetches to `supabase.co
 - The hero is now full-first-screen using `min-h-[calc(100svh-5rem)]` on the outer wrapper, subtracting the sticky `h-20` header. `svh` avoids mobile browser-chrome layout jumps. The feature-icon strip stays inside the same full-screen wrapper.
 - Artwork is ordered first below `lg` (`order-1 lg:order-2`) and copy second (`order-2 lg:order-1`). Desktop keeps copy on the left and art on the right. The parallax refs still point at the inner layers, so GSAP behavior is unchanged.
 - The hero badge and accented `power` span were removed. The headline is now a single plain-text heading; `home.hero.badge` was deleted from the site-content allow-list, defaults, hero admin form, and seed body because it was already unused.
-- `Why PC//STORE` points now receive an icon by index from `WHY_US_ICONS`. Four dumb inline SVG primitives were added under `src/components/ui/icons/`; no icon package was introduced.
+- `Why PHANTOM` points now receive an icon by index from `WHY_US_ICONS`. Four dumb inline SVG primitives were added under `src/components/ui/icons/`; no icon package was introduced.
 - About and Terms & policies are intentionally static pages. Copy lives in `features/site-content/config/static-pages.ts` and is rendered by one shared `StaticPageView`; no migration or admin form was added because the user requested static content.
 - Bundles are a config-driven catalog feature, not new database entities. `BUNDLE_DEFINITIONS` stores curated product slugs and discount percentages; `getBundles()` resolves real published products through the existing cached product query and recomputes totals server-side. This avoids duplicating generated Supabase types and needs no new RLS policies.
 - Bundles get a public `/bundles` route plus a home section. The database change is limited to extending `home_sections_kind_check` with `bundles` through migration `202611200017_add_bundles_home_section.sql`; generated types are unchanged because `kind` is already stored as `string`.
@@ -347,3 +347,24 @@ Official docs were checked before implementation. Direct fetches to `supabase.co
 - `GET /rest/v1/site_content` with the secret key now returns HTTP 200 instead of `PGRST205`.
 - Production browser test on `http://localhost:3013`: uploaded hero artwork, clicked **Save hero artwork**, saw `Content saved.`, reloaded the page, and confirmed the Supabase path and public thumbnail persisted. The test `site_content` rows and Storage object were deleted afterward.
 - Seed data was intentionally not applied; the admin tables remain empty until `supabase db seed` is run. The storefront still renders from typed config defaults.
+
+## Hero, dashboard, and footer polish (2026-11-30)
+
+- The storefront hero no longer has bundled fallback artwork. `HERO_ARTWORK` and `public/images/hero/hero-components.png` were removed, `home.hero.image` defaults to an empty value, and the hero only renders an image when `site_content` provides one. With no stored artwork the copy takes the full width and no placeholder box is shown.
+- Hero artwork validation now accepts only uploaded `hero/�` storage paths. The admin form no longer submits a hidden default path, so saving without choosing a file asks for an image instead of silently restoring the old placeholder.
+- The green accent circle behind the hero image was removed from `HeroArtwork`; the ambient section glow and the black grounding shadow remain.
+- The dashboard now reports live catalog and storefront data: products, categories, bundles, and active banners, plus a Storefront panel showing hero artwork, home-section, and banner status. The always-zero revenue card was dropped, and the recent-orders panel only renders when orders exist. A Needs attention panel appears only when products are low on stock or orders are pending.
+- Home-section counts on the dashboard use the same `getHomeSections()` fallback as the storefront, so the panel reflects what the live site actually renders.
+- Footer navigation is now brand / Explore / Legal / Contact. Terms & Conditions moved out of Explore into the Legal column through the shared `FooterLinkList` component.
+
+## Empty catalog and bundle builder (2026-11-30)
+
+- All demo catalog data was removed from application code and seed data. `DEFAULT_PRODUCTS`, `DEFAULT_PRODUCT_DETAILS`, `DEFAULT_CATEGORIES`, `DEFAULT_BANNERS`, and the demo `BUNDLE_DEFINITIONS` no longer exist.
+- Public queries return empty lists when Supabase has no rows, while real transport or permission failures still surface through the admin error boundary. `supabase/seed.sql` now inserts only structural site content and home sections; categories, products, banners, and bundles are created from the dashboard.
+- Categories can be created without a parent. The self-parent refinement now rejects only a non-empty category id that equals `parentId`, so an empty id plus "No parent" is valid.
+- Bundle admin now has a product picker backed by `getAdminProductOptions()`. Admins can select existing products or create a product inline through `createQuickProduct`; new products are published immediately and added to the bundle.
+- The picker writes the selection into the existing `productSlugs` form field, so the validated JSON stored in `site_content` keeps the same shape. Bundles still require at least two products and resolve only published products on the storefront.
+- `bundles.definitions` defaults to `"[]"`, and invalid or missing JSON returns `[]` instead of demo bundles.
+- `ConfirmDialog` calls `router.refresh()` after a successful delete so admin tables reflect removals immediately.
+- Admin saves now use `updateTag()` through `revalidatePublic()`. `revalidateTag(tag, "max")` kept serving one stale response, so a storefront visit right after creating or deleting a bundle could still show the previous state. `updateTag()` makes the next request wait for fresh cached data, matching the read-your-own-writes rule for Server Actions.
+- Unused demo artwork (`public/images/banners/*.svg` and the six category PNGs) was deleted. The neutral SVG product and category fallbacks remain.

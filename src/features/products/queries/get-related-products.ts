@@ -5,8 +5,7 @@ import { CACHE_TAGS, RELATED_PRODUCTS_LIMIT } from "@/lib/constants";
 import { createPublicClient } from "@/lib/supabase/server";
 
 import { findCategoryId } from "@/features/categories/queries/find-category-id";
-import { DEFAULT_PRODUCT_DETAILS } from "@/features/products/config/detail-defaults";
-import { toDefaultCard, toProductCard } from "@/features/products/lib/map-product-row";
+import { toProductCard } from "@/features/products/lib/map-product-row";
 import { listedProductRowSchema } from "@/features/products/schemas/listing";
 import type { ProductCardData } from "@/features/products/types";
 import { firstImageUrl, loadProductImages } from "@/features/products/queries/load-product-images";
@@ -27,11 +26,6 @@ export async function getRelatedProducts(
 
   const category = safeSlug.parse(categorySlug);
   const excluded = safeId.parse(excludeId);
-  const fallback = DEFAULT_PRODUCT_DETAILS.filter(
-    (item) => item.id !== excluded && (!category || item.category?.slug === category),
-  )
-    .slice(0, RELATED_PRODUCTS_LIMIT)
-    .map(toDefaultCard);
 
   try {
     const client = createPublicClient();
@@ -43,7 +37,7 @@ export async function getRelatedProducts(
 
     if (category) {
       const lookup = await findCategoryId(client, category);
-      if (!lookup.available) return fallback;
+      if (!lookup.available) return [];
       if (!lookup.id) return [];
       query = query.eq("category_id", lookup.id);
     }
@@ -52,10 +46,10 @@ export async function getRelatedProducts(
       .order("sort_order", { ascending: true })
       .limit(RELATED_PRODUCTS_LIMIT);
 
-    if (error) return fallback;
+    if (error) return [];
 
     const parsed = z.array(listedProductRowSchema).safeParse(data ?? []);
-    if (!parsed.success) return fallback;
+    if (!parsed.success) return [];
 
     const images = await loadProductImages(
       client,
@@ -63,6 +57,6 @@ export async function getRelatedProducts(
     );
     return parsed.data.map((row) => toProductCard(row, firstImageUrl(images, row.id)));
   } catch {
-    return fallback;
+    return [];
   }
 }

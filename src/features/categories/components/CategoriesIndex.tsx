@@ -1,6 +1,9 @@
+import { EmptyState } from "@/components/ui/EmptyState";
 import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
+import { LinkButton } from "@/components/ui/LinkButton";
 import { Section } from "@/components/ui/Section";
+import { ROUTES } from "@/lib/constants";
 
 import { CATEGORY_COPY } from "@/features/categories/config/copy";
 import { CategoryCard } from "@/features/categories/components/CategoryCard";
@@ -21,7 +24,11 @@ export async function CategoriesIndex() {
         </header>
 
         {categories.length === 0 ? (
-          <p className="text-surface-400">{CATEGORY_COPY.indexDescription}</p>
+          <EmptyState
+            title={CATEGORY_COPY.indexEmptyTitle}
+            description={CATEGORY_COPY.indexEmptyDescription}
+            action={<LinkButton href={ROUTES.products}>{CATEGORY_COPY.browseProducts}</LinkButton>}
+          />
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {categories.map((category) => (

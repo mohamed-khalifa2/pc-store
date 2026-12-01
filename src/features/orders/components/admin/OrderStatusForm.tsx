@@ -13,7 +13,7 @@ import type { OrderStatus } from "@/features/orders/schemas/order";
 import { ORDER_STATUS_LABELS } from "@/lib/constants";
 
 const SELECT_CLASS =
-  "bg-surface-900 border-surface-700 h-11 w-full rounded-md border px-4 text-sm text-white focus-visible:ring-accent";
+  "bg-surface-900 border-surface-700 h-11 w-full rounded-md border px-4 text-sm text-white";
 
 async function submitStatus(
   _previous: AdminActionResult,

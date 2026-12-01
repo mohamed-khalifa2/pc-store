@@ -1,7 +1,6 @@
-import Link from "next/link";
-
+import { FooterLinkList } from "@/components/layout/FooterLinkList";
 import { FooterSocialLinks } from "@/components/layout/FooterSocialLinks";
-import { FOOTER_NAV_ITEMS } from "@/components/layout/nav-items";
+import { FOOTER_NAV_ITEMS, FOOTER_POLICY_ITEMS } from "@/components/layout/nav-items";
 import { Logo } from "@/components/layout/Logo";
 import { Container } from "@/components/ui/Container";
 import { FOOTER_LABELS, NAV_LABELS } from "@/lib/constants";
@@ -29,8 +28,8 @@ export async function Footer() {
     <footer className="border-surface-800 bg-black-950 relative border-t py-16">
       <div className="from-accent/40 via-accent/5 pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r to-transparent" />
       <Container>
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
-          <div className="space-y-5">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_0.9fr_1.1fr]">
+          <div className="space-y-5 md:col-span-2 lg:col-span-1">
             <Logo />
             <p className="text-surface-400 max-w-sm text-sm leading-relaxed">
               {getSiteText(content, SITE_CONTENT_KEYS.footerText, "")}
@@ -45,27 +44,17 @@ export async function Footer() {
             )}
           </div>
 
-          <nav aria-label={NAV_LABELS.footer}>
-            <p className="text-surface-400 mb-5 text-xs font-black tracking-[0.2em] uppercase">
-              {FOOTER_LABELS.explore}
-            </p>
-            <ul className="space-y-3">
-              {FOOTER_NAV_ITEMS.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="group text-surface-300 hover:text-accent inline-flex items-center gap-3 text-sm font-bold tracking-[0.08em] uppercase transition-colors"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="bg-surface-700 group-hover:bg-accent size-1.5 rounded-full transition-colors"
-                    />
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <FooterLinkList
+            ariaLabel={NAV_LABELS.footer}
+            heading={FOOTER_LABELS.explore}
+            items={FOOTER_NAV_ITEMS}
+          />
+
+          <FooterLinkList
+            ariaLabel={NAV_LABELS.footerLegal}
+            heading={FOOTER_LABELS.policies}
+            items={FOOTER_POLICY_ITEMS}
+          />
 
           <div>
             <p className="text-surface-400 mb-5 text-xs font-black tracking-[0.2em] uppercase">
@@ -73,14 +62,17 @@ export async function Footer() {
             </p>
             <div className="text-surface-400 space-y-2 text-sm">
               {email ? (
-                <a href={`mailto:${email}`} className="hover:text-accent block transition-colors">
+                <a
+                  href={`mailto:${email}`}
+                  className="hover:text-accent block transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
+                >
                   {email}
                 </a>
               ) : null}
               {phone ? (
                 <a
                   href={`tel:${phone.replaceAll(" ", "")}`}
-                  className="hover:text-accent block transition-colors"
+                  className="hover:text-accent block transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
                 >
                   {phone}
                 </a>

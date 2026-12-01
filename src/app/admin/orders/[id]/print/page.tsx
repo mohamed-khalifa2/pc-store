@@ -30,7 +30,7 @@ export default async function PrintOrderPage({ params }: PrintOrderPageProps) {
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4 print:hidden">
         <Link
           href={ADMIN_ROUTES.order(order.id)}
-          className="text-surface-400 hover:text-accent text-xs font-black uppercase"
+          className="text-surface-400 hover:text-accent text-xs font-black uppercase transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
         >
           ← Back to order
         </Link>

@@ -2,21 +2,22 @@
 
 import { useFormStatus } from "react-dom";
 
-import { Button } from "@/components/ui/Button";
+import { LoadingButton } from "@/components/ui/LoadingButton";
 import { CHECKOUT_COPY } from "@/features/checkout/config/copy";
 
 export function CheckoutSubmit({ disabled }: { disabled: boolean }) {
   const { pending } = useFormStatus();
 
   return (
-    <Button
+    <LoadingButton
       type="submit"
       size="lg"
-      className="w-full"
-      disabled={pending || disabled}
-      aria-busy={pending}
+      className="min-h-14 w-full"
+      disabled={disabled}
+      loading={pending}
+      loadingText={CHECKOUT_COPY.placeOrderPending}
     >
-      {pending ? CHECKOUT_COPY.placeOrderPending : CHECKOUT_COPY.placeOrderSubmit}
-    </Button>
+      {CHECKOUT_COPY.placeOrderSubmit}
+    </LoadingButton>
   );
 }

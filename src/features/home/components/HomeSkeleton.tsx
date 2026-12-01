@@ -55,6 +55,17 @@ export function HomeSkeleton() {
       <Section className="border-surface-800 border-b">
         <Container className="space-y-10">
           <SectionHeadingSkeleton />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-hidden="true">
+            {Array.from({ length: DEFAULT_SECTION_LIMITS.newArrivals }, (_, index) => (
+              <ProductCardSkeleton key={index} />
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      <Section className="border-surface-800 border-b">
+        <Container className="space-y-10">
+          <SectionHeadingSkeleton />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
             {Array.from({ length: BUNDLE_SKELETON_COUNT }, (_, index) => (
               <BundleCardSkeleton key={index} />

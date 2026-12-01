@@ -22,7 +22,7 @@ export function ProductGallery({ images, name }: ProductGalleryProps) {
 
   return (
     <div className="space-y-4">
-      <div className="border-surface-800 bg-black-900 rounded-card relative aspect-square overflow-hidden border">
+      <div className="border-surface-800 bg-surface-800 rounded-card relative aspect-square overflow-hidden border">
         <Image
           key={active.url}
           src={active.url}
@@ -32,7 +32,10 @@ export function ProductGallery({ images, name }: ProductGalleryProps) {
           placeholder="blur"
           blurDataURL={BLUR_PLACEHOLDER}
           unoptimized={isRemoteUrl(active.url)}
-          className="object-cover"
+          className="object-cover opacity-0 transition-opacity duration-[var(--duration-normal)] data-[loaded=true]:opacity-100 motion-reduce:transition-none"
+          onLoad={(event) => {
+            event.currentTarget.dataset.loaded = "true";
+          }}
         />
       </div>
 
@@ -58,7 +61,7 @@ export function ProductGallery({ images, name }: ProductGalleryProps) {
                 placeholder="blur"
                 blurDataURL={BLUR_PLACEHOLDER}
                 unoptimized={isRemoteUrl(image.url)}
-                className="object-cover"
+                className="bg-surface-800 object-cover"
               />
             </button>
           ))}

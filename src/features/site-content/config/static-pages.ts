@@ -10,6 +10,7 @@ export type StaticPageDefinition = {
   eyebrow: string;
   title: string;
   description: string;
+  canonical: string;
   updated?: string;
   sections: readonly StaticPageSection[];
 };
@@ -19,6 +20,7 @@ export const STATIC_PAGES = {
     eyebrow: "About us",
     title: `Built by people who build`,
     description: `${SITE_NAME} is a PC store for builders who care about performance, compatibility, and the details that make a machine feel complete.`,
+    canonical: "/about",
     sections: [
       {
         heading: "Our story",
@@ -49,9 +51,10 @@ export const STATIC_PAGES = {
   },
   terms: {
     eyebrow: "Legal & policies",
-    title: "Terms & policies",
+    title: "Terms & conditions",
     description:
       "These terms explain how this store works, what to expect from an order, and how we handle your information.",
+    canonical: "/terms",
     updated: "Last updated: November 2026",
     sections: [
       {
@@ -80,13 +83,6 @@ export const STATIC_PAGES = {
         ],
       },
       {
-        heading: "Returns and support",
-        paragraphs: [
-          "If a product arrives damaged, faulty, or materially different from its listing, contact us with your order number and photos. We will review the issue and advise the appropriate return, replacement, or warranty path.",
-          "Opened software, personal items, and products damaged by incorrect installation may not be eligible for return unless required by law.",
-        ],
-      },
-      {
         heading: "Privacy",
         paragraphs: [
           "We use the information you provide to process orders, arrange delivery, and support your purchase. We do not sell your personal details. Payment credentials are handled by payment providers and are never stored by this store.",
@@ -97,6 +93,34 @@ export const STATIC_PAGES = {
         paragraphs: [
           "We may update these policies as the store changes. The current version is always available on this page.",
           "For questions, email sales@example.com or call +20 100 000 0000.",
+        ],
+      },
+    ],
+  },
+  refundPolicy: {
+    eyebrow: "Policies",
+    title: "Refund policy",
+    description:
+      "How returns, replacements, and refunds are handled for orders placed with PHANTOM.",
+    canonical: "/refund-policy",
+    updated: "Last updated: November 2026",
+    sections: [
+      {
+        heading: "Eligibility",
+        paragraphs: [
+          "If a product arrives damaged, faulty, or materially different from its listing, contact us with your order number and photos. We will review the issue and advise the appropriate return, replacement, or warranty path.",
+        ],
+      },
+      {
+        heading: "Non-returnable items",
+        paragraphs: [
+          "Opened software, personal items, and products damaged by incorrect installation may not be eligible for return unless required by law.",
+        ],
+      },
+      {
+        heading: "Refund timing",
+        paragraphs: [
+          "Approved refunds are issued to the original payment method when possible. Processing time depends on the payment provider or bank.",
         ],
       },
     ],

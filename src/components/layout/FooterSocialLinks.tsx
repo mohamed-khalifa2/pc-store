@@ -1,5 +1,4 @@
 import { SocialIcon, type SocialIconName } from "@/components/ui/icons/SocialIcon";
-import { FOOTER_LABELS } from "@/lib/constants";
 
 type FooterSocial = {
   label: string;
@@ -18,8 +17,8 @@ export function FooterSocialLinks({ socials }: { socials: readonly FooterSocial[
           href={social.href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${FOOTER_LABELS.visit} ${social.label}`}
-          className="border-surface-700 bg-surface-900/60 text-surface-300 hover:border-accent hover:text-accent inline-flex size-10 items-center justify-center rounded-full border transition-colors duration-[var(--duration-normal)]"
+          aria-label={`Visit ${social.label}`}
+          className="border-surface-700 bg-surface-900/60 text-surface-300 hover:border-accent hover:text-accent inline-flex size-10 items-center justify-center rounded-full border transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
         >
           <SocialIcon name={social.icon} />
         </a>

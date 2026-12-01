@@ -7,7 +7,7 @@ import {
   adminValidation,
   type AdminActionResult,
 } from "@/features/admin/lib/action-result";
-import { formBoolean, formNumber, formString } from "@/features/admin/lib/form-data";
+import { formBoolean, formString } from "@/features/admin/lib/form-data";
 import { revalidatePublic } from "@/features/admin/lib/revalidate-public";
 import { removeImages } from "@/features/admin/lib/storage";
 import {
@@ -16,6 +16,8 @@ import {
 } from "@/features/categories/schemas/admin-category";
 import { CACHE_TAGS, STORAGE_BUCKETS } from "@/lib/constants";
 import { createAdminClient } from "@/lib/supabase/admin";
+
+const NEW_CATEGORY_ORDER_STEP = 10;
 
 export async function upsertCategory(formData: FormData): Promise<AdminActionResult> {
   await requireAdmin();
@@ -27,38 +29,55 @@ export async function upsertCategory(formData: FormData): Promise<AdminActionRes
     [CATEGORY_FORM_FIELDS.description]: formString(formData, CATEGORY_FORM_FIELDS.description),
     [CATEGORY_FORM_FIELDS.parentId]: formString(formData, CATEGORY_FORM_FIELDS.parentId),
     [CATEGORY_FORM_FIELDS.imagePath]: formString(formData, CATEGORY_FORM_FIELDS.imagePath),
-    [CATEGORY_FORM_FIELDS.sortOrder]: formNumber(formData, CATEGORY_FORM_FIELDS.sortOrder),
     [CATEGORY_FORM_FIELDS.isPublished]: formBoolean(formData, CATEGORY_FORM_FIELDS.isPublished),
-    [CATEGORY_FORM_FIELDS.publishedAt]: formString(formData, CATEGORY_FORM_FIELDS.publishedAt),
+    [CATEGORY_FORM_FIELDS.showOnHome]: formBoolean(formData, CATEGORY_FORM_FIELDS.showOnHome),
   });
   if (!parsed.success) return adminValidation(parsed.error);
 
   const input = parsed.data;
-  const payload = {
-    name: input.name,
-    slug: input.slug,
-    description: input.description,
-    image_path: input.imagePath,
-    parent_id: input.parentId,
-    sort_order: input.sortOrder,
-    is_published: input.isPublished,
-    published_at: input.isPublished ? (input.publishedAt ?? new Date().toISOString()) : null,
-  };
+  if (!input.slug) {
+    return adminFailure("Category name must contain at least one letter or number.", {
+      [CATEGORY_FORM_FIELDS.name]: ["Name must contain at least one letter or number."],
+    });
+  }
 
   const client = createAdminClient();
   let oldImagePath: string | null = null;
+  let sortOrder: number;
 
   try {
     if (input.id) {
       const { data: existing, error: loadError } = await client
         .from("categories")
-        .select("image_path")
+        .select("image_path, sort_order")
         .eq("id", input.id)
         .maybeSingle();
       if (loadError) return adminFailure("The category could not be loaded.");
       if (!existing) return adminFailure("That category no longer exists.");
       oldImagePath = existing.image_path;
+      sortOrder = existing.sort_order;
+    } else {
+      const { data: last, error: orderError } = await client
+        .from("categories")
+        .select("sort_order")
+        .order("sort_order", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (orderError) return adminFailure("The category could not be saved.");
+      sortOrder = (last?.sort_order ?? 0) + NEW_CATEGORY_ORDER_STEP;
     }
+
+    const payload = {
+      name: input.name,
+      slug: input.slug,
+      description: input.description,
+      image_path: input.imagePath,
+      parent_id: input.parentId,
+      sort_order: sortOrder,
+      is_published: input.isPublished,
+      show_on_home: input.showOnHome,
+      published_at: input.isPublished ? new Date().toISOString() : null,
+    };
 
     const result = input.id
       ? await client

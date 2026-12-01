@@ -66,7 +66,7 @@ export function CartDrawer() {
             ref={closeButtonRef}
             type="button"
             onClick={closeCart}
-            className="text-surface-400 hover:bg-surface-900 hover:text-accent grid size-9 place-items-center rounded-md transition-colors"
+            className="text-surface-400 hover:bg-surface-900 hover:text-accent grid size-9 place-items-center rounded-md transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
           >
             <span className="sr-only">{CART_COPY.closeCart}</span>
             <CloseIcon />

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { Button } from "@/components/ui/Button";
+import { LoadingButton } from "@/components/ui/LoadingButton";
 import type { ButtonSize, ButtonVariant } from "@/components/ui/button-styles";
 import { ADMIN_COPY } from "@/features/admin/config/copy";
 import { AdminToast } from "@/features/admin/components/AdminToast";
@@ -41,16 +41,17 @@ export function AdminActionButton({
 
   return (
     <>
-      <Button
+      <LoadingButton
         type="button"
         variant={variant}
         size={size}
         onClick={handleClick}
-        disabled={disabled || pending}
-        aria-busy={pending}
+        disabled={disabled}
+        loading={pending}
+        loadingText={pendingLabel}
       >
-        {pending ? pendingLabel : label}
-      </Button>
+        {label}
+      </LoadingButton>
       <AdminToast result={result} onDismiss={() => setResult(null)} />
     </>
   );

@@ -4,9 +4,10 @@ import { z } from "zod";
 import { CACHE_TAGS } from "@/lib/constants";
 import { createPublicClient } from "@/lib/supabase/server";
 
-import { DEFAULT_PRODUCTS } from "@/features/products/config/defaults";
+import { toProductCard } from "@/features/products/lib/map-product-row";
 import { productRowSchema } from "@/features/products/schemas/product";
 import type { ProductCardData } from "@/features/products/types";
+import { firstImageUrl, loadProductImages } from "@/features/products/queries/load-product-images";
 
 export async function getFeaturedProducts(limit = 8): Promise<ProductCardData[]> {
   "use cache";
@@ -25,24 +26,18 @@ export async function getFeaturedProducts(limit = 8): Promise<ProductCardData[]>
       .order("sort_order", { ascending: true })
       .limit(safeLimit);
 
-    if (error) return DEFAULT_PRODUCTS.slice(0, safeLimit).map((item) => ({ ...item }));
+    if (error) return [];
 
     const parsed = z.array(productRowSchema).safeParse(data ?? []);
-    if (!parsed.success || parsed.data.length === 0) {
-      return DEFAULT_PRODUCTS.slice(0, safeLimit).map((item) => ({ ...item }));
-    }
+    if (!parsed.success) return [];
 
-    return parsed.data.map((row, index) => ({
-      id: row.id,
-      name: row.name,
-      slug: row.slug,
-      description: row.description,
-      priceEgp: row.price_egp,
-      compareAtPrice: row.compare_at_price,
-      stock: row.stock,
-      imageUrl: DEFAULT_PRODUCTS[index % DEFAULT_PRODUCTS.length].imageUrl,
-    }));
+    const images = await loadProductImages(
+      supabase,
+      parsed.data.map((row) => row.id),
+    );
+
+    return parsed.data.map((row) => toProductCard(row, firstImageUrl(images, row.id)));
   } catch {
-    return DEFAULT_PRODUCTS.slice(0, safeLimit).map((item) => ({ ...item }));
+    return [];
   }
 }

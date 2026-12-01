@@ -12,6 +12,7 @@ import { AdminSubmitButton } from "@/features/admin/components/AdminSubmitButton
 import { AdminToast } from "@/features/admin/components/AdminToast";
 import { initialAdminResult, type AdminActionResult } from "@/features/admin/lib/action-result";
 import { upsertCategory } from "@/features/categories/actions/upsert-category";
+import { CATEGORY_FALLBACK_IMAGE } from "@/features/categories/config/images";
 import {
   CATEGORY_FORM_FIELDS as F,
   CATEGORY_IMAGE_PREFIX,
@@ -20,9 +21,11 @@ import type { AdminCategory } from "@/features/categories/types.admin";
 import { STORAGE_BUCKETS } from "@/lib/constants";
 
 const SELECT_CLASS =
-  "bg-surface-900 border-surface-700 h-11 w-full rounded-md border px-4 text-sm text-white focus-visible:ring-accent";
+  "bg-surface-900 border-surface-700 h-11 w-full rounded-md border px-4 text-sm text-white";
 const TEXTAREA_CLASS =
-  "bg-surface-900 border-surface-700 min-h-28 w-full rounded-md border px-4 py-3 text-sm text-white focus-visible:ring-accent";
+  "bg-surface-900 border-surface-700 min-h-28 w-full rounded-md border px-4 py-3 text-sm text-white";
+const CHECKBOX_CLASS =
+  "border-surface-700 bg-surface-900 accent-accent h-5 w-5 rounded border";
 
 type CategoryFormState = AdminActionResult & { saved: boolean };
 
@@ -52,26 +55,18 @@ export function CategoryForm({ categories, category }: CategoryFormProps) {
   return (
     <form action={formAction} className="space-y-6">
       {category ? <input type="hidden" name={F.id} value={category.id} readOnly /> : null}
-      <div className="grid gap-6 sm:grid-cols-2">
-        <FormField label="Name" htmlFor="category-name" error={err(F.name)}>
-          <Input
-            id="category-name"
-            name={F.name}
-            defaultValue={category?.name ?? ""}
-            autoComplete="off"
-            required
-          />
-        </FormField>
-        <FormField label="Slug" htmlFor="category-slug" error={err(F.slug)}>
-          <Input
-            id="category-slug"
-            name={F.slug}
-            defaultValue={category?.slug ?? ""}
-            autoComplete="off"
-            required
-          />
-        </FormField>
-      </div>
+      {category ? <input type="hidden" name={F.slug} value={category.slug} readOnly /> : null}
+
+      <FormField label="Name" htmlFor="category-name" error={err(F.name)}>
+        <Input
+          id="category-name"
+          name={F.name}
+          defaultValue={category?.name ?? ""}
+          autoComplete="off"
+          required
+        />
+      </FormField>
+
       <FormField label="Description" htmlFor="category-description" error={err(F.description)}>
         <textarea
           id="category-description"
@@ -80,64 +75,58 @@ export function CategoryForm({ categories, category }: CategoryFormProps) {
           className={TEXTAREA_CLASS}
         />
       </FormField>
-      <div className="grid gap-6 sm:grid-cols-2">
-        <FormField label="Parent category" htmlFor="category-parent" error={err(F.parentId)}>
-          <select
-            id="category-parent"
-            name={F.parentId}
-            defaultValue={category?.parentId ?? ""}
-            className={SELECT_CLASS}
-          >
-            <option value="">No parent</option>
-            {parentOptions.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.name}
-              </option>
-            ))}
-          </select>
-        </FormField>
-        <FormField label="Sort order" htmlFor="category-sort-order" error={err(F.sortOrder)}>
-          <Input
-            id="category-sort-order"
-            name={F.sortOrder}
-            type="number"
-            min={0}
-            max={9999}
-            defaultValue={category?.sortOrder ?? 0}
-            className="font-mono"
-          />
-        </FormField>
-      </div>
+
+      <FormField label="Parent category" htmlFor="category-parent" error={err(F.parentId)}>
+        <select
+          id="category-parent"
+          name={F.parentId}
+          defaultValue={category?.parentId ?? ""}
+          className={SELECT_CLASS}
+        >
+          <option value="">No parent</option>
+          {parentOptions.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.name}
+            </option>
+          ))}
+        </select>
+      </FormField>
+
       <ImageUploader
         name={F.imagePath}
         label="Category image"
         bucket={STORAGE_BUCKETS.siteAssets}
         prefix={CATEGORY_IMAGE_PREFIX}
         initialPaths={category?.imagePath ? [category.imagePath] : []}
-        fallback="/images/categories/cpus.png"
+        fallback={CATEGORY_FALLBACK_IMAGE}
         fit="contain"
       />
-      <div className="grid gap-6 sm:grid-cols-2">
+
+      <div className="grid gap-4 sm:grid-cols-2">
         <FormField label="Visibility" error={err(F.isPublished)}>
-          <label className="border-surface-700 flex h-11 items-center gap-3 rounded-md border px-4 text-sm font-bold">
+          <label className="border-surface-700 flex h-12 cursor-pointer items-center gap-3 rounded-md border px-4 text-sm font-bold transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)] hover:border-surface-500">
             <input
               type="checkbox"
               name={F.isPublished}
               defaultChecked={category?.isPublished ?? false}
-              className="border-surface-700 bg-surface-900 accent-accent h-5 w-5"
+              className={CHECKBOX_CLASS}
             />
-            Published
+            Visible on site
           </label>
         </FormField>
-        <FormField label="Publish at" htmlFor="category-published-at" error={err(F.publishedAt)}>
-          <Input
-            id="category-published-at"
-            name={F.publishedAt}
-            type="datetime-local"
-            defaultValue={category?.publishedAt?.slice(0, 16) ?? ""}
-          />
+        <FormField label="Home page" error={err(F.showOnHome)}>
+          <label className="border-surface-700 flex h-12 cursor-pointer items-center gap-3 rounded-md border px-4 text-sm font-bold transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)] hover:border-surface-500">
+            <input
+              type="checkbox"
+              name={F.showOnHome}
+              defaultChecked={category?.showOnHome ?? true}
+              className={CHECKBOX_CLASS}
+            />
+            Visible on home page
+          </label>
         </FormField>
       </div>
+
       <AdminSubmitButton label={ADMIN_COPY.save} pendingLabel={ADMIN_COPY.saving} />
       <AdminToast result={state} />
     </form>

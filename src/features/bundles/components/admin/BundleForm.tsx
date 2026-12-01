@@ -13,6 +13,7 @@ import type { AdminActionResult } from "@/features/admin/lib/action-result";
 import { upsertBundle } from "@/features/bundles/actions/upsert-bundle";
 import { BundleDefinitionFields } from "@/features/bundles/components/admin/BundleDefinitionFields";
 import type { BundleDefinition } from "@/features/bundles/config/bundles";
+import type { AdminProductOption } from "@/features/products/types.admin";
 
 type BundleFormState = AdminActionResult<{ id: string }> & { saved: boolean };
 
@@ -31,7 +32,13 @@ async function submitBundle(
   return { ...result, saved: result.ok };
 }
 
-export function BundleForm({ definition }: { definition?: BundleDefinition }) {
+export function BundleForm({
+  definition,
+  productOptions,
+}: {
+  definition?: BundleDefinition;
+  productOptions: AdminProductOption[];
+}) {
   const router = useRouter();
   const [state, formAction] = useActionState(submitBundle, initialState);
 
@@ -47,7 +54,11 @@ export function BundleForm({ definition }: { definition?: BundleDefinition }) {
         title="Bundle details"
         description="Choose the products and discount used on the public bundles page."
       >
-        <BundleDefinitionFields definition={definition} errors={state.fieldErrors} />
+        <BundleDefinitionFields
+          definition={definition}
+          productOptions={productOptions}
+          errors={state.fieldErrors}
+        />
       </AdminPanel>
       <div className="flex flex-wrap gap-3">
         <AdminSubmitButton

@@ -30,7 +30,7 @@ export default async function EditAdminCategoryPage({ params }: CategoryPageProp
         action={
           <Link
             href={ADMIN_ROUTES.categories}
-            className="text-surface-400 hover:text-accent text-xs font-black tracking-widest uppercase"
+            className="text-surface-400 hover:text-accent text-xs font-black tracking-widest uppercase transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
           >
             Back to categories
           </Link>

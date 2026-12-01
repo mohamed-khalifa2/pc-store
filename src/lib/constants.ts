@@ -1,4 +1,4 @@
-export const SITE_NAME = "PC//STORE";
+export const SITE_NAME = "PHANTOM";
 
 export const SITE_DESCRIPTION =
   "High-performance PC parts, prebuilts, and upgrades for builders who refuse to compromise.";
@@ -15,7 +15,6 @@ export const CACHE_TAGS = {
   categories: "categories",
   banners: "banners",
   siteContent: "site-content",
-  homeSections: "home-sections",
   orders: "orders",
 } as const;
 
@@ -33,6 +32,7 @@ export const ROUTES = {
   products: "/products",
   product: (slug: string) => `/products/${slug}`,
   bundles: "/bundles",
+  search: "/search",
   categories: "/categories",
   category: (slug: string) => `/categories/${slug}`,
   cart: "/cart",
@@ -41,6 +41,7 @@ export const ROUTES = {
   order: (id: string) => `/orders/${id}`,
   about: "/about",
   terms: "/terms",
+  refundPolicy: "/refund-policy",
   login: "/login",
   signup: "/signup",
   admin: "/admin",
@@ -50,6 +51,7 @@ export const NAV_LABELS = {
   primary: "Primary navigation",
   mobile: "Mobile navigation",
   footer: "Footer navigation",
+  footerLegal: "Legal navigation",
   menuOpen: "Open menu",
   menuClose: "Close menu",
   cart: "Cart",
@@ -57,9 +59,9 @@ export const NAV_LABELS = {
 
 export const FOOTER_LABELS = {
   explore: "Explore",
+  policies: "Policies",
   contact: "Contact",
   follow: "Follow",
-  visit: "Visit",
 } as const;
 
 export const SUPABASE_REQUEST_TIMEOUT_MS = 5000;

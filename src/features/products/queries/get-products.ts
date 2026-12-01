@@ -5,7 +5,6 @@ import { CACHE_TAGS, PRODUCTS_PER_PAGE } from "@/lib/constants";
 import { createPublicClient } from "@/lib/supabase/server";
 
 import { findCategoryId } from "@/features/categories/queries/find-category-id";
-import { filterDefaultProducts } from "@/features/products/lib/filter-defaults";
 import { toProductCard } from "@/features/products/lib/map-product-row";
 import { escapeLikeTerm } from "@/features/products/lib/search-term";
 import {
@@ -49,7 +48,7 @@ export async function getProducts(filters: ProductFilters): Promise<ProductListR
 
     if (safe.categorySlug) {
       const lookup = await findCategoryId(client, safe.categorySlug);
-      if (!lookup.available) return filterDefaultProducts(safe);
+      if (!lookup.available) return emptyResult(safe.page);
       if (!lookup.id) return emptyResult(safe.page);
       query = query.eq("category_id", lookup.id);
     }
@@ -68,10 +67,10 @@ export async function getProducts(filters: ProductFilters): Promise<ProductListR
       .order(orderColumnFor(safe.sort), { ascending })
       .range(from, from + PRODUCTS_PER_PAGE - 1);
 
-    if (error) return filterDefaultProducts(safe);
+    if (error) return emptyResult(safe.page);
 
     const parsed = z.array(listedProductRowSchema).safeParse(data ?? []);
-    if (!parsed.success) return filterDefaultProducts(safe);
+    if (!parsed.success) return emptyResult(safe.page);
 
     const images = await loadProductImages(
       client,
@@ -86,6 +85,6 @@ export async function getProducts(filters: ProductFilters): Promise<ProductListR
       pageCount: Math.max(1, Math.ceil(total / PRODUCTS_PER_PAGE)),
     };
   } catch {
-    return filterDefaultProducts(safe);
+    return emptyResult(safe.page);
   }
 }

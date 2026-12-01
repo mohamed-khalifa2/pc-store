@@ -9,3 +9,10 @@ export type AdminCategory = {
   isPublished: boolean;
   publishedAt: string | null;
 };
+
+export type AdminCategoryOption = {
+  id: string;
+  name: string;
+  slug: string;
+  isPublished: boolean;
+};

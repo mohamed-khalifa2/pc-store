@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import NextTopLoader from "nextjs-toploader";
 import type { ReactNode } from "react";
 
 import "./globals.css";
@@ -41,13 +42,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
-      <body
-        className={cn(
-          geistSans.variable,
-          geistMono.variable,
-          "bg-black-950 min-h-screen text-white",
-        )}
-      >
+      <body className={cn(geistSans.variable, geistMono.variable, "min-h-dvh text-white")}>
+        <NextTopLoader
+          color="var(--color-accent)"
+          showSpinner={false}
+          height={2}
+          shadow={false}
+          crawl={false}
+        />
         {children}
       </body>
     </html>

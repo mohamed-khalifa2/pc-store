@@ -1,4 +1,4 @@
-export const CART_STORAGE_KEY = "pc-store-cart";
+export const CART_STORAGE_KEY = "phantom-cart";
 export const CART_STORAGE_VERSION = 1;
 
 export const CART_KEYBOARD = {

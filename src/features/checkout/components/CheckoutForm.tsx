@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect } from "react";
 
+import { FullPageLoader } from "@/components/ui/FullPageLoader";
 import { placeOrder } from "@/features/checkout/actions/place-order";
 import { CHECKOUT_COPY } from "@/features/checkout/config/copy";
 import { CheckoutSubmit } from "@/features/checkout/components/CheckoutSubmit";
@@ -26,8 +27,11 @@ export function CheckoutForm({ email }: { email?: string }) {
     }
   }, [state.ok, state.orderId, clearCart, router]);
 
+  const isRedirecting = state.ok && Boolean(state.orderId);
+
   return (
     <form action={formAction} className="grid gap-8 lg:grid-cols-[1fr_24rem]">
+      {isRedirecting ? <FullPageLoader label="Redirecting to payment" /> : null}
       <div className="space-y-8">
         {email ? <p className="text-surface-400 text-xs">Signed in as {email}</p> : null}
         <ShippingFields fieldErrors={state.fieldErrors} />

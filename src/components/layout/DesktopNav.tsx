@@ -13,7 +13,7 @@ export function DesktopNav() {
         <Link
           key={item.href}
           href={item.href}
-          className="text-surface-300 hover:bg-surface-800 hover:text-accent rounded-full px-4 py-2 text-xs font-black tracking-[0.14em] uppercase transition-colors duration-[var(--duration-normal)]"
+          className="text-surface-300 hover:bg-surface-800 hover:text-accent rounded-full px-4 py-2 text-xs font-black tracking-[0.14em] uppercase transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
         >
           {item.label}
         </Link>

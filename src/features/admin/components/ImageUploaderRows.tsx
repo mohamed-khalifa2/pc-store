@@ -24,7 +24,7 @@ type ImageUploaderRowsProps = {
   fit: "cover" | "contain";
   busy: boolean;
   onChoose: () => void;
-  onMove: (index: number, direction: -1 | 1) => void;
+  onChangePath: (index: number) => void;
   onRemovePath: (index: number) => void;
   onRemovePending: (id: string) => void;
   onRetry: (item: PendingUpload) => void;
@@ -41,7 +41,7 @@ export function ImageUploaderRows({
   fit,
   busy,
   onChoose,
-  onMove,
+  onChangePath,
   onRemovePath,
   onRemovePending,
   onRetry,
@@ -58,9 +58,7 @@ export function ImageUploaderRows({
             src={resolveAssetUrl(path, bucket, fallback)}
             path={path}
             fit={fit}
-            canMoveUp={index > 0}
-            canMoveDown={index < paths.length - 1}
-            onMove={(direction) => onMove(index, direction)}
+            onChange={() => onChangePath(index)}
             onRemove={() => onRemovePath(index)}
           />
         ))}

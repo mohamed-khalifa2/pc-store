@@ -1,36 +1,37 @@
-# Artwork sources and replacement
+# Artwork and fallbacks
 
-The hero and the six default category images use real PC components with transparent backgrounds. The files are stored locally so `next/image` can optimize them; the remaining banner, product, and extra-category artwork still uses SVG/WebP placeholders.
+The store ships with an empty catalog. Categories, products, banners, bundles, and hero
+artwork are created through the admin dashboard, and uploaded images live in Supabase
+Storage. No demo category, product, or banner artwork is bundled with the app.
 
-## Current artwork
+## Shipped fallbacks
 
-| Area           | Local file                                    | Source                                                                                                                                                   | Author                                                | License                                                         |
-| -------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------- |
-| Hero collage   | `public/images/hero/hero-components.png`      | Composite of the CPU, GPU, memory, storage, and case sources below                                                                                       | See individual sources                                | CC BY-SA 4.0 composite (contains CC BY-SA source images)        |
-| CPUs           | `public/images/categories/cpus.png`           | [AMD Ryzen 5 2600 transparent](<https://commons.wikimedia.org/wiki/File:AMD_Ryzen_5_2600_(39851733273)_remix_transparent.png>)                           | Original photo by Fritzchens Fritz; cutout by AGreuet | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
-| Motherboards   | `public/images/categories/motherboards.png`   | [Motherboards comparison](https://commons.wikimedia.org/wiki/File:Motherboards.png)                                                                      | Kyle Wiens (iFixit), Max Timchenko                    | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/)  |
-| Graphics cards | `public/images/categories/graphics-cards.png` | [Sapphire Radeon R9 290X transparent](https://commons.wikimedia.org/wiki/File:Sapphire_Radeon_R9_290X-front_oblique_PNr%C2%B00437_remix_transparent.png) | Original photo by D-Kuru; cutout by AGreuet           | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)        |
-| Memory         | `public/images/categories/memory.png`         | [Viper DDR4 RAM](https://commons.wikimedia.org/wiki/File:Viper_DDR4_Ram_-_3004.png)                                                                      | Amada44                                               | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0)  |
-| Storage        | `public/images/categories/storage.png`        | [Patriot P210 1TB SSD](https://commons.wikimedia.org/wiki/File:2023_Dysk_SSD_Patriot_P210_1TB.jpg)                                                       | Jacek Halicki                                         | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)  |
-| PC cases       | `public/images/categories/pc-cases.png`       | [Full Tower computer case](https://commons.wikimedia.org/wiki/File:Computer_case_-_Full_Tower.jpg)                                                       | Dmitry Makeev                                         | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)  |
+| Area       | Path                                       | Notes                                                          |
+| ---------- | ------------------------------------------ | -------------------------------------------------------------- |
+| Products   | `public/images/products/generic.svg`       | Used when a product has no uploaded image.                     |
+| Categories | `public/images/categories/placeholder.svg` | Used when a category has no uploaded image.                    |
+| Hero       | none                                       | `home.hero.image` renders only after an admin uploads artwork. |
+| Banners    | none                                       | Banners render only from active rows with an uploaded image.   |
 
-All sources were retrieved from Wikimedia Commons. The CPU, GPU, memory, and motherboard files already had transparent backgrounds. The SSD and case had uniform studio backgrounds, which were removed with an edge-connected color key before trimming and resizing. The hero collage layers the finished component cutouts on a transparent canvas.
+## Where images live
 
-Attribution for the composite: CPU by Fritzchens Fritz / AGreuet (CC0); GPU by D-Kuru / AGreuet (CC BY 3.0); memory by Amada44 (CC BY-SA 3.0); SSD by Jacek Halicki (CC BY-SA 4.0); case by Dmitry Makeev (CC BY-SA 4.0). The collage is shared under CC BY-SA 4.0 because it incorporates CC BY-SA material.
+- Hero artwork: `site-assets` bucket under the `hero/` prefix.
+- Category images: `site-assets` bucket under the `categories/` prefix.
+- Product images: `product-images` bucket.
+- Banner images: `banners` bucket.
 
-## Remaining placeholders
-
-| Area             | Path                                       | Notes                                                                     |
-| ---------------- | ------------------------------------------ | ------------------------------------------------------------------------- |
-| Banners          | `public/images/banners/*.svg`              | Full-bleed campaign artwork                                               |
-| Products         | `public/images/products/generic.svg`       | Shared product fallback                                                   |
-| Extra categories | `categories/*.webp` in `supabase/seed.sql` | Power Supplies, CPU Coolers, and Monitors have no dedicated local art yet |
+Forms store bucket-relative paths in Postgres. `resolveAssetUrl()` converts them to public
+Supabase URLs; local fallback paths are returned only when a stored value is missing.
 
 ## Replacement rules
 
-1. Keep transparent backgrounds for hero and category component art. The card/hero images use `object-contain` so the whole component remains visible.
-2. Keep generous transparent padding around the hero collage so the parallax and pointer-tilt transforms do not clip it.
-3. Store raster images as PNG locally; `next/image` serves optimized modern formats at request time. Remote Supabase paths remain `unoptimized` by design.
-4. Update `HERO_ARTWORK` in `src/features/scroll-hero/config/hero-artwork.ts` when replacing the hero image, including its intrinsic width and height.
-5. Update `DEFAULT_CATEGORIES` in `src/features/categories/config/defaults.ts`, the matching `image_path` values in `supabase/seed.sql`, and the admin fallback in `src/features/categories/components/admin/CategoryForm.tsx` when replacing category art.
-6. Record any new source, author, and license in this file before shipping the asset.
+1. Upload catalog and campaign images through the admin dashboard so they are stored in
+   Supabase. Do not add demo catalog art to `public/`.
+2. Keep transparent backgrounds for category component art. Category cards and detail
+   heroes use `object-contain`, so the whole component stays visible.
+3. The product fallback and category fallback are neutral SVGs. Replace them only if the
+   fallback design changes; they are not part of the catalog.
+4. Upload hero artwork in **Admin → Content**. An empty `home.hero.image` hides the hero
+   image and the copy takes the full width.
+5. Record any new licensed source, author, and license here before shipping an asset that
+   is bundled in the repository.

@@ -14,8 +14,8 @@ import type { AdminSiteContentEntry } from "@/features/site-content/types.admin"
 
 const TEXTAREA_CLASS = [
   "bg-surface-900 border-surface-700 w-full rounded-md border px-4 py-3 text-sm text-white",
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
-  "focus-visible:ring-offset-2 focus-visible:ring-offset-black-950",
+  "focus-visible:outline-none",
+  "focus-visible:ring-offset-2",
 ].join(" ");
 
 const FIELDS: readonly { key: SiteContentKey; label: string; multiline?: boolean }[] = [

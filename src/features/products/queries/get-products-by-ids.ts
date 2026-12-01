@@ -1,9 +1,7 @@
 import { z } from "zod";
 
 import { createPublicClient } from "@/lib/supabase/server";
-import type { Json } from "@/lib/supabase/types";
 
-import { DEFAULT_PRODUCT_DETAILS } from "@/features/products/config/detail-defaults";
 import { checkoutCatalogRowSchema } from "@/features/products/schemas/checkout";
 import type { CheckoutProductData } from "@/features/products/types";
 
@@ -24,7 +22,7 @@ export async function getProductsByIds(ids: string[]): Promise<CheckoutProductDa
       .in("id", productIds)
       .order("sort_order", { ascending: true });
 
-    if (error) return defaultCheckoutProducts(productIds);
+    if (error) return [];
 
     const parsed = z.array(checkoutCatalogRowSchema).safeParse(data ?? []);
     if (!parsed.success) return [];
@@ -38,23 +36,6 @@ export async function getProductsByIds(ids: string[]): Promise<CheckoutProductDa
       specs: row.specs,
     }));
   } catch {
-    return defaultCheckoutProducts(productIds);
+    return [];
   }
-}
-
-function defaultCheckoutProducts(ids: string[]): CheckoutProductData[] {
-  return DEFAULT_PRODUCT_DETAILS.filter((product) => ids.includes(product.id)).map((product) => {
-    const specs: Json = Object.fromEntries(
-      product.specs.map((spec) => [spec.label.toLowerCase().replaceAll(" ", "_"), spec.value]),
-    );
-
-    return {
-      id: product.id,
-      name: product.name,
-      sku: product.sku,
-      priceEgp: product.priceEgp,
-      stock: product.stock,
-      specs,
-    };
-  });
 }

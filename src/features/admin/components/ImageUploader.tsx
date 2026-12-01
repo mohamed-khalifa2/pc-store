@@ -109,16 +109,13 @@ export function ImageUploader({
     setBusy(false);
   }
 
-  function move(index: number, direction: -1 | 1) {
-    const target = index + direction;
-    if (target < 0 || target >= paths.length) return;
-    const next = [...paths];
-    [next[index], next[target]] = [next[target]!, next[index]!];
-    setPaths(next);
-  }
-
   function removePath(index: number) {
     setPaths((current) => current.filter((_path, position) => position !== index));
+  }
+
+  function changePath(index: number) {
+    removePath(index);
+    inputRef.current?.click();
   }
 
   return (
@@ -142,7 +139,7 @@ export function ImageUploader({
         fit={fit}
         busy={busy}
         onChoose={() => inputRef.current?.click()}
-        onMove={move}
+        onChangePath={changePath}
         onRemovePath={removePath}
         onRemovePending={removePending}
         onRetry={retry}

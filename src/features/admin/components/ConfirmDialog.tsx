@@ -1,8 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/Button";
+import { LoadingButton } from "@/components/ui/LoadingButton";
 import { ADMIN_COPY } from "@/features/admin/config/copy";
 import { AdminToast } from "@/features/admin/components/AdminToast";
 import { adminFailure, type AdminActionResult } from "@/features/admin/lib/action-result";
@@ -23,13 +25,17 @@ export function ConfirmDialog({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [pending, setPending] = useState(false);
   const [result, setResult] = useState<AdminActionResult | null>(null);
+  const router = useRouter();
 
   async function handleConfirm() {
     setPending(true);
     try {
       const next = await action();
       setResult(next);
-      if (next.ok) dialogRef.current?.close();
+      if (next.ok) {
+        dialogRef.current?.close();
+        router.refresh();
+      }
     } catch {
       setResult(adminFailure(ADMIN_COPY.unexpectedError));
     } finally {
@@ -68,9 +74,15 @@ export function ConfirmDialog({
           >
             {ADMIN_COPY.cancel}
           </Button>
-          <Button type="button" size="sm" onClick={handleConfirm} disabled={pending}>
-            {pending ? ADMIN_COPY.saving : ADMIN_COPY.confirm}
-          </Button>
+          <LoadingButton
+            type="button"
+            size="sm"
+            onClick={handleConfirm}
+            loading={pending}
+            loadingText={ADMIN_COPY.saving}
+          >
+            {ADMIN_COPY.confirm}
+          </LoadingButton>
         </div>
       </dialog>
       <AdminToast result={result} onDismiss={() => setResult(null)} />

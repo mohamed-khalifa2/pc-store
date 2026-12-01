@@ -51,13 +51,19 @@ export async function ProductDetail({ slug }: ProductDetailProps) {
             aria-label="Breadcrumb"
             className="text-surface-500 flex flex-wrap gap-2 text-xs font-black tracking-[0.12em] uppercase"
           >
-            <Link href={ROUTES.products} className="hover:text-accent">
+            <Link
+              href={ROUTES.products}
+              className="hover:text-accent transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
+            >
               {PRODUCT_COPY.catalogTitle}
             </Link>
             {product.category && (
               <>
                 <span aria-hidden="true">/</span>
-                <Link href={ROUTES.category(product.category.slug)} className="hover:text-accent">
+                <Link
+                  href={ROUTES.category(product.category.slug)}
+                  className="hover:text-accent transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
+                >
                   {product.category.name}
                 </Link>
               </>

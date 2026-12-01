@@ -13,7 +13,7 @@ export function OrdersList({ orders }: { orders: OrderSummary[] }) {
         <li key={order.id}>
           <Link
             href={ROUTES.order(order.id)}
-            className="border-surface-800 bg-surface-900/60 hover:border-accent rounded-card flex flex-wrap items-center justify-between gap-4 border p-6 transition-colors"
+            className="border-surface-800 bg-surface-900/60 hover:border-accent rounded-card flex flex-wrap items-center justify-between gap-4 border p-6 transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
           >
             <div className="space-y-2">
               <p className="font-mono text-sm font-bold text-white">{order.order_number}</p>
