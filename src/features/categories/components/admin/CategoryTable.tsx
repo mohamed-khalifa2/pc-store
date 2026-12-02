@@ -14,6 +14,7 @@ import { ADMIN_ROUTES } from "@/features/admin/config/routes";
 import { initialAdminResult, type AdminActionResult } from "@/features/admin/lib/action-result";
 import { deleteCategory } from "@/features/categories/actions/delete-category";
 import { reorderCategories } from "@/features/categories/actions/reorder-categories";
+import { CategoryHomeVisibilityButton } from "@/features/categories/components/admin/CategoryHomeVisibilityButton";
 import { CategoryVisibilityButton } from "@/features/categories/components/admin/CategoryVisibilityButton";
 import { CATEGORY_FORM_FIELDS } from "@/features/categories/schemas/admin-category";
 import type { AdminCategory } from "@/features/categories/types.admin";
@@ -70,7 +71,8 @@ export function CategoryTable({ rows }: CategoryTableProps) {
             <tr>
               <th className="px-4 py-3">Order</th>
               <th className="px-4 py-3">Category</th>
-              <th className="px-4 py-3">Visibility</th>
+              <th className="px-4 py-3">Visible</th>
+              <th className="px-4 py-3">Home page visible</th>
               <th className="px-4 py-3">Actions</th>
             </tr>
           </thead>
@@ -100,6 +102,9 @@ export function CategoryTable({ rows }: CategoryTableProps) {
                 </td>
                 <td className="px-4 py-4">
                   <CategoryVisibilityButton row={row} />
+                </td>
+                <td className="px-4 py-4">
+                  <CategoryHomeVisibilityButton row={row} />
                 </td>
                 <td className="px-4 py-4">
                   <div className="flex items-center gap-1">

@@ -1,12 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/Badge";
 import { ArrowUpRightIcon } from "@/components/ui/icons/ArrowUpRightIcon";
-import { BLUR_PLACEHOLDER, ROUTES } from "@/lib/constants";
-import { isRemoteUrl } from "@/lib/format/asset-url";
+import { ROUTES } from "@/lib/constants";
 import { formatEgp } from "@/lib/format/currency";
 
+import { ProductCardImage } from "@/features/products/components/ProductCardImage";
 import { PRODUCT_COPY } from "@/features/products/config/copy";
 import type { ProductCardData } from "@/features/products/types";
 
@@ -23,19 +22,7 @@ export function ProductCard({ product }: ProductCardProps) {
       className="rounded-card border-surface-800 bg-surface-900/60 group hover:border-accent ease-[var(--ease-out-expo)]-strong hover:shadow-card-hover relative block border p-4 transition-[transform,border-color,box-shadow] transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)] hover:-translate-y-1 focus-visible:-translate-y-1"
     >
       <div className="bg-surface-800 relative aspect-[4/3] overflow-hidden rounded-xl">
-        <Image
-          src={product.imageUrl}
-          alt={product.name}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
-          placeholder="blur"
-          blurDataURL={BLUR_PLACEHOLDER}
-          unoptimized={isRemoteUrl(product.imageUrl)}
-          className="object-cover opacity-0 transition-[transform,opacity] duration-[var(--duration-slow)] group-hover:scale-105 group-hover:opacity-100 data-[loaded=true]:opacity-85 data-[loaded=true]:group-hover:opacity-100 motion-reduce:transition-none"
-          onLoad={(event) => {
-            event.currentTarget.dataset.loaded = "true";
-          }}
-        />
+        <ProductCardImage src={product.imageUrl} alt={product.name} />
         <div
           aria-hidden="true"
           className="from-black-950/70 pointer-events-none absolute inset-0 bg-gradient-to-t to-transparent opacity-60"

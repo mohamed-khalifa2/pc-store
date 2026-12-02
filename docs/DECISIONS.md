@@ -1,5 +1,12 @@
 # Technical decisions — Phases 1, 2, 3, and 4
 
+## Category administration
+
+- Category slugs are generated on the server from the sanitized category name. The admin form does not accept a separate slug value.
+- `sort_order` and `published_at` remain internal database fields and are not editable in the category form. Categories are ordered by `sort_order`, and newly created categories are appended after the current maximum.
+- The category table exposes independent **Visible** and **Home page visible** toggles. Home-page category queries require both publication and `show_on_home = true`, then sort by `sort_order`.
+- Image uploads normalize common MIME aliases (including `image/jpg`, `image/pjpeg`, `image/x-png`, and `image/svg`) before destination allow-list validation.
+
 ## Scope
 
 Phase 1 established the foundation only: tooling, folder structure, design tokens, UI/layout primitives, base layout, placeholder home page, and validation commands.

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 
 import { ADMIN_ROUTES } from "@/features/admin/config/routes";
 import { AdminPageHeader } from "@/features/admin/components/AdminPageHeader";
 import { AdminPanel } from "@/features/admin/components/AdminPanel";
-import { CategoryForm } from "@/features/categories/components/admin/CategoryForm";
-import { getAdminCategories } from "@/features/categories/queries/get-admin-categories";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { NewCategoryForm } from "@/features/categories/components/admin/NewCategoryForm";
 
 export const metadata: Metadata = {
   title: "New category · Admin",
@@ -13,8 +14,6 @@ export const metadata: Metadata = {
 };
 
 export default async function NewAdminCategoryPage() {
-  const categories = await getAdminCategories();
-
   return (
     <div className="space-y-8">
       <AdminPageHeader
@@ -29,9 +28,20 @@ export default async function NewAdminCategoryPage() {
           </Link>
         }
       />
-      <AdminPanel>
-        <CategoryForm categories={categories} />
-      </AdminPanel>
+      <Suspense
+        fallback={
+          <AdminPanel>
+            <div aria-busy="true" className="space-y-6">
+              <Skeleton className="h-11 w-full" />
+              <Skeleton className="h-28 w-full" />
+              <Skeleton className="h-11 w-full" />
+              <Skeleton className="h-40 w-full" />
+            </div>
+          </AdminPanel>
+        }
+      >
+        <NewCategoryForm />
+      </Suspense>
     </div>
   );
 }

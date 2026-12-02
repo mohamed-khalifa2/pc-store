@@ -8,6 +8,7 @@ import { createPublicClient } from "@/lib/supabase/server";
 import { CATEGORY_FALLBACK_IMAGE } from "@/features/categories/config/images";
 import { categoryRowSchema } from "@/features/categories/schemas/category";
 import type { CategoryCardData } from "@/features/categories/types";
+import { isMissingColumnError } from "@/lib/supabase/query-errors";
 
 const SLUG_PATTERN = /^[a-z0-9-]+$/;
 
@@ -31,13 +32,27 @@ export async function getFeaturedCategories(
     let query = supabase
       .from("categories")
       .select("id, name, slug, description, image_path")
-      .eq("is_published", true);
+      .eq("is_published", true)
+      .eq("show_on_home", true);
 
     if (safeSlugs.length > 0) {
       query = query.in("slug", safeSlugs);
     }
 
-    const { data, error } = await query.order("sort_order", { ascending: true }).limit(safeLimit);
+    let { data, error } = await query.order("sort_order", { ascending: true }).limit(safeLimit);
+
+    if (isMissingColumnError(error)) {
+      let fallbackQuery = supabase
+        .from("categories")
+        .select("id, name, slug, description, image_path")
+        .eq("is_published", true);
+      if (safeSlugs.length > 0) fallbackQuery = fallbackQuery.in("slug", safeSlugs);
+      const fallback = await fallbackQuery
+        .order("sort_order", { ascending: true })
+        .limit(safeLimit);
+      data = fallback.data;
+      error = fallback.error;
+    }
 
     if (error) return [];
 

@@ -123,6 +123,7 @@ export type Database = {
           name: string;
           parent_id: string | null;
           published_at: string | null;
+          show_on_home: boolean;
           slug: string;
           sort_order: number;
           updated_at: string;
@@ -137,6 +138,7 @@ export type Database = {
           name: string;
           parent_id?: string | null;
           published_at?: string | null;
+          show_on_home?: boolean;
           slug: string;
           sort_order?: number;
           updated_at?: string;
@@ -150,6 +152,7 @@ export type Database = {
           name?: string;
           parent_id?: string | null;
           published_at?: string | null;
+          show_on_home?: boolean;
           slug?: string;
           sort_order?: number;
           updated_at?: string;

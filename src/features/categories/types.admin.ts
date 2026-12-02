@@ -7,6 +7,7 @@ export type AdminCategory = {
   parentId: string | null;
   sortOrder: number;
   isPublished: boolean;
+  showOnHome: boolean;
   publishedAt: string | null;
 };
 

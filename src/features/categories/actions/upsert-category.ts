@@ -10,6 +10,7 @@ import {
 import { formBoolean, formString } from "@/features/admin/lib/form-data";
 import { revalidatePublic } from "@/features/admin/lib/revalidate-public";
 import { removeImages } from "@/features/admin/lib/storage";
+import { isMissingColumnError } from "@/lib/supabase/query-errors";
 import {
   CATEGORY_FORM_FIELDS,
   categoryUpsertSchema,
@@ -25,7 +26,6 @@ export async function upsertCategory(formData: FormData): Promise<AdminActionRes
   const parsed = categoryUpsertSchema.safeParse({
     [CATEGORY_FORM_FIELDS.id]: formString(formData, CATEGORY_FORM_FIELDS.id),
     [CATEGORY_FORM_FIELDS.name]: formString(formData, CATEGORY_FORM_FIELDS.name),
-    [CATEGORY_FORM_FIELDS.slug]: formString(formData, CATEGORY_FORM_FIELDS.slug),
     [CATEGORY_FORM_FIELDS.description]: formString(formData, CATEGORY_FORM_FIELDS.description),
     [CATEGORY_FORM_FIELDS.parentId]: formString(formData, CATEGORY_FORM_FIELDS.parentId),
     [CATEGORY_FORM_FIELDS.imagePath]: formString(formData, CATEGORY_FORM_FIELDS.imagePath),
@@ -79,7 +79,7 @@ export async function upsertCategory(formData: FormData): Promise<AdminActionRes
       published_at: input.isPublished ? new Date().toISOString() : null,
     };
 
-    const result = input.id
+    let result = input.id
       ? await client
           .from("categories")
           .update(payload)
@@ -87,6 +87,27 @@ export async function upsertCategory(formData: FormData): Promise<AdminActionRes
           .select("id")
           .maybeSingle()
       : await client.from("categories").insert(payload).select("id").maybeSingle();
+
+    if (isMissingColumnError(result.error)) {
+      const legacyPayload = {
+        name: payload.name,
+        slug: payload.slug,
+        description: payload.description,
+        image_path: payload.image_path,
+        parent_id: payload.parent_id,
+        sort_order: payload.sort_order,
+        is_published: payload.is_published,
+        published_at: payload.published_at,
+      };
+      result = input.id
+        ? await client
+            .from("categories")
+            .update(legacyPayload)
+            .eq("id", input.id)
+            .select("id")
+            .maybeSingle()
+        : await client.from("categories").insert(legacyPayload).select("id").maybeSingle();
+    }
 
     if (result.error) return adminFailure("The category could not be saved.");
   } catch {

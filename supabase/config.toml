@@ -124,18 +124,18 @@ file_size_limit = "50MiB"
 
 [storage.buckets.product-images]
 public = true
-file_size_limit = "5MiB"
-allowed_mime_types = ["image/webp", "image/avif", "image/jpeg", "image/png"]
+file_size_limit = "3MiB"
+allowed_mime_types = ["image/jpeg", "image/jpg", "image/png", "image/webp"]
 
 [storage.buckets.banners]
 public = true
-file_size_limit = "5MiB"
-allowed_mime_types = ["image/webp", "image/avif", "image/jpeg", "image/png"]
+file_size_limit = "3MiB"
+allowed_mime_types = ["image/jpeg", "image/jpg", "image/png", "image/webp"]
 
 [storage.buckets.site-assets]
 public = true
-file_size_limit = "2MiB"
-allowed_mime_types = ["image/webp", "image/avif", "image/jpeg", "image/png", "image/svg+xml"]
+file_size_limit = "3MiB"
+allowed_mime_types = ["image/jpeg", "image/jpg", "image/png", "image/webp", "image/svg+xml"]
 
 # Allow connections via S3 compatible clients
 [storage.s3_protocol]

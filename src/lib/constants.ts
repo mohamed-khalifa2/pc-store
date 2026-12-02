@@ -64,7 +64,7 @@ export const FOOTER_LABELS = {
   follow: "Follow",
 } as const;
 
-export const SUPABASE_REQUEST_TIMEOUT_MS = 5000;
+export const SUPABASE_REQUEST_TIMEOUT_MS = 120000;
 
 export const CART_COUNT_PLACEHOLDER = 0;
 

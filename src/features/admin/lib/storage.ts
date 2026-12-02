@@ -5,8 +5,6 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { STORAGE_BUCKETS } from "@/lib/constants";
 import type { Database } from "@/lib/supabase/types";
 
-import { sanitizeImageFile } from "@/features/admin/lib/sanitize-image";
-
 import {
   adminFailure,
   adminSuccess,
@@ -20,11 +18,35 @@ export type AdminStorageBucket = (typeof STORAGE_BUCKETS)[keyof typeof STORAGE_B
 
 const MIME_EXTENSIONS: Record<string, string> = {
   "image/webp": "webp",
-  "image/avif": "avif",
   "image/jpeg": "jpg",
+  "image/jpg": "jpg",
   "image/png": "png",
   "image/svg+xml": "svg",
 };
+
+function resolveUploadMime(file: File): string {
+  const extension = file.name.split(".").pop()?.toLowerCase();
+  const mimeByExtension: Record<string, string> = {
+    jpg: "image/jpeg",
+    jpeg: "image/jpeg",
+    jfif: "image/jpeg",
+    png: "image/png",
+    webp: "image/webp",
+    svg: "image/svg+xml",
+  };
+  const normalizedType =
+    file.type === "image/jpg" || file.type === "image/pjpeg"
+      ? "image/jpeg"
+      : file.type === "image/x-png"
+        ? "image/png"
+        : file.type;
+
+  if (["image/jpeg", "image/png", "image/webp"].includes(normalizedType)) {
+    return normalizedType;
+  }
+  if (normalizedType === "image/svg+xml") return normalizedType;
+  return mimeByExtension[extension ?? ""] ?? "";
+}
 
 export function storagePath(prefix: string, file: File): string {
   const extension = MIME_EXTENSIONS[file.type] ?? "bin";
@@ -34,6 +56,13 @@ export function storagePath(prefix: string, file: File): string {
 
 function uploadErrorMessage(message: string): string {
   const normalized = message.toLowerCase();
+  if (
+    normalized.includes("aborted") ||
+    normalized.includes("aborterror") ||
+    normalized.includes("timeout")
+  ) {
+    return "The upload timed out. Please try the image again.";
+  }
   if (normalized.includes("bucket not found") || normalized.includes("bucket does not exist")) {
     return ADMIN_UPLOAD_ERRORS.bucketMissing;
   }
@@ -46,7 +75,7 @@ function uploadErrorMessage(message: string): string {
   if (normalized.includes("size") || normalized.includes("limit")) {
     return ADMIN_UPLOAD_ERRORS.tooLarge;
   }
-  return ADMIN_UPLOAD_ERRORS.failed;
+  return message;
 }
 
 export async function uploadImage(
@@ -59,29 +88,32 @@ export async function uploadImage(
     return adminFailure<string>("Choose a non-empty image file.");
   }
   const limits = ADMIN_UPLOAD_LIMITS[bucket];
-  if (!limits.mimeTypes.includes(file.type) || !MIME_EXTENSIONS[file.type]) {
+  const contentType = resolveUploadMime(file);
+  if (!contentType) {
     return adminFailure<string>(ADMIN_UPLOAD_ERRORS.invalidType);
   }
   if (file.size > limits.maxBytes) {
     return adminFailure<string>(ADMIN_UPLOAD_ERRORS.tooLarge);
   }
+  if (!limits.mimeTypes.includes(contentType)) {
+    return adminFailure<string>(ADMIN_UPLOAD_ERRORS.invalidType);
+  }
 
-  const sanitized = await sanitizeImageFile(file);
-  if (!sanitized.ok) return adminFailure<string>(sanitized.error ?? ADMIN_UPLOAD_ERRORS.failed);
+  const path = storagePath(prefix, new File([file], file.name, { type: contentType }));
+  try {
+    const { error } = await client.storage.from(bucket).upload(path, file, {
+      contentType,
+      cacheControl: "3600",
+      upsert: false,
+    });
 
-  const safeFile = sanitized.data;
-  if (!safeFile) return adminFailure<string>(ADMIN_UPLOAD_ERRORS.failed);
-
-  const path = storagePath(prefix, safeFile);
-  const { error } = await client.storage.from(bucket).upload(path, safeFile, {
-    contentType: safeFile.type,
-    cacheControl: "3600",
-    upsert: false,
-  });
-
-  return error
-    ? adminFailure<string>(uploadErrorMessage(error.message))
-    : adminSuccess(ADMIN_COPY.uploaded, path);
+    return error
+      ? adminFailure<string>(uploadErrorMessage(error.message))
+      : adminSuccess(ADMIN_COPY.uploaded, path);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Upload aborted";
+    return adminFailure<string>(uploadErrorMessage(message));
+  }
 }
 
 export async function removeImages(

@@ -7,9 +7,11 @@ import { ADMIN_COPY } from "@/features/admin/config/copy";
 import { adminCategoryRowSchema } from "@/features/categories/schemas/admin-category";
 import type { AdminCategory } from "@/features/categories/types.admin";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { isMissingRelationError } from "@/lib/supabase/query-errors";
+import { isMissingColumnError, isMissingRelationError } from "@/lib/supabase/query-errors";
 
 const CATEGORY_COLUMNS =
+  "id, name, slug, description, image_path, parent_id, sort_order, is_published, show_on_home, published_at";
+const LEGACY_CATEGORY_COLUMNS =
   "id, name, slug, description, image_path, parent_id, sort_order, is_published, published_at";
 
 export async function getAdminCategory(rawId: string): Promise<AdminCategory | null> {
@@ -19,11 +21,21 @@ export async function getAdminCategory(rawId: string): Promise<AdminCategory | n
   if (!id.success) return null;
 
   const client = createAdminClient();
-  const { data, error } = await client
+  let { data, error } = await client
     .from("categories")
     .select(CATEGORY_COLUMNS)
     .eq("id", id.data)
     .maybeSingle();
+
+  if (isMissingColumnError(error)) {
+    const legacy = await client
+      .from("categories")
+      .select(LEGACY_CATEGORY_COLUMNS)
+      .eq("id", id.data)
+      .maybeSingle();
+    data = legacy.data ? { ...legacy.data, show_on_home: true } : null;
+    error = legacy.error;
+  }
 
   if (isMissingRelationError(error)) return null;
   if (error) throw new Error(ADMIN_COPY.loadError);
@@ -42,6 +54,7 @@ export async function getAdminCategory(rawId: string): Promise<AdminCategory | n
     parentId: row.parent_id,
     sortOrder: row.sort_order,
     isPublished: row.is_published,
+    showOnHome: row.show_on_home,
     publishedAt: row.published_at,
   };
 }

@@ -68,7 +68,7 @@ export const categoryUpsertSchema = z
   })
   .transform((value) => ({
     ...value,
-    slug: value.slug && value.slug.length > 0 ? value.slug : slugifyCategoryName(value.name),
+    slug: slugifyCategoryName(value.name),
   }));
 
 export const categoryDeleteSchema = z.object({
@@ -84,6 +84,6 @@ export const adminCategoryRowSchema = z.object({
   parent_id: z.uuid().nullable(),
   sort_order: z.number().int(),
   is_published: z.boolean(),
-  show_on_home: z.boolean(),
+  show_on_home: z.boolean().optional().default(true),
   published_at: z.string().nullable(),
 });

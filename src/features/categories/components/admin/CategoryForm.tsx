@@ -24,8 +24,7 @@ const SELECT_CLASS =
   "bg-surface-900 border-surface-700 h-11 w-full rounded-md border px-4 text-sm text-white";
 const TEXTAREA_CLASS =
   "bg-surface-900 border-surface-700 min-h-28 w-full rounded-md border px-4 py-3 text-sm text-white";
-const CHECKBOX_CLASS =
-  "border-surface-700 bg-surface-900 accent-accent h-5 w-5 rounded border";
+const CHECKBOX_CLASS = "border-surface-700 bg-surface-900 accent-accent h-5 w-5 rounded border";
 
 type CategoryFormState = AdminActionResult & { saved: boolean };
 
@@ -55,7 +54,6 @@ export function CategoryForm({ categories, category }: CategoryFormProps) {
   return (
     <form action={formAction} className="space-y-6">
       {category ? <input type="hidden" name={F.id} value={category.id} readOnly /> : null}
-      {category ? <input type="hidden" name={F.slug} value={category.slug} readOnly /> : null}
 
       <FormField label="Name" htmlFor="category-name" error={err(F.name)}>
         <Input
@@ -104,7 +102,7 @@ export function CategoryForm({ categories, category }: CategoryFormProps) {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <FormField label="Visibility" error={err(F.isPublished)}>
-          <label className="border-surface-700 flex h-12 cursor-pointer items-center gap-3 rounded-md border px-4 text-sm font-bold transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)] hover:border-surface-500">
+          <label className="border-surface-700 hover:border-surface-500 flex h-12 cursor-pointer items-center gap-3 rounded-md border px-4 text-sm font-bold transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]">
             <input
               type="checkbox"
               name={F.isPublished}
@@ -115,7 +113,7 @@ export function CategoryForm({ categories, category }: CategoryFormProps) {
           </label>
         </FormField>
         <FormField label="Home page" error={err(F.showOnHome)}>
-          <label className="border-surface-700 flex h-12 cursor-pointer items-center gap-3 rounded-md border px-4 text-sm font-bold transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)] hover:border-surface-500">
+          <label className="border-surface-700 hover:border-surface-500 flex h-12 cursor-pointer items-center gap-3 rounded-md border px-4 text-sm font-bold transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]">
             <input
               type="checkbox"
               name={F.showOnHome}
