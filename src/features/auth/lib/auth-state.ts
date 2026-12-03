@@ -2,6 +2,7 @@ export type AuthFieldErrors = {
   fullName?: string[];
   email?: string[];
   password?: string[];
+  acceptPolicies?: string[];
 };
 
 export type AuthState = {

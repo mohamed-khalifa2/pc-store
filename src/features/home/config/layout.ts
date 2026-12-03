@@ -44,7 +44,6 @@ export const HOME_LAYOUT = {
     id: "home-why-us",
     title: `Why ${SITE_NAME}`,
     subtitle: "Built by builders, backed by real support.",
-    points: ["Verified parts", "Fast delivery", "Upgrade advice", "Builder-tested picks"],
   },
   buildCta: {
     id: "home-build-cta",

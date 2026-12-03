@@ -7,6 +7,7 @@ export const AUTH_MESSAGES = {
   rateLimited: "Too many attempts. Please wait a moment and try again.",
   checkEmail: "Check your inbox to confirm your email address, then sign in.",
   checkFields: "Please fix the highlighted fields and try again.",
+  oauthFailed: "We could not open Google sign-in. Please try again or use your email.",
   generic: "Something went wrong. Please try again.",
 } as const;
 

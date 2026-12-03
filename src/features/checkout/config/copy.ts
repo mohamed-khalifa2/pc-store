@@ -19,6 +19,8 @@ export const CHECKOUT_COPY = {
   duplicateItem: "Your cart contains duplicate items. Review your cart.",
   invalidCart: "Your cart is invalid. Review your cart.",
   paymentUnavailable: "This payment method is not available yet. Choose another one.",
+  paymentStartFailed:
+    "Your order was saved, but the card payment could not start. Open your order to see its status.",
   placeOrderError: "We could not place your order. Please try again.",
   placeOrderSubmit: "Place order",
   placeOrderPending: "Placing order…",

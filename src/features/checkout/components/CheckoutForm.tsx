@@ -9,33 +9,55 @@ import { CHECKOUT_COPY } from "@/features/checkout/config/copy";
 import { CheckoutSubmit } from "@/features/checkout/components/CheckoutSubmit";
 import { CheckoutSummary } from "@/features/checkout/components/CheckoutSummary";
 import { PaymentOptions } from "@/features/checkout/components/PaymentOptions";
+import { PaymobIframe } from "@/features/checkout/components/PaymobIframe";
 import { ShippingFields } from "@/features/checkout/components/ShippingFields";
 import { useCheckoutCart } from "@/features/checkout/hooks/use-checkout-cart";
 import { initialCheckoutState } from "@/features/checkout/lib/checkout-state";
 import { CHECKOUT_FIELDS, ROUTES } from "@/lib/constants";
 
-export function CheckoutForm({ email }: { email?: string }) {
+type CheckoutFormProps = {
+  email?: string;
+  paymobAvailable: boolean;
+};
+
+export function CheckoutForm({ email, paymobAvailable }: CheckoutFormProps) {
   const router = useRouter();
   const { items, hydrated, clearCart } = useCheckoutCart();
   const itemsJson = JSON.stringify(items);
   const [state, formAction, pending] = useActionState(placeOrder, initialCheckoutState);
+  const paymentUrl = state.ok ? state.paymentUrl : undefined;
 
   useEffect(() => {
-    if (state.ok && state.orderId) {
+    if (state.ok) {
       clearCart();
+    }
+  }, [state.ok, clearCart]);
+
+  useEffect(() => {
+    if (state.ok && state.orderId && !state.paymentUrl) {
       router.push(ROUTES.order(state.orderId));
     }
-  }, [state.ok, state.orderId, clearCart, router]);
+  }, [state.ok, state.orderId, state.paymentUrl, router]);
 
-  const isRedirecting = state.ok && Boolean(state.orderId);
+  const isRedirecting = state.ok && Boolean(state.orderId) && !state.paymentUrl;
 
   return (
     <form action={formAction} className="grid gap-8 lg:grid-cols-[1fr_24rem]">
-      {isRedirecting ? <FullPageLoader label="Redirecting to payment" /> : null}
+      {isRedirecting ? <FullPageLoader label="Redirecting to your order" /> : null}
+      {paymentUrl && state.orderId ? (
+        <PaymobIframe
+          url={paymentUrl}
+          orderId={state.orderId}
+          orderNumber={state.orderNumber ?? ""}
+        />
+      ) : null}
       <div className="space-y-8">
         {email ? <p className="text-surface-400 text-xs">Signed in as {email}</p> : null}
         <ShippingFields fieldErrors={state.fieldErrors} />
-        <PaymentOptions error={state.fieldErrors[CHECKOUT_FIELDS.paymentProvider]?.[0]} />
+        <PaymentOptions
+          paymobAvailable={paymobAvailable}
+          error={state.fieldErrors[CHECKOUT_FIELDS.paymentProvider]?.[0]}
+        />
         {state.message ? (
           <p className="text-danger text-sm font-semibold" role={state.ok ? "status" : "alert"}>
             {state.message}

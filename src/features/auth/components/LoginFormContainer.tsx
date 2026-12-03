@@ -9,5 +9,5 @@ export async function LoginFormContainer({ searchParams }: { searchParams: Login
   const rawNext = params[NEXT_PARAM];
   const nextValue = Array.isArray(rawNext) ? rawNext[0] : rawNext;
 
-  return <LoginForm next={safeNextPath(nextValue)} />;
+  return <LoginForm next={safeNextPath(nextValue)} oauthFailed={params.error === "oauth"} />;
 }

@@ -1,5 +1,12 @@
 import type { ReactNode } from "react";
 
+import { GridBackground } from "@/components/layout/GridBackground";
+
 export default function AuthLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <div className="bg-black-950 min-h-screen">{children}</div>;
+  return (
+    <div className="min-h-screen">
+      <GridBackground />
+      {children}
+    </div>
+  );
 }

@@ -3,9 +3,11 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { requireUser } from "@/features/auth/lib/require-user";
+import { canRetryCardPayment } from "@/features/checkout/lib/retry-eligible";
 import { ORDER_COPY } from "@/features/orders/config/copy";
 import { OrderAddress } from "@/features/orders/components/OrderAddress";
 import { OrderItemsList } from "@/features/orders/components/OrderItemsList";
+import { OrderPayment } from "@/features/orders/components/OrderPayment";
 import { OrderStatusBadge } from "@/features/orders/components/OrderStatusBadge";
 import { OrderTotals } from "@/features/orders/components/OrderTotals";
 import { formatOrderDate } from "@/features/orders/lib/format-date";
@@ -35,6 +37,9 @@ export async function OrderDetail({ orderId }: { orderId: string }) {
   }
 
   const { order } = result;
+  const retryPayment = canRetryCardPayment(order)
+    ? { orderId: order.id, orderNumber: order.order_number }
+    : null;
 
   return (
     <section className="py-16 sm:py-24">
@@ -65,6 +70,11 @@ export async function OrderDetail({ orderId }: { orderId: string }) {
             phone={order.customer_phone}
           />
           <OrderItemsList items={order.order_items} />
+          <OrderPayment
+            provider={order.payment_provider}
+            status={order.payment_status}
+            retry={retryPayment}
+          />
         </div>
 
         <OrderTotals totalEgp={order.total_egp} />

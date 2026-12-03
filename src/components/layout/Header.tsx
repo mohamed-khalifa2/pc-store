@@ -1,9 +1,10 @@
-import { CartIndicator } from "@/components/layout/CartIndicator";
-import { DesktopNav } from "@/components/layout/DesktopNav";
+import { Suspense } from "react";
+
+import { HeaderActions } from "@/components/layout/HeaderActions";
 import { HeaderSearch } from "@/components/layout/HeaderSearch";
 import { Logo } from "@/components/layout/Logo";
-import { MobileNav } from "@/components/layout/MobileNav";
 import { Container } from "@/components/ui/Container";
+import { HeaderAuthActions } from "@/features/auth/components/HeaderAuthActions";
 
 export function Header() {
   return (
@@ -14,11 +15,9 @@ export function Header() {
         <div className="hidden flex-1 justify-center px-4 lg:flex">
           <HeaderSearch className="w-full max-w-md" />
         </div>
-        <div className="ml-auto flex items-center gap-2 sm:gap-4">
-          <DesktopNav />
-          <CartIndicator />
-          <MobileNav />
-        </div>
+        <Suspense fallback={<HeaderActions />}>
+          <HeaderAuthActions />
+        </Suspense>
       </Container>
     </header>
   );

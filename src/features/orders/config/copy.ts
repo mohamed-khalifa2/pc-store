@@ -16,5 +16,7 @@ export const ORDER_COPY = {
   statusLabel: "Status",
   placedLabel: "Placed",
   totalLabel: "Total",
+  paymentTitle: "Payment",
+  paymentUnknown: "Not recorded",
   dateLocale: "en-EG",
 } as const;

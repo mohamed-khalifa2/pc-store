@@ -1,9 +1,14 @@
-import { ROUTES } from "@/lib/constants";
+import { NAV_LABELS, ROUTES } from "@/lib/constants";
 
 export const PRIMARY_NAV_ITEMS = [
   { label: "Products", href: ROUTES.products },
   { label: "Bundles", href: ROUTES.bundles },
   { label: "Categories", href: ROUTES.categories },
+] as const;
+
+export const AUTH_NAV_ITEMS = [
+  { label: NAV_LABELS.login, href: ROUTES.login },
+  { label: NAV_LABELS.register, href: ROUTES.signup },
 ] as const;
 
 export const FOOTER_NAV_ITEMS = [

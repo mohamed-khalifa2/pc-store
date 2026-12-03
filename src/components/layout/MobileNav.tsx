@@ -3,17 +3,23 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 
-import { PRIMARY_NAV_ITEMS } from "@/components/layout/nav-items";
+import { HeaderSearch } from "@/components/layout/HeaderSearch";
+import { AUTH_NAV_ITEMS, PRIMARY_NAV_ITEMS } from "@/components/layout/nav-items";
 import { buttonClassName } from "@/components/ui/button-styles";
 import { CloseIcon } from "@/components/ui/icons/CloseIcon";
 import { MenuIcon } from "@/components/ui/icons/MenuIcon";
-import { NAV_LABELS } from "@/lib/constants";
+import { LogoutButton } from "@/features/auth/components/LogoutButton";
+import { AUTH_COPY } from "@/features/auth/lib/copy";
+import { NAV_LABELS, ROUTES } from "@/lib/constants";
 
-import { HeaderSearch } from "@/components/layout/HeaderSearch";
+type MobileNavProps = {
+  signedIn: boolean;
+};
 
-export function MobileNav() {
+export function MobileNav({ signedIn }: MobileNavProps) {
   const [isOpen, setIsOpen] = useState(false);
   const panelId = useId();
+  const close = () => setIsOpen(false);
 
   return (
     <div className="md:hidden">
@@ -39,7 +45,7 @@ export function MobileNav() {
         }`}
       >
         <div className="mb-5 lg:hidden">
-          <HeaderSearch onSubmit={() => setIsOpen(false)} />
+          <HeaderSearch onSubmit={close} />
         </div>
         <ul className="flex flex-col">
           {PRIMARY_NAV_ITEMS.map((item) => (
@@ -47,7 +53,7 @@ export function MobileNav() {
               <Link
                 href={item.href}
                 className="text-surface-200 hover:text-accent block py-3 text-base font-black tracking-[0.12em] uppercase transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
-                onClick={() => setIsOpen(false)}
+                onClick={close}
                 tabIndex={isOpen ? 0 : -1}
               >
                 {item.label}
@@ -55,6 +61,33 @@ export function MobileNav() {
             </li>
           ))}
         </ul>
+        <div className="border-surface-800 mt-4 grid gap-2 border-t pt-4 sm:grid-cols-2">
+          {signedIn ? (
+            <>
+              <Link
+                href={ROUTES.orders}
+                className={buttonClassName("secondary", "sm", "w-full")}
+                onClick={close}
+                tabIndex={isOpen ? 0 : -1}
+              >
+                {AUTH_COPY.ordersTitle}
+              </Link>
+              <LogoutButton className="w-full" />
+            </>
+          ) : (
+            AUTH_NAV_ITEMS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={buttonClassName("secondary", "sm", "w-full")}
+                onClick={close}
+                tabIndex={isOpen ? 0 : -1}
+              >
+                {item.label}
+              </Link>
+            ))
+          )}
+        </div>
       </nav>
     </div>
   );

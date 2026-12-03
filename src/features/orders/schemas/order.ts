@@ -1,12 +1,16 @@
 import { z } from "zod";
 
 import { SHIPPING_KEYS } from "@/features/checkout/config/shipping-keys";
-import { ORDER_STATUS_LABELS } from "@/lib/constants";
+import { ORDER_STATUS_LABELS, PAYMENT_STATUS_LABELS, type PaymentStatus } from "@/lib/constants";
 
 export type OrderStatus = keyof typeof ORDER_STATUS_LABELS;
 
 export const orderStatusSchema = z.custom<OrderStatus>(
   (value): value is OrderStatus => typeof value === "string" && value in ORDER_STATUS_LABELS,
+);
+
+export const paymentStatusSchema = z.custom<PaymentStatus>(
+  (value): value is PaymentStatus => typeof value === "string" && value in PAYMENT_STATUS_LABELS,
 );
 
 export const shippingAddressSchema = z
@@ -45,6 +49,8 @@ export const orderRowSchema = z.object({
   placed_at: z.string(),
   customer_email: z.string().nullable(),
   customer_phone: z.string().nullable(),
+  payment_provider: z.string().nullable(),
+  payment_status: paymentStatusSchema,
   shipping_address: addressFromJson,
 });
 

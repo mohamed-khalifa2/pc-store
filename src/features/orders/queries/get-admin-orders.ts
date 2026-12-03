@@ -13,7 +13,7 @@ import { isMissingRelationError } from "@/lib/supabase/query-errors";
 export const ALL_ORDER_STATUSES = "all";
 
 const ORDER_COLUMNS =
-  "id, order_number, user_id, status, total_egp, currency, placed_at, customer_email, customer_phone, shipping_address";
+  "id, order_number, user_id, status, total_egp, currency, placed_at, customer_email, customer_phone, shipping_address, payment_provider, payment_status";
 
 export async function getAdminOrders(status: OrderStatus | null): Promise<OrderSummary[]> {
   await requireAdmin();

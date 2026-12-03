@@ -1,3 +1,4 @@
+import { PAYMENT_COPY } from "@/features/checkout/config/payment-copy";
 import { PAYMENT_PROVIDERS } from "@/lib/constants";
 
 export type PaymentOption = {
@@ -16,8 +17,8 @@ export const PAYMENT_OPTIONS: readonly PaymentOption[] = [
   },
   {
     id: PAYMENT_PROVIDERS.paymob,
-    label: "PayMob",
-    description: "Card payment is being connected and is not available yet.",
+    label: "Card payment",
+    description: PAYMENT_COPY.paymobDescription,
     available: false,
   },
 ];

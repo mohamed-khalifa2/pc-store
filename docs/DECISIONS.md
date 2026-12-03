@@ -375,3 +375,63 @@ Official docs were checked before implementation. Direct fetches to `supabase.co
 - `ConfirmDialog` calls `router.refresh()` after a successful delete so admin tables reflect removals immediately.
 - Admin saves now use `updateTag()` through `revalidatePublic()`. `revalidateTag(tag, "max")` kept serving one stale response, so a storefront visit right after creating or deleting a bundle could still show the previous state. `updateTag()` makes the next request wait for fresh cached data, matching the read-your-own-writes rule for Server Actions.
 - Unused demo artwork (`public/images/banners/*.svg` and the six category PNGs) was deleted. The neutral SVG product and category fallbacks remain.
+
+## Fixed home layout and PHANTOM identity (2026-12-02)
+
+- The storefront home order is fixed in code: hero, banners, new arrivals, featured products, bundles, categories, why-us, then the remaining informational sections. Bundles are omitted entirely when `getBundles()` returns no valid definitions.
+- The fixed composition lives in `src/features/home/config/layout.ts` and `HomeContent.tsx`; Pages only compose. There is no admin home-section builder, and the `home_sections` table is no longer read by the storefront.
+- The store name is `PHANTOM`, the header logo is a single bold word, and search submits to `/search?q=...` where products and bundles are both searched.
+- Banner admin treats the hero artwork as a fixed first row: it cannot be reordered, hidden, or deleted. Ordinary banners keep CRUD and placement controls, but there is no drag-to-order UI.
+- Category admin uses `sort_order` internally for home ordering and `show_on_home` for per-category visibility. The form has no sort-order or published-at inputs; new categories are appended after the current maximum, and slugs are generated server-side from the sanitized name.
+- The category form labels the two checks **Visible** and **Home page visible**. Home queries require both publication and `show_on_home = true`, then sort by `sort_order`.
+- Uploaded raster images are re-encoded with `sharp` before storage. SVG uploads are rejected when they contain script, event-handler, `foreignObject`, `iframe`, `object`, `embed`, or `javascript:` patterns.
+- Loading and layout stability use `nextjs-toploader`, `Spinner`, `LoadingButton`, `FullPageLoader`, `Skeleton`, image fade-in after `onLoad`, `min-h-dvh`, and skeletons that mirror final card/button dimensions. Async buttons keep a stable size, expose `aria-busy`, and do not double-submit.
+- Theme tokens live only in `globals.css`: deep green-charcoal blacks, accent green `#b8ff2e`, highlight `#c9b37a`, dark-theme only. Components contain no hardcoded hex values or inline `style={{}}`; hover/focus motion is transform/opacity only and covered by the reduced-motion override.
+
+## Authentication expansion (2026-12-02)
+
+- Email/password login and registration remain Server Actions validated with Zod. Registration collects name, email, password, and an explicit policies checkbox; the password field has an accessible show/hide toggle and enforces at least 8 characters.
+- Google sign-in is available on both forms. The Server Action calls `supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo } })`, where `redirectTo` points at `/auth/callback` with a validated `next` value.
+- `/auth/callback` accepts either an OAuth `code` (exchanged with `exchangeCodeForSession`) or an email `token_hash` (verified with `verifyOtp`). Redirect targets are always re-validated with `safeNextPath()`; the fallback is `/orders`.
+- Signup stores `full_name`, `accepted_policies`, and `policies_accepted_at` in user metadata and sends the confirmation email back through `/auth/callback?next=/orders`.
+- Header auth entries use icon-only links with accessible names; mobile navigation keeps explicit text actions. Failed OAuth returns to `/login?error=oauth` and renders a friendly message.
+
+## Paymob card payments (2026-12-02)
+
+- Card payments use Paymob's Intention API (`POST https://accept.paymob.com/v1/intention/` with `Authorization: Token <secret key>`) and render the returned payment key in Paymob's hosted iframe inside the checkout page. Only COD and card are offered.
+- `PAYMOB_SECRET_KEY`, `PAYMOB_HMAC_SECRET`, `PAYMOB_INTEGRATION_ID`, and `PAYMOB_IFRAME_ID` are server-only environment values. Card payments stay disabled unless all four are present; `.env.example` documents them. `PAYMOB_API_KEY` is not used by the Intention flow and was removed from validation.
+- The intention includes the authoritative EGP total in piasters, the order number as the item name, the order UUID as `special_reference` (retries use a unique `<order number>-<timestamp>` value so Paymob does not treat the intention as a duplicate), and the checkout shipping details as Paymob billing data.
+- Order payment state is stored on `public.orders` through migration `202612020001_add_order_payment_fields.sql`: `payment_provider`, `payment_status`, `paymob_order_id`, `paymob_transaction_id`, and `paid_at`. Unique partial indexes prevent duplicate Paymob ids.
+- Both Paymob callbacks are verified with HMAC-SHA-512 and a constant-time comparison. The message concatenates, in Paymob's documented order: `amount_cents`, `created_at`, `currency`, `error_occured`, `has_parent_transaction`, transaction `id`, `integration_id`, `is_3d_secure`, `is_auth`, `is_capture`, `is_refunded`, `is_standalone_payment`, `is_voided`, order `id`, `owner`, `pending`, `source_data.pan`, `source_data.sub_type`, `source_data.type`, and `success`.
+- The processed callback is `POST /api/payments/paymob`; the response callback is `GET /api/payments/paymob/response`. The response endpoint accepts Paymob's real `order` query key as well as the documented `order_id` spelling.
+- Reconciliation is idempotent and only runs after signature verification. It matches the Paymob order id, rejects transactions from a different integration id, requires the amount in cents and currency to match the stored order, ignores pending transactions, and never downgrades `paid` or `refunded` orders. Refunded transactions set `payment_status = refunded`; successful ones set `paid`, `paid_at`, and move a pending order to `paid`.
+- The response callback only drives the customer experience. The acknowledged source of truth is the processed webhook, which can arrive even when the customer never returns. Both endpoints revalidate the `orders` cache tag.
+- Paymob dashboard configuration required outside this repo: set the integration's processed callback URL to `${NEXT_PUBLIC_SITE_URL}/api/payments/paymob`, its response callback URL to `${NEXT_PUBLIC_SITE_URL}/api/payments/paymob/response`, and use the same test/live mode for the secret key, HMAC secret, integration id, and iframe id.
+- The missing Paymob credentials in this workspace prevent live card verification; the card option stays disabled until they are set, and COD remains the active checkout path. Complete a test-mode card payment after the four values and dashboard callbacks are configured.
+- `pnpm check` and `pnpm build` pass after the payment and auth changes. The new order-payment migration was applied to the linked Supabase project and a follow-up dry run reported no pending migrations.
+
+## Signed-in header, order queries, and card retry (2026-12-03)
+
+- The store header now reflects the session. `HeaderActions` renders icon links to `/orders` and an icon-only logout form for signed-in visitors, and login/register icons otherwise. The mobile panel keeps explicit text actions and shows "My orders" plus logout when signed in.
+- The header auth state is read inside a `Suspense` boundary (`HeaderAuthActions`), so storefront pages stay partially prerendered: the static shell ships the signed-out icons and the per-request hole streams the real state. The fallback and resolved actions have identical icon sizes, so no layout shift is introduced.
+- The cart indicator aria-label pluralises correctly ("Cart, 1 item" vs "Cart, 2 items") using `NAV_LABELS.cartItem` / `cartItems`.
+- `getAdminOrders()` now selects `payment_provider` and `payment_status`. The shared `orderRowSchema` started requiring those fields when payments were added, and the admin list was throwing its load error because the explicit column list omitted them. Detail queries already used `*` and were unaffected.
+- Orders with a failed or abandoned card payment expose a **Retry card payment** action on the order detail page. `retryOrderPayment` is a Server Action that re-checks ownership through RLS, requires a pending order, the Paymob provider, and a payment status that is neither `paid` nor `refunded`, then creates a new intention and stores the new Paymob order id. `canRetryCardPayment()` is shared by the action and the UI so both agree.
+- Retries send `special_reference = "<order number>-<timestamp>"`; the first intention keeps the order UUID. Correlation still uses the stored Paymob order id, so the reference shape is only merchant-facing.
+- Card payments remain disabled without the four Paymob values, so the retry action returns "This order can no longer be paid online" instead of reaching Paymob. The pending-order path is ready but unverified end to end.
+- Local verification with the production build: a COD order completed through the UI (cart, checkout, order detail), the admin orders list rendered it, and the order was deleted with its stock restored afterwards. `POST /api/payments/paymob` returned 400 for a malformed body and 401 for a well-formed body with a bad HMAC; the response callback redirected to `/orders?payment=failed`.
+- CLS measured with `PerformanceObserver` on the production build was 0.00 on `/`, `/products`, `/products/test`, and `/checkout`, and 0.077 on `/orders` (footer settled after fonts loaded), all under the 0.1 target. Lighthouse in the in-app browser reported Accessibility, Best Practices, and SEO each at 100 on the home page; performance and real-device runs still need a hosted environment.
+- Live card testing is still blocked by the missing Paymob credentials and dashboard callback configuration. Google OAuth likewise needs the provider configured in Supabase/Google before it can be exercised.
+
+## Why PHANTOM bento and contact CTA (2026-12-03)
+
+- The Why PHANTOM cards use a `variant` prop (`default` | `featured`). The featured "Upgrade advice" card spans two columns and two rows on desktop and renders the primary "Ask a builder" CTA. Both variants keep the same border, spotlight, reveal, and hover styling.
+- Desktop uses a 4-column, 2-row bento: "Verified parts" and "Fast delivery" stack in column 1, "Upgrade advice" spans columns 2-3 across both rows, and "Builder-tested picks" occupies column 4 across both rows. Feature data carries an explicit `placement` so the grid stays declarative. Mobile is one column; at `sm` both the featured and tall cards span the full two-column width.
+- No WhatsApp URL existed in config, so the CTA derives its link from the editable `contact.phone` site setting through `whatsappUrl()` (`src/lib/format/whatsapp-url.ts`, local numbers get the +20 country code) and falls back to `mailto:` with `contact.email`. The component contains no hardcoded URL.
+
+## Compact bento halves and global grid (2026-12-03)
+
+- The two stacked Why PHANTOM cards use a third `compact` variant that turns horizontal at `lg` (icon/index block beside text, smaller padding and type). Each stacked card is now about half the height of the two-row featured/tall cards: measured 132 px rows at 1440 px wide, with the featured card at 284 px (`2 x 132 + 20 gap`), so the bento reads as one row per card with the first two sharing a row's height.
+- A single `GridBackground` server component (`src/components/layout/GridBackground.tsx`) owns the public site backdrop: a `position: fixed`, `inset-0`, `-z-10` layer with a 40 px white grid at 3.5% opacity, a top-down radial mask, and two brand-green radial glows. It renders once per public layout (`(store)` and `(auth)`) and on the root 404/error fallbacks, never in `/admin`.
+- The base page colour moved from `body` to `html`; `body` is now transparent and no longer paints its own gradient, so the fixed grid stays visible behind every public section. Section-level grid/glow duplicates were removed from Why PHANTOM and the auth shell, while intentional solid surfaces (cards, hero artwork overlay, footer panel) were left opaque.
+- Because the grid is decorative and fixed, it adds no layout height: verified zero horizontal overflow at 390 px and 1440 px, and the hero still paints above the grid (`-z-10` with an isolated hero section).

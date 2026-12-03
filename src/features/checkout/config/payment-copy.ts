@@ -1,5 +1,15 @@
 export const PAYMENT_COPY = {
   codConfirmation: "Order confirmed. Pay with cash when it arrives.",
-  paymobMissingConfig: "PayMob is missing its server configuration.",
-  paymobNotImplemented: "TODO: create a PayMob payment session and return its redirect URL.",
+  paymobDescription: "Pay securely by card. The payment form opens here.",
+  paymobMissingConfig: "Card payment is not configured yet.",
+  paymobRequestFailed: "We could not start the card payment. Please try again.",
+  iframeEyebrow: "// Secure payment",
+  iframeTitle: "Secure card payment",
+  iframeHint: "Complete the payment in this window. You will return to your order automatically.",
+  viewOrder: "View order",
+  retryAction: "Retry card payment",
+  retryPending: "Opening payment",
+  retryHint: "Your order stays reserved while you complete the card payment.",
+  retryUnavailable: "This order can no longer be paid online.",
+  retryError: "We could not reopen the card payment. Please try again.",
 } as const;

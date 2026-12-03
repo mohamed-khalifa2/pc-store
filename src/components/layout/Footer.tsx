@@ -25,7 +25,7 @@ export async function Footer() {
   const shippingNote = getSiteText(content, SITE_CONTENT_KEYS.shippingNote, "");
 
   return (
-    <footer className="border-surface-800 bg-black-950 relative border-t py-16">
+    <footer className="border-surface-800 relative border-t py-16">
       <div className="from-accent/40 via-accent/5 pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r to-transparent" />
       <Container>
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_0.9fr_1.1fr]">

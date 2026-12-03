@@ -3,6 +3,7 @@ import { BundlesSection } from "@/features/bundles/components/BundlesSection";
 import { getBundles } from "@/features/bundles/queries/get-bundles";
 import { getFeaturedCategories } from "@/features/categories/queries/get-featured-categories";
 import { HomeJsonLd } from "@/features/home/components/HomeJsonLd";
+import { WhyPhantomSection } from "@/features/home/components/why-phantom/WhyPhantomSection";
 import { HOME_LAYOUT } from "@/features/home/config/layout";
 import { BannersSection } from "@/features/home/sections/BannersSection";
 import { BuildCtaBand } from "@/features/home/sections/BuildCtaBand";
@@ -13,10 +14,12 @@ import { HomeHeroSection } from "@/features/home/sections/HomeHeroSection";
 import { NewArrivalsSection } from "@/features/home/sections/NewArrivalsSection";
 import { NewsletterSection } from "@/features/home/sections/NewsletterSection";
 import { OurStorySection } from "@/features/home/sections/OurStorySection";
-import { WhyUsSection } from "@/features/home/sections/WhyUsSection";
 import { getFeaturedProducts } from "@/features/products/queries/get-featured-products";
 import { getNewArrivals } from "@/features/products/queries/get-new-arrivals";
+import { SITE_CONTENT_KEYS } from "@/features/site-content/config/keys";
+import { getSiteText } from "@/features/site-content/lib/get-site-text";
 import { getSiteContent } from "@/features/site-content/queries/get-site-content";
+import { whatsappUrl } from "@/lib/format/whatsapp-url";
 
 export async function HomeContent() {
   const [content, allBanners, products, newArrivals, bundles, categories] = await Promise.all([
@@ -31,6 +34,10 @@ export async function HomeContent() {
     ...banner,
     variant: HOME_LAYOUT.banners.variants[index % HOME_LAYOUT.banners.variants.length],
   }));
+  const email = getSiteText(content, SITE_CONTENT_KEYS.email, "");
+  const supportHref =
+    whatsappUrl(getSiteText(content, SITE_CONTENT_KEYS.phone, "")) ??
+    (email ? `mailto:${email}` : null);
 
   return (
     <>
@@ -41,7 +48,7 @@ export async function HomeContent() {
       <FeaturedProductsSection products={products} />
       {bundles.length > 0 ? <BundlesSection bundles={bundles} /> : null}
       <FeaturedCategoriesSection categories={categories} />
-      <WhyUsSection />
+      <WhyPhantomSection supportHref={supportHref} />
       <BuildCtaBand />
       <OurStorySection />
       <NewsletterSection />

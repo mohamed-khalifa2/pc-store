@@ -6,6 +6,7 @@ export type CheckoutState = {
   fieldErrors: CheckoutFieldErrors;
   orderId?: string;
   orderNumber?: string;
+  paymentUrl?: string;
 };
 
 export const initialCheckoutState: CheckoutState = {

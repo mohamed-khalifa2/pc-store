@@ -44,6 +44,10 @@ export const ROUTES = {
   refundPolicy: "/refund-policy",
   login: "/login",
   signup: "/signup",
+  authCallback: "/auth/callback",
+  account: "/account",
+  accountProfile: "/account/profile",
+  accountOrders: "/account/orders",
   admin: "/admin",
 } as const;
 
@@ -55,6 +59,10 @@ export const NAV_LABELS = {
   menuOpen: "Open menu",
   menuClose: "Close menu",
   cart: "Cart",
+  cartItem: "item",
+  cartItems: "items",
+  login: "Log in",
+  register: "Create account",
 } as const;
 
 export const FOOTER_LABELS = {
@@ -79,6 +87,40 @@ export const PAYMENT_PROVIDERS = {
 } as const;
 
 export type PaymentProviderId = (typeof PAYMENT_PROVIDERS)[keyof typeof PAYMENT_PROVIDERS];
+
+export const PAYMENT_STATUS = {
+  unpaid: "unpaid",
+  pending: "pending",
+  paid: "paid",
+  failed: "failed",
+  refunded: "refunded",
+} as const;
+
+export type PaymentStatus = (typeof PAYMENT_STATUS)[keyof typeof PAYMENT_STATUS];
+
+export const PAYMENT_PROVIDER_LABELS: Record<PaymentProviderId, string> = {
+  cod: "Cash on delivery",
+  paymob: "Card payment (Paymob)",
+};
+
+export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {
+  unpaid: "Pay on delivery",
+  pending: "Awaiting payment",
+  paid: "Paid",
+  failed: "Payment failed",
+  refunded: "Refunded",
+};
+
+export const PAYMOB = {
+  baseUrl: "https://accept.paymob.com",
+  currency: "EGP",
+  intentionPath: "/v1/intention/",
+  iframePath: "/api/acceptance/iframes",
+  webhookPath: "/api/payments/paymob",
+  responsePath: "/api/payments/paymob/response",
+  hmacQuery: "hmac",
+  requestTimeoutMs: 15000,
+} as const;
 
 export const ORDER_STATUS_LABELS = {
   pending: "Pending",

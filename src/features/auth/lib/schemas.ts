@@ -16,4 +16,7 @@ export const signupSchema = z.object({
     .string()
     .min(8, { error: "Password must be at least 8 characters." })
     .max(128, { error: "Password must be 128 characters or fewer." }),
+  acceptPolicies: z.literal(true, {
+    error: "Accept the policies to create your account.",
+  }),
 });

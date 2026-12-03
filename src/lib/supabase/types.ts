@@ -277,6 +277,11 @@ export type Database = {
           customer_phone: string | null;
           id: string;
           order_number: string;
+          paid_at: string | null;
+          payment_provider: string | null;
+          payment_status: string;
+          paymob_order_id: number | null;
+          paymob_transaction_id: number | null;
           placed_at: string;
           shipping_address: NonNullable<Json>;
           status: string;
@@ -293,6 +298,11 @@ export type Database = {
           customer_phone?: string | null;
           id?: string;
           order_number: string;
+          paid_at?: string | null;
+          payment_provider?: string | null;
+          payment_status?: string;
+          paymob_order_id?: number | null;
+          paymob_transaction_id?: number | null;
           placed_at?: string;
           shipping_address?: NonNullable<Json>;
           status?: string;
@@ -308,6 +318,11 @@ export type Database = {
           customer_phone?: string | null;
           id?: string;
           order_number?: string;
+          paid_at?: string | null;
+          payment_provider?: string | null;
+          payment_status?: string;
+          paymob_order_id?: number | null;
+          paymob_transaction_id?: number | null;
           placed_at?: string;
           shipping_address?: NonNullable<Json>;
           status?: string;

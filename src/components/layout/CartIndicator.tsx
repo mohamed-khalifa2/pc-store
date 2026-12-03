@@ -12,12 +12,13 @@ export function CartIndicator() {
   const count = hydrated ? storedCount : CART_COUNT_PLACEHOLDER;
 
   const showCount = count > 0;
+  const itemLabel = count === 1 ? NAV_LABELS.cartItem : NAV_LABELS.cartItems;
 
   return (
     <button
       type="button"
       onClick={openCart}
-      aria-label={`${NAV_LABELS.cart}, ${count} items`}
+      aria-label={`${NAV_LABELS.cart}, ${count} ${itemLabel}`}
       className={buttonClassName(
         "ghost",
         "sm",

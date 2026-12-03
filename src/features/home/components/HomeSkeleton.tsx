@@ -15,7 +15,7 @@ export function HomeSkeleton() {
     <div aria-busy="true">
       <HomeHeroSkeleton />
 
-      <div className="border-surface-800 bg-black-900 border-y py-10" aria-hidden="true">
+      <div className="border-surface-800 border-y py-10" aria-hidden="true">
         <div className="flex flex-wrap justify-center gap-8">
           {Array.from({ length: 6 }, (_, index) => (
             <Skeleton key={index} className="h-6 w-20" />
