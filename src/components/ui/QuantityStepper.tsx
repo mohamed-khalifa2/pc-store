@@ -37,7 +37,7 @@ export function QuantityStepper({
         aria-label={decreaseLabel}
         onClick={() => onChange(value - 1)}
       >
-        <MinusIcon className={isCompact ? "size-4" : "size-5"} />
+        <MinusIcon className={isCompact ? "size-5" : "size-6"} />
       </Button>
       <span
         aria-live="polite"
@@ -56,7 +56,7 @@ export function QuantityStepper({
         aria-label={increaseLabel}
         onClick={() => onChange(value + 1)}
       >
-        <PlusIcon className={isCompact ? "size-4" : "size-5"} />
+        <PlusIcon className={isCompact ? "size-5" : "size-6"} />
       </Button>
     </div>
   );

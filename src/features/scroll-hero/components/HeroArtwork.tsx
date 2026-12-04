@@ -19,23 +19,21 @@ export function HeroArtwork({ src, alt = "", imageRef, onLoad }: HeroArtworkProp
     <div
       ref={imageRef}
       data-hero-artwork
-      className="relative mx-auto flex aspect-square w-full max-w-[30rem] items-center justify-center lg:max-w-[40rem]"
+      className="relative mx-auto flex w-fit max-w-full items-center justify-center"
     >
-      <div className="relative w-full">
-        <div className="animate-hero-float relative aspect-[1338/1085] w-full motion-reduce:animate-none">
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            sizes={HERO_ARTWORK_SIZES}
-            placeholder="blur"
-            blurDataURL={BLUR_PLACEHOLDER}
-            preload
-            draggable={false}
-            className="object-contain drop-shadow-[0_28px_60px_rgba(0,0,0,0.65)]"
-            onLoad={onLoad}
-          />
-        </div>
+      <div className="animate-hero-float relative aspect-[1338/1085] h-[clamp(6rem,20svh,14rem)] max-w-full motion-reduce:animate-none sm:h-[clamp(11rem,30svh,20rem)] lg:h-[24rem] xl:h-[30rem]">
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes={HERO_ARTWORK_SIZES}
+          placeholder="blur"
+          blurDataURL={BLUR_PLACEHOLDER}
+          preload
+          draggable={false}
+          className="object-contain drop-shadow-[0_28px_60px_rgba(0,0,0,0.65)]"
+          onLoad={onLoad}
+        />
       </div>
       <div
         aria-hidden="true"

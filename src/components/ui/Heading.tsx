@@ -9,7 +9,7 @@ const HEADING_TAGS = {
 } as const;
 
 const HEADING_SIZES = {
-  display: "text-5xl leading-[0.92] sm:text-7xl lg:text-8xl",
+  display: "text-5xl leading-[1.05] sm:text-7xl xl:text-8xl",
   section: "text-3xl leading-tight sm:text-5xl",
   card: "text-xl leading-snug sm:text-2xl",
 } as const;

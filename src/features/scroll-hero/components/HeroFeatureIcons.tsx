@@ -13,12 +13,12 @@ export function HeroFeatureIcons() {
       {FEATURES.map((feature) => (
         <div
           key={feature.label}
-          className="border-surface-800/60 flex items-center gap-3 border-b py-5 sm:border-b-0"
+          className="border-surface-800/60 flex items-center gap-2 border-b py-1.5 sm:gap-3 sm:border-b-0 sm:py-4 lg:py-5"
         >
           <span className="text-accent">
-            <HeroIcon name={feature.icon} />
+            <HeroIcon name={feature.icon} className="size-5 sm:size-6" />
           </span>
-          <span className="text-surface-200 text-[0.7rem] font-black tracking-[0.14em] uppercase">
+          <span className="text-surface-200 text-[0.65rem] font-black tracking-[0.14em] uppercase sm:text-[0.7rem]">
             {feature.label}
           </span>
         </div>

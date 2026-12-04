@@ -35,7 +35,7 @@ export function HeroHeader({
   const hasArtwork = Boolean(imageSrc);
 
   return (
-    <div className="relative isolate flex min-h-svh flex-col overflow-hidden">
+    <div className="relative isolate flex min-h-[calc(100dvh-var(--header-height))] flex-col overflow-hidden">
       <div
         ref={glowRef}
         aria-hidden="true"
@@ -48,15 +48,15 @@ export function HeroHeader({
 
       <div
         className={cn(
-          "max-w-container-store relative mx-auto grid w-full flex-1 items-center gap-10 px-5 py-12 sm:gap-12 sm:px-8 sm:py-16 lg:gap-16 lg:px-12 lg:py-12",
+          "max-w-container-store relative mx-auto grid w-full flex-1 items-center gap-4 px-5 py-3 sm:gap-10 sm:px-8 sm:py-14 lg:gap-16 lg:px-12 lg:py-12",
           hasArtwork && "lg:grid-cols-[0.9fr_1.1fr]",
         )}
       >
-        <div ref={copyRef} className={cn(hasArtwork && "order-2 lg:order-1")}>
+        <div ref={copyRef} className={cn("min-w-0", hasArtwork && "order-2 lg:order-1")}>
           <HeroCopy title={title} subtitle={subtitle} steps={steps} />
         </div>
         {imageSrc ? (
-          <div className="order-1 lg:order-2">
+          <div className="order-1 min-w-0 lg:order-2">
             <div
               className={cn(
                 "transition-opacity duration-[var(--duration-normal)]",

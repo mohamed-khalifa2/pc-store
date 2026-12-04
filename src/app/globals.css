@@ -98,6 +98,8 @@
 @layer base {
   :root {
     color-scheme: dark;
+    /* Sticky site header height, including its bottom border. */
+    --header-height: 5rem;
   }
 
   input[type="number"]::-webkit-outer-spin-button,

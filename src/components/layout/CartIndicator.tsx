@@ -25,7 +25,7 @@ export function CartIndicator() {
         "relative size-12 min-h-12 rounded-full! px-0! transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]",
       )}
     >
-      <CartIcon aria-hidden="true" className="size-7 stroke-[2.2]" />
+      <CartIcon aria-hidden="true" className="size-[1.35rem]" />
       <span
         aria-hidden="true"
         className={`bg-accent text-black-950 absolute -top-0.5 -right-1 grid min-w-6 place-items-center rounded-full px-1.5 py-0.5 text-xs font-black tabular-nums shadow-[0_0_0_2px_var(--color-black-950)] transition-opacity duration-[var(--duration-normal)] ${
