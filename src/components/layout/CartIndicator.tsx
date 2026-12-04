@@ -20,9 +20,9 @@ export function CartIndicator() {
       onClick={openCart}
       aria-label={`${NAV_LABELS.cart}, ${count} ${itemLabel}`}
       className={buttonClassName(
-        "ghost",
+        "plain",
         "sm",
-        "hover:bg-surface-900/80 hover:text-accent relative size-12 rounded-full px-0 text-white transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]",
+        "relative size-12 min-h-12 rounded-full! px-0! transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]",
       )}
     >
       <CartIcon aria-hidden="true" className="size-7 stroke-[2.2]" />

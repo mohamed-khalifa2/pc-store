@@ -15,7 +15,7 @@ export function HomeSkeleton() {
     <div aria-busy="true">
       <HomeHeroSkeleton />
 
-      <div className="border-surface-800 border-y py-10" aria-hidden="true">
+      <div className="py-10" aria-hidden="true">
         <div className="flex flex-wrap justify-center gap-8">
           {Array.from({ length: 6 }, (_, index) => (
             <Skeleton key={index} className="h-6 w-20" />
@@ -30,7 +30,7 @@ export function HomeSkeleton() {
         </Container>
       </Section>
 
-      <Section className="border-surface-800 border-b">
+      <Section>
         <Container className="space-y-10">
           <SectionHeadingSkeleton />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
@@ -41,18 +41,7 @@ export function HomeSkeleton() {
         </Container>
       </Section>
 
-      <Section className="border-surface-800 border-b">
-        <Container className="space-y-10">
-          <SectionHeadingSkeleton />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-hidden="true">
-            {Array.from({ length: DEFAULT_SECTION_LIMITS.products }, (_, index) => (
-              <ProductCardSkeleton key={index} />
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      <Section className="border-surface-800 border-b">
+      <Section>
         <Container className="space-y-10">
           <SectionHeadingSkeleton />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-hidden="true">
@@ -63,7 +52,18 @@ export function HomeSkeleton() {
         </Container>
       </Section>
 
-      <Section className="border-surface-800 border-b">
+      <Section className="border-surface-800 bg-black-950 border-b">
+        <Container className="space-y-10">
+          <SectionHeadingSkeleton />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" aria-hidden="true">
+            {Array.from({ length: DEFAULT_SECTION_LIMITS.products }, (_, index) => (
+              <ProductCardSkeleton key={index} />
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      <Section>
         <Container className="space-y-10">
           <SectionHeadingSkeleton />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
@@ -80,7 +80,7 @@ export function HomeSkeleton() {
         </Container>
       </Section>
 
-      <Section className="border-surface-800 border-b">
+      <Section>
         <Container className="space-y-10">
           <SectionHeadingSkeleton />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-hidden="true">
@@ -91,13 +91,13 @@ export function HomeSkeleton() {
         </Container>
       </Section>
 
-      <Section className="border-surface-800 border-b">
+      <Section>
         <Container aria-hidden="true">
           <Skeleton className="rounded-card h-56 w-full" />
         </Container>
       </Section>
 
-      <Section className="border-surface-800 border-t">
+      <Section>
         <Container className="space-y-6 text-center" aria-hidden="true">
           <Skeleton className="mx-auto h-3 w-32" />
           <Skeleton className="mx-auto h-14 w-96 max-w-full" />

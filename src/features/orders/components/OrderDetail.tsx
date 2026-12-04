@@ -58,7 +58,7 @@ export async function OrderDetail({ orderId }: { orderId: string }) {
               {ORDER_COPY.placedLabel} {formatOrderDate(order.placed_at)}
             </p>
           </div>
-          <LinkButton href={ROUTES.orders} variant="secondary" size="sm">
+          <LinkButton href={ROUTES.orders} variant="secondary">
             {ORDER_COPY.backToOrders}
           </LinkButton>
         </header>

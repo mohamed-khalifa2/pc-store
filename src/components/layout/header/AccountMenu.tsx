@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils/cn";
 import { accountDisplayName, accountInitial } from "./account-display";
 
 const MENU_ITEM =
-  "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-surface-200 transition-[color,background-color,transform] duration-200 ease-[var(--ease-out-expo)] hover:translate-x-[3px] hover:bg-accent/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset motion-reduce:transition-none motion-reduce:hover:translate-x-0 [&_svg]:transition-colors [&_svg]:duration-200 hover:[&_svg]:text-accent";
+  "flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-surface-200 transition-[color,background-color,transform] duration-200 ease-[var(--ease-out-expo)] hover:translate-x-[3px] hover:bg-accent/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset motion-reduce:transition-none motion-reduce:hover:translate-x-0 [&_svg]:transition-colors [&_svg]:duration-200 hover:[&_svg]:text-accent";
 
 const ITEM_DELAYS = [
   "[animation-delay:45ms]",
@@ -53,7 +53,7 @@ export function AccountMenu({
       onKeyDown={onKeyDown}
       className={cn(
         "fixed top-[5.5rem] right-3 z-50 w-[250px] max-w-[calc(100vw-1.5rem)] origin-top-right rounded-2xl border border-white/15 bg-black/90 p-2 shadow-2xl backdrop-blur-xl",
-        "transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
+        "transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
         "sm:absolute sm:top-full sm:right-0 sm:mt-2",
         open
           ? "visible translate-y-0 scale-100 opacity-100"

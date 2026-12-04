@@ -24,7 +24,7 @@ export function FooterLinkList({ ariaLabel, heading, items }: FooterLinkListProp
           <li key={item.href}>
             <Link
               href={item.href}
-              className="text-surface-300 hover:text-accent text-sm font-bold tracking-[0.08em] uppercase transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
+              className="text-surface-300 hover:text-accent inline-flex min-h-11 items-center text-sm font-bold tracking-[0.08em] uppercase transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)] lg:min-h-0"
             >
               {item.label}
             </Link>

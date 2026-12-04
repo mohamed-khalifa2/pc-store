@@ -21,10 +21,10 @@ import { AccountMenu } from "./AccountMenu";
 import { accountDisplayName, accountInitial } from "./account-display";
 
 const GUEST_BUTTON =
-  "text-surface-200 hover:bg-white/5 hover:text-accent flex size-10 items-center justify-center rounded-full transition-[color,background-color,transform] duration-200 ease-[var(--ease-out-expo)] hover:scale-105 active:scale-95 focus-visible:ring-accent focus-visible:ring-offset-black-950 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transform-none";
+  "text-surface-200 hover:bg-white/5 hover:text-accent relative flex size-10 items-center justify-center rounded-full transition-[color,background-color,transform] duration-200 ease-[var(--ease-out-expo)] before:absolute before:-inset-0.5 before:content-[''] hover:scale-105 active:scale-95 focus-visible:ring-accent focus-visible:ring-offset-black-950 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transform-none";
 
 const ACCOUNT_BUTTON =
-  "bg-accent text-black-950 grid size-[34px] place-items-center rounded-full text-sm font-black uppercase transition-[transform,box-shadow] duration-200 ease-[var(--ease-out-expo)] hover:scale-105 hover:ring-2 hover:ring-accent hover:ring-offset-[3px] hover:ring-offset-black-950 active:scale-95 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-[3px] focus-visible:ring-offset-black-950 focus-visible:outline-none motion-reduce:transform-none";
+  "bg-black text-white ring-1 relative grid size-[34px] place-items-center rounded-full text-sm font-black uppercase transition-[transform,box-shadow] duration-200 ease-[var(--ease-out-expo)] before:absolute before:-inset-[5px] before:content-[''] hover:scale-105 hover:ring-offset-black-950 active:scale-95 focus-visible:ring-offset-[3px] focus-visible:ring-offset-black-950 focus-visible:outline-none motion-reduce:transform-none";
 
 export function AccountButton({ user }: { user: SessionUser | null }) {
   const menuId = useId();

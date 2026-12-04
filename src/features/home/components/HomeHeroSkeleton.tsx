@@ -3,7 +3,7 @@ import { Skeleton } from "@/components/ui/Skeleton";
 export function HomeHeroSkeleton() {
   return (
     <div
-      className="relative isolate flex h-dvh min-h-dvh flex-col overflow-hidden"
+      className="relative isolate flex min-h-svh flex-col overflow-hidden"
       aria-busy="true"
       aria-live="polite"
     >

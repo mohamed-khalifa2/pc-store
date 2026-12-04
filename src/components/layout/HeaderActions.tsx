@@ -12,7 +12,7 @@ type HeaderActionsProps = {
 
 export function HeaderActions({ user }: HeaderActionsProps) {
   return (
-    <div className="ml-auto flex items-center gap-2 sm:gap-4">
+    <div className="ml-auto flex items-center gap-1.5 sm:gap-4">
       <DesktopNav />
       {user === undefined ? <AccountPlaceholder /> : <AccountButton user={user} />}
       <CartIndicator />

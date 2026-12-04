@@ -123,12 +123,10 @@ export function ProductFilterForm({
         </label>
 
         <div className="flex items-center gap-5 lg:col-span-4">
-          <Button type="submit" size="sm">
-            {PRODUCT_COPY.applyFilters}
-          </Button>
+          <Button type="submit">{PRODUCT_COPY.applyFilters}</Button>
           <Link
             href={resetFiltersHref(action, fixedCategorySlug)}
-            className="text-surface-400 hover:text-accent text-xs font-black tracking-[0.12em] uppercase transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
+            className="text-surface-400 hover:text-accent inline-flex min-h-11 items-center text-xs font-black tracking-[0.12em] uppercase transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
           >
             {PRODUCT_COPY.resetFilters}
           </Link>

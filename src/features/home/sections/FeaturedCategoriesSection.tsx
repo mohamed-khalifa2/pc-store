@@ -15,7 +15,7 @@ export function FeaturedCategoriesSection({ categories }: FeaturedCategoriesSect
   if (categories.length === 0) return null;
 
   return (
-    <Section className="border-surface-800 border-b">
+    <Section>
       <Container className="space-y-10">
         <div className="space-y-3">
           <Heading level={2}>{HOME_LAYOUT.featuredCategories.title}</Heading>

@@ -14,7 +14,7 @@ export function FeaturedProductsSection({ products }: FeaturedProductsSectionPro
   if (products.length === 0) return null;
 
   return (
-    <Section className="border-surface-800 border-b">
+    <Section className="border-surface-800 bg-black-950 border-b">
       <Container className="space-y-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="space-y-3">

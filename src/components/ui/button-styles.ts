@@ -5,6 +5,7 @@ export const BUTTON_VARIANTS = {
   secondary:
     "border border-surface-700 bg-surface-900 text-white hover:border-accent-strong hover:bg-surface-800 hover:text-accent",
   ghost: "text-white hover:bg-surface-900 hover:text-accent",
+  plain: "text-white hover:text-accent",
 } as const;
 
 export const BUTTON_SIZES = {

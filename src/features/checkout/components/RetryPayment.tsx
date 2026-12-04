@@ -33,7 +33,6 @@ export function RetryPayment({ orderId, orderNumber }: RetryPaymentProps) {
     <div className="mt-5 space-y-3">
       <LoadingButton
         type="button"
-        size="sm"
         loading={pending}
         loadingText={PAYMENT_COPY.retryPending}
         onClick={handleRetry}

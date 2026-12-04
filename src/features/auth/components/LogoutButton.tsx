@@ -24,7 +24,7 @@ function LogoutSubmit({ iconOnly, className }: LogoutButtonProps) {
         loading={pending}
         aria-label={AUTH_COPY.logoutLabel}
         title={AUTH_COPY.logoutLabel}
-        className="text-surface-200 hover:bg-surface-900/80 hover:text-accent size-10 rounded-full px-0 transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
+        className="text-surface-200 hover:bg-surface-900/80 hover:text-accent size-10 min-h-11 min-w-11 rounded-full px-0 transition-colors duration-[var(--duration-normal)] ease-[var(--ease-out-expo)]"
       >
         <LogOutIcon className="size-[1.35rem]" />
       </LoadingButton>
@@ -35,7 +35,7 @@ function LogoutSubmit({ iconOnly, className }: LogoutButtonProps) {
     <LoadingButton
       type="submit"
       variant="ghost"
-      size="sm"
+      size="md"
       loading={pending}
       loadingText={AUTH_COPY.logoutLabel}
       className={className}

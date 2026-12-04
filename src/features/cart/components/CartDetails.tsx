@@ -25,11 +25,7 @@ export function CartDetails({ items }: CartDetailsProps) {
       <EmptyState
         title={CART_COPY.loadErrorTitle}
         description={CART_COPY.loadErrorDescription}
-        action={
-          <LinkButton href={ROUTES.products} size="sm">
-            {CART_COPY.shopProducts}
-          </LinkButton>
-        }
+        action={<LinkButton href={ROUTES.products}>{CART_COPY.shopProducts}</LinkButton>}
       />
     );
   }
@@ -40,11 +36,7 @@ export function CartDetails({ items }: CartDetailsProps) {
         icon={<CartIcon className="size-6" />}
         title={CART_COPY.emptyTitle}
         description={CART_COPY.emptyDescription}
-        action={
-          <LinkButton href={ROUTES.products} size="sm">
-            {CART_COPY.shopProducts}
-          </LinkButton>
-        }
+        action={<LinkButton href={ROUTES.products}>{CART_COPY.shopProducts}</LinkButton>}
       />
     );
   }

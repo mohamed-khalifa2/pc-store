@@ -28,7 +28,7 @@ export function BundlesSection({
   if (bundles.length === 0) return null;
 
   return (
-    <Section className="border-surface-800 border-b">
+    <Section>
       <Container className="space-y-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="space-y-3">

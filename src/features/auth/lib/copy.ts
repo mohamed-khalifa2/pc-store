@@ -2,6 +2,7 @@ export const AUTH_COPY = {
   loginEyebrow: "// ACCESS",
   loginTitle: "Welcome back.",
   loginDescription: "Sign in to track orders, save your build list, and check out faster.",
+  backHome: "Back to home",
   signupEyebrow: "// JOIN THE BUILD",
   signupTitle: "Create your account.",
   signupDescription: "One account for orders, saved addresses, and faster checkout.",

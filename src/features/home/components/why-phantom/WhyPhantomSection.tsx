@@ -36,11 +36,7 @@ type WhyPhantomSectionProps = {
 
 export function WhyPhantomSection({ supportHref }: WhyPhantomSectionProps) {
   return (
-    <Section
-      spacing="none"
-      aria-labelledby={HEADING_ID}
-      className="border-surface-800 border-b py-20 md:py-28"
-    >
+    <Section spacing="none" aria-labelledby={HEADING_ID} className="py-20 md:py-28">
       <Container className="relative space-y-10">
         <div className="max-w-2xl space-y-3">
           <Heading level={2} id={HEADING_ID}>

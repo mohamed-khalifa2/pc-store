@@ -6,7 +6,7 @@ import { BundleCardSkeleton } from "@/features/bundles/components/BundleCardSkel
 
 export function BundlesSkeleton() {
   return (
-    <Section className="border-surface-800 border-b" aria-busy="true">
+    <Section aria-busy="true">
       <Container className="space-y-10" aria-hidden="true">
         <div className="space-y-3">
           <Skeleton className="h-3 w-28" />

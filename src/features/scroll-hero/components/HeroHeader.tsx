@@ -35,7 +35,7 @@ export function HeroHeader({
   const hasArtwork = Boolean(imageSrc);
 
   return (
-    <div className="relative isolate flex h-dvh min-h-dvh flex-col overflow-hidden">
+    <div className="relative isolate flex min-h-svh flex-col overflow-hidden">
       <div
         ref={glowRef}
         aria-hidden="true"
@@ -48,7 +48,7 @@ export function HeroHeader({
 
       <div
         className={cn(
-          "max-w-container-store relative mx-auto grid min-h-0 flex-1 items-center gap-10 px-5 py-12 sm:gap-12 sm:px-8 sm:py-16 lg:gap-16 lg:px-12 lg:py-12",
+          "max-w-container-store relative mx-auto grid w-full flex-1 items-center gap-10 px-5 py-12 sm:gap-12 sm:px-8 sm:py-16 lg:gap-16 lg:px-12 lg:py-12",
           hasArtwork && "lg:grid-cols-[0.9fr_1.1fr]",
         )}
       >

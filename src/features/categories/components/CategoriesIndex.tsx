@@ -20,7 +20,7 @@ export async function CategoriesIndex() {
             {CATEGORY_COPY.indexEyebrow}
           </p>
           <Heading level={1}>{CATEGORY_COPY.indexTitle}</Heading>
-          <p className="text-surface-400 max-w-2xl">{CATEGORY_COPY.indexDescription}</p>
+          <p className="text-surface-400 max-w-2xl pt-3">{CATEGORY_COPY.indexDescription}</p>
         </header>
 
         {categories.length === 0 ? (

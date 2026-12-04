@@ -46,7 +46,7 @@ export function PaymobIframe({ url, orderId, orderNumber }: PaymobIframeProps) {
           </p>
           <p className="truncate font-mono text-sm font-bold text-white">{orderNumber}</p>
         </div>
-        <LinkButton href={ROUTES.order(orderId)} variant="secondary" size="sm">
+        <LinkButton href={ROUTES.order(orderId)} variant="secondary">
           {PAYMENT_COPY.viewOrder}
         </LinkButton>
       </div>

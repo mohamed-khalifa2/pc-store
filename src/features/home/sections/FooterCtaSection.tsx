@@ -9,7 +9,7 @@ import { HOME_LAYOUT } from "@/features/home/config/layout";
 export function FooterCtaSection() {
   const href = safeHref(HOME_LAYOUT.footerCta.href, "/products");
   return (
-    <Section className="border-surface-800 border-t">
+    <Section>
       <Container className="space-y-8 py-20 text-center">
         <p className="text-accent font-mono text-xs font-black tracking-[0.24em] uppercase">
           The next build

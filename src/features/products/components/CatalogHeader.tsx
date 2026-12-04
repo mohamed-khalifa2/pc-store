@@ -17,7 +17,7 @@ export function CatalogHeader({ eyebrow, title, description, count }: CatalogHea
           {eyebrow}
         </p>
         <Heading level={1}>{title}</Heading>
-        <p className="text-surface-400 max-w-2xl">{description}</p>
+        <p className="text-surface-400 max-w-2xl pt-3">{description}</p>
       </div>
       <Badge tone="neutral" className="self-start px-4 py-2 sm:self-end">
         {count}

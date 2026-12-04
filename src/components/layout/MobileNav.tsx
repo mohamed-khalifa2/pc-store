@@ -28,7 +28,7 @@ export function MobileNav({ signedIn }: MobileNavProps) {
         aria-controls={panelId}
         aria-expanded={isOpen}
         aria-label={isOpen ? NAV_LABELS.menuClose : NAV_LABELS.menuOpen}
-        className={buttonClassName("secondary", "sm", "size-10 px-0")}
+        className={buttonClassName("secondary", "sm", "size-11 min-h-11 min-w-11 px-0!")}
         onClick={() => setIsOpen((current) => !current)}
       >
         {isOpen ? <CloseIcon /> : <MenuIcon />}
@@ -65,8 +65,8 @@ export function MobileNav({ signedIn }: MobileNavProps) {
           {signedIn ? (
             <>
               <Link
-                href={ROUTES.orders}
-                className={buttonClassName("secondary", "sm", "w-full")}
+                href={ROUTES.accountOrders}
+                className={buttonClassName("secondary", "md", "w-full")}
                 onClick={close}
                 tabIndex={isOpen ? 0 : -1}
               >
@@ -79,7 +79,7 @@ export function MobileNav({ signedIn }: MobileNavProps) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={buttonClassName("secondary", "sm", "w-full")}
+                className={buttonClassName("secondary", "md", "w-full")}
                 onClick={close}
                 tabIndex={isOpen ? 0 : -1}
               >

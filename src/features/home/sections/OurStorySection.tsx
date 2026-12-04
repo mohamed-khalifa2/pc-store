@@ -9,7 +9,7 @@ import { HOME_LAYOUT } from "@/features/home/config/layout";
 export function OurStorySection() {
   const href = safeHref(HOME_LAYOUT.ourStory.href, "/about");
   return (
-    <Section className="border-surface-800 border-y">
+    <Section>
       <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
         <div className="space-y-4">
           <p className="text-accent font-mono text-xs font-black tracking-[0.24em] uppercase">
