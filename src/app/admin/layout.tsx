@@ -11,6 +11,13 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+/**
+ * Admin routes are auth-gated: signed-out visitors get the login screen instead
+ * of the child segment, so instant-navigation validation cannot render them.
+ * Opt the segment out instead of emitting a false-positive dev warning.
+ */
+export const instant = false;
+
 export default function AdminLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <Suspense

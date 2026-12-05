@@ -4,19 +4,13 @@ import Link from "next/link";
 import { useId, useState } from "react";
 
 import { HeaderSearch } from "@/components/layout/HeaderSearch";
-import { AUTH_NAV_ITEMS, PRIMARY_NAV_ITEMS } from "@/components/layout/nav-items";
+import { PRIMARY_NAV_ITEMS } from "@/components/layout/nav-items";
 import { buttonClassName } from "@/components/ui/button-styles";
 import { CloseIcon } from "@/components/ui/icons/CloseIcon";
 import { MenuIcon } from "@/components/ui/icons/MenuIcon";
-import { LogoutButton } from "@/features/auth/components/LogoutButton";
-import { AUTH_COPY } from "@/features/auth/lib/copy";
-import { NAV_LABELS, ROUTES } from "@/lib/constants";
+import { NAV_LABELS } from "@/lib/constants";
 
-type MobileNavProps = {
-  signedIn: boolean;
-};
-
-export function MobileNav({ signedIn }: MobileNavProps) {
+export function MobileNav() {
   const [isOpen, setIsOpen] = useState(false);
   const panelId = useId();
   const close = () => setIsOpen(false);
@@ -61,33 +55,6 @@ export function MobileNav({ signedIn }: MobileNavProps) {
             </li>
           ))}
         </ul>
-        <div className="border-surface-800 mt-4 grid gap-2 border-t pt-4 sm:grid-cols-2">
-          {signedIn ? (
-            <>
-              <Link
-                href={ROUTES.accountOrders}
-                className={buttonClassName("secondary", "md", "w-full")}
-                onClick={close}
-                tabIndex={isOpen ? 0 : -1}
-              >
-                {AUTH_COPY.ordersTitle}
-              </Link>
-              <LogoutButton className="w-full" />
-            </>
-          ) : (
-            AUTH_NAV_ITEMS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={buttonClassName("secondary", "md", "w-full")}
-                onClick={close}
-                tabIndex={isOpen ? 0 : -1}
-              >
-                {item.label}
-              </Link>
-            ))
-          )}
-        </div>
       </nav>
     </div>
   );

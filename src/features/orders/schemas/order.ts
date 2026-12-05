@@ -42,7 +42,7 @@ const addressFromJson = z.unknown().transform((value) => {
 export const orderRowSchema = z.object({
   id: z.uuid(),
   order_number: z.string().min(1),
-  user_id: z.uuid(),
+  user_id: z.uuid().nullable(),
   status: orderStatusSchema,
   total_egp: z.number().nonnegative(),
   currency: z.string(),

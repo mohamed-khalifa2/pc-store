@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en">
-      <body className={cn(geistSans.variable, geistMono.variable, "min-h-dvh text-white")}>
+      <body className={cn(geistSans.variable, geistMono.variable, "min-h-svh text-white")}>
         <NextTopLoader
           color="var(--color-accent)"
           showSpinner={false}

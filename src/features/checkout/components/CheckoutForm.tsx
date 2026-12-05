@@ -16,11 +16,10 @@ import { initialCheckoutState } from "@/features/checkout/lib/checkout-state";
 import { CHECKOUT_FIELDS, ROUTES } from "@/lib/constants";
 
 type CheckoutFormProps = {
-  email?: string;
   paymobAvailable: boolean;
 };
 
-export function CheckoutForm({ email, paymobAvailable }: CheckoutFormProps) {
+export function CheckoutForm({ paymobAvailable }: CheckoutFormProps) {
   const router = useRouter();
   const { items, hydrated, clearCart } = useCheckoutCart();
   const itemsJson = JSON.stringify(items);
@@ -52,10 +51,10 @@ export function CheckoutForm({ email, paymobAvailable }: CheckoutFormProps) {
         />
       ) : null}
       <div className="space-y-8">
-        {email ? <p className="text-surface-400 text-xs">Signed in as {email}</p> : null}
-        <ShippingFields fieldErrors={state.fieldErrors} />
+        <ShippingFields fieldErrors={state.fieldErrors} values={state.values} />
         <PaymentOptions
           paymobAvailable={paymobAvailable}
+          selected={state.values?.[CHECKOUT_FIELDS.paymentProvider]}
           error={state.fieldErrors[CHECKOUT_FIELDS.paymentProvider]?.[0]}
         />
         {state.message ? (

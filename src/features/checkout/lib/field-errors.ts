@@ -15,12 +15,14 @@ function isCheckoutFieldName(value: unknown): value is CheckoutFieldName {
 export function fieldError(
   field: CheckoutFieldName,
   message: string,
+  values?: Partial<Record<CheckoutFieldName, string>>,
 ): {
   ok: false;
   message: string;
   fieldErrors: CheckoutFieldErrors;
+  values?: Partial<Record<CheckoutFieldName, string>>;
 } {
-  return { ok: false, message, fieldErrors: { [field]: [message] } };
+  return { ok: false, message, fieldErrors: { [field]: [message] }, values };
 }
 
 export function validationError(error: z.ZodError): {

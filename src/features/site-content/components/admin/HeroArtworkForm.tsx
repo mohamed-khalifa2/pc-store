@@ -9,7 +9,7 @@ import { FormField } from "@/features/admin/components/FormField";
 import { ImageUploader } from "@/features/admin/components/ImageUploader";
 import { ADMIN_COPY } from "@/features/admin/config/copy";
 import { initialAdminResult, type AdminActionResult } from "@/features/admin/lib/action-result";
-import { HERO_IMAGE_PREFIX } from "@/features/scroll-hero/config/hero-artwork";
+import { HERO_IMAGE_PREFIX } from "@/features/home/config/hero";
 import { updateSiteContent } from "@/features/site-content/actions/update-site-content";
 import { SITE_CONTENT_KEYS } from "@/features/site-content/config/keys";
 import type { AdminSiteContentEntry } from "@/features/site-content/types.admin";

@@ -2,7 +2,6 @@ import { Container } from "@/components/ui/Container";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { LinkButton } from "@/components/ui/LinkButton";
-import { requireUser } from "@/features/auth/lib/require-user";
 import { canRetryCardPayment } from "@/features/checkout/lib/retry-eligible";
 import { ORDER_COPY } from "@/features/orders/config/copy";
 import { OrderAddress } from "@/features/orders/components/OrderAddress";
@@ -10,27 +9,41 @@ import { OrderItemsList } from "@/features/orders/components/OrderItemsList";
 import { OrderPayment } from "@/features/orders/components/OrderPayment";
 import { OrderStatusBadge } from "@/features/orders/components/OrderStatusBadge";
 import { OrderTotals } from "@/features/orders/components/OrderTotals";
+import { canAccessOrder } from "@/features/orders/lib/order-access";
 import { formatOrderDate } from "@/features/orders/lib/format-date";
 import { getOrderById } from "@/features/orders/queries/get-order-by-id";
 import { ROUTES } from "@/lib/constants";
 
+function NotFound() {
+  return (
+    <section className="py-16 sm:py-24">
+      <Container>
+        <EmptyState
+          title={ORDER_COPY.detailNotFound}
+          description={ORDER_COPY.detailNotFoundDescription}
+          action={<LinkButton href={ROUTES.orders}>{ORDER_COPY.backToOrders}</LinkButton>}
+        />
+      </Container>
+    </section>
+  );
+}
+
 export async function OrderDetail({ orderId }: { orderId: string }) {
-  const claims = await requireUser();
+  if (!(await canAccessOrder(orderId))) {
+    return <NotFound />;
+  }
+
   const result = await getOrderById(orderId);
 
   if (!result.ok) {
+    if (result.notFound) {
+      return <NotFound />;
+    }
+
     return (
       <section className="py-16 sm:py-24">
         <Container>
-          {result.notFound ? (
-            <EmptyState
-              title={ORDER_COPY.detailNotFound}
-              description={ORDER_COPY.detailNotFoundDescription}
-              action={<LinkButton href={ROUTES.orders}>{ORDER_COPY.backToOrders}</LinkButton>}
-            />
-          ) : (
-            <ErrorState description={result.message} />
-          )}
+          <ErrorState description={result.message} />
         </Container>
       </section>
     );
@@ -78,9 +91,6 @@ export async function OrderDetail({ orderId }: { orderId: string }) {
         </div>
 
         <OrderTotals totalEgp={order.total_egp} />
-        <p className="text-surface-500 text-xs">
-          {ORDER_COPY.signedInAs} {claims.email ?? claims.sub}
-        </p>
       </Container>
     </section>
   );

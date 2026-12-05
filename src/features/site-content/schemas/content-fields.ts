@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { HERO_IMAGE_PREFIX } from "@/features/scroll-hero/config/hero-artwork";
+import { HERO_IMAGE_PREFIX } from "@/features/home/config/hero";
 import { SITE_CONTENT_KEYS, type SiteContentKey } from "@/features/site-content/config/keys";
 
 const IMAGE_NAME = "[a-zA-Z0-9/_-]+\\.(png|webp|avif|jpe?g|svg)";

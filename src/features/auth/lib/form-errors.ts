@@ -3,7 +3,7 @@ import type { z } from "zod";
 import type { AuthFieldErrors, AuthState } from "@/features/auth/lib/auth-state";
 import { AUTH_MESSAGES } from "@/features/auth/lib/messages";
 
-const FIELD_NAMES = ["fullName", "email", "password", "acceptPolicies"] as const;
+const FIELD_NAMES = ["email", "password"] as const;
 
 type AuthFieldName = (typeof FIELD_NAMES)[number];
 

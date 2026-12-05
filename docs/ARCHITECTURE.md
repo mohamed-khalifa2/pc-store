@@ -2,7 +2,7 @@
 
 ## Principles
 
-- Server Components by default. `"use client"` only on the smallest interactive leaf (for example `MobileNav`, `error.tsx`, `ScrollHeroLoader`, `ParallaxBanner`, and `NewsletterSection`).
+- Server Components by default. `"use client"` only on the smallest interactive leaf (for example `MobileNav`, `error.tsx`, `ParallaxBanner`, and `NewsletterSection`).
 - Pages compose; they do not contain business logic.
 - One component per file, one responsibility per file, maximum ~150 code lines per file (lint-enforced).
 - Shared UI is dumb and reusable. Feature-specific UI stays under `src/features/<feature>/`.
@@ -17,8 +17,7 @@
 - `src/app/(store)/page.tsx`: composition-only home page; it wraps the async `HomeContent` renderer in Suspense with `HomeSkeleton` and renders sections in `home_sections.sort_order`.
 - `src/app/(store)/about` and `src/app/(store)/terms`: static pages rendered from `features/site-content/config/static-pages.ts` through `StaticPageView`.
 - `src/app/(store)/bundles`: public bundle catalog with Suspense and a dimension-matched bundle skeleton.
-- `src/app/(auth)/login` and `src/app/(auth)/signup`: auth forms composed from `features/auth`.
-- `src/app/(store)/orders/page.tsx`: guarded customer account placeholder.
+- `src/app/(store)/orders/page.tsx`: guest order tracking (order number + checkout email). There are no customer auth routes; staff sign in only through `/admin`.
 - `src/app/admin/`: guarded admin shell and overview page.
 - `src/app/api/`: Route Handlers only when truly needed (for example webhooks).
 - `src/app/not-found.tsx` and `src/app/error.tsx`: base error surfaces.
@@ -35,11 +34,11 @@ Each feature owns its components, data access, validation, and configuration:
 - `store/`: client state for the feature (for example cart).
 - `payments/`, `lib/`, `config/`: feature-specific helpers and constants.
 
-Phase 4 filled the `home`, `scroll-hero`, `banners`, `site-content`, `products`, and `categories` feature folders. Remaining empty folders are reserved for later phases.
+Phase 4 filled the `home`, `banners`, `site-content`, `products`, and `categories` feature folders. The old `scroll-hero` storytelling feature was removed; the home hero is now a static `features/home/components/hero/*` composition. Remaining empty folders are reserved for later phases.
 
 ## Shared layers
 
-- `src/components/ui/`: `Button`, `Input`, `LinkButton`, `Container`, `Section`, `Heading`, `Badge`, `Skeleton`, `EmptyState`, `QuantityStepper`, `button-styles.ts`, and dumb inline SVG icons under `icons/`.
+- `src/components/ui/`: `Button`, `Input`, `Select`, `LinkButton`, `Container`, `Section`, `Heading`, `Badge`, `Skeleton`, `EmptyState`, `QuantityStepper`, `button-styles.ts`, and dumb inline SVG icons under `icons/`.
 - `src/components/layout/`: `Header`, `Footer`, `FooterSocialLinks`, `Logo`, `DesktopNav`, `MobileNav`, `CartIndicator`, and `nav-items.ts`.
 - `src/lib/constants.ts`: site metadata, route constants, navigation labels, cache tags, storage buckets, blur placeholder.
 - `src/lib/env.ts`: Zod-validated environment access via `getEnv()`, `getPublicEnv()`, and `getSiteUrl()`.
@@ -48,9 +47,9 @@ Phase 4 filled the `home`, `scroll-hero`, `banners`, `site-content`, `products`,
 - `src/lib/utils/cn.ts`: tiny class-name joiner.
 - `src/lib/supabase/client.ts`: browser client using only publishable env values.
 - `src/lib/supabase/server.ts`: cookie-based server client for Server Components/Actions plus `createPublicClient()` for unauthenticated tagged reads.
-- `src/lib/supabase/proxy-session.ts`: session refresh and admin route check used by `src/proxy.ts`.
+- `src/lib/supabase/proxy-session.ts`: session refresh used by `src/proxy.ts`; it no longer redirects admin routes.
 - `src/lib/supabase/admin.ts`: server-only client using `SUPABASE_SECRET_KEY`.
-- `src/lib/supabase/types.ts`: generated public-schema types; do not edit by hand.
+- `src/lib/supabase/types.ts`: generated public-schema types. Regenerate with `pnpm db:types`; the guest-checkout nullable `orders.user_id` was hand-patched because type generation needs a container runtime here.
 
 ## Import rules
 
@@ -70,19 +69,18 @@ Phase 4 filled the `home`, `scroll-hero`, `banners`, `site-content`, `products`,
 ## Authentication and authorization
 
 - `features/auth/lib/claims.ts` verifies identity with `getClaims()` and returns a narrow DTO.
-- `features/auth/lib/require-user.ts` guards customer account pages; `require-admin.ts` guards every admin layout and page.
-- `src/proxy.ts` refreshes the session on every non-static request and performs the optimistic `/admin` redirect. It never runs database checks.
-- All session-reading components sit behind `<Suspense>` because Cache Components is enabled.
-- The three admin layers are independent: proxy redirect, `requireAdmin()`, and the Phase 2 RLS policies.
+- There are no customer accounts. Storefront checkout is guest-only and `/orders` uses an order-number + email lookup that grants a short-lived `phantom_order_access` cookie.
+- `AdminGuard` renders `AdminLogin` in place when a visitor has no verified admin claim; `adminLoginAction` signs out any non-admin session before rejecting it. `require-admin.ts` still guards admin Server Actions.
+- `src/proxy.ts` refreshes the session on every non-static request and sets `no-store` on admin routes. It performs no redirects and never runs database checks.
+- The admin layers are independent: `AdminGuard`/`AdminLogin`, `requireAdmin()`, and the RLS policies.
 
 ## Phase 4 data and animation flow
 
 - `features/home/queries/get-home-page-data.ts` is the single page data helper. It composes cached reads from `home`, `banners`, `categories`, `products`, and `site-content`.
 - `src/app/(store)/page.tsx` only calls that helper, emits JSON-LD, and maps `home_sections` to `HomeSectionRenderer`.
 - `HomeSectionRenderer` maps each section kind to one file under `features/home/sections/`. Banner variants map to `FullWidthPromo`, `SplitBanner`, or `CategoryStrip`.
-- `ScrollHeroLoader` dynamically imports the `ScrollHero` client component. `ScrollHero` mounts `SmoothScrollProvider`, `HeroHeader`, and the parallax hook; reduced motion disables animation while preserving the same markup.
-- `useHeroParallax` lazy-loads GSAP/ScrollTrigger on mount because the hero is above the fold on the home route. `SmoothScrollProvider` dynamically imports Lenis and uses the same GSAP ticker.
-- Parallax banners lazy-load GSAP/ScrollTrigger only after an `IntersectionObserver` reports the banner near the viewport.
+- `HomeHeroSection` renders the static `HeroBanner` (`hero/HeroArtwork`, `HeroCopy`, `HeroFeatureIcons`) as a Server Component. It uses `min-h-[calc(100svh-var(--header-height))]` so mobile browser chrome does not resize the first viewport. There is no GSAP, ScrollTrigger, or Lenis in the hero.
+- Parallax banners lazy-load GSAP/ScrollTrigger only after an `IntersectionObserver` reports the banner near the viewport. This is the only remaining GSAP usage.
 
 ## Security and data boundaries
 
@@ -119,7 +117,7 @@ pnpm admin:bootstrap <email>
 
 ### Routes
 
-- `src/app/(store)/checkout/page.tsx`: composition-only checkout page with a Suspense boundary around the authenticated form container. Metadata is `noindex`.
+- `src/app/(store)/checkout/page.tsx`: composition-only guest checkout page with a Suspense boundary around the form container. Metadata is `noindex`.
 - `src/app/(store)/orders/[id]/page.tsx`: awaits async `params`, streams `OrderDetail` inside Suspense, and is `noindex`. `orders/loading.tsx` supplies the route-level fallback.
 - `src/app/api/payments/paymob/route.ts`: POST-only webhook skeleton. It verifies the HMAC signature before parsing/validating JSON and returns 401/400 on failure; reconciliation is a TODO.
 
@@ -130,16 +128,15 @@ pnpm admin:bootstrap <email>
 - `features/checkout/lib/`: checkout state/field errors, form-data helpers, piaster-based pricing, and the narrow RPC contract.
 - `features/checkout/actions/`: `placeOrder` mutation and a checkout-only cart summary action; both re-read current catalog data on the server.
 - `features/checkout/payments/`: provider interface, COD implementation, PayMob stub with env-only config, registry, and Web Crypto signature verification.
-- `features/orders/queries/`: cookie-client reads for the current customer's order list and one order with its line items; both validate rows with Zod.
-- `features/orders/schemas/`, `types.ts`, `config/`, `lib/`: typed order shapes, status labels, copy, and date formatting.
-- `features/orders/components/`: real order list, status badge, detail sections, and skeletons. `MyOrders` no longer shows a placeholder.
+- `features/orders/`: guest order lookup (`lookupOrder` + `OrderLookupForm`), the `phantom_order_access` cookie grant/check in `lib/order-access.ts`, service-role reads for one order with its line items, and the detail/tracking components.
+- `features/orders/schemas/`, `types.ts`, `config/`, `lib/`: typed order shapes, status labels, copy, and date formatting. `orderRowSchema.user_id` is nullable for guest orders.
 - `features/checkout/hooks/use-checkout-cart.ts` is the single adapter to the cart store; it also uses `useCartHydrated()` so the empty-cart state is not shown before localStorage restores. Changing cart-store export names should be handled there.
 
 ### Security and data flow
 
-- Checkout validates the user with `requireUser()` and writes through the server-only `createAdminClient()` RPC. The RPC accepts product IDs and quantities only; all prices, names, SKUs, and specs come from `public.products`.
+- Guest checkout validates input with Zod and writes through the server-only `createAdminClient()` RPC with `p_user_id: null`. The RPC accepts product IDs and quantities only; all prices, names, SKUs, and specs come from `public.products`.
 - `place_order` is `security definer`, uses `search_path = ''`, locks product rows `FOR UPDATE`, and is executable only by `service_role`.
-- Customer order reads stay on the cookie-based Supabase client, so the existing owner-or-admin RLS policies apply.
+- Guest order reads use the service-role client only after a lookup-cookie or admin-claim check. RLS still denies anonymous order reads; `/orders/[id]` and `retryOrderPayment` both call `canAccessOrder()` first.
 - `revalidateTag(CACHE_TAGS.products, "max")` refreshes catalog caches after a purchase; `updateTag(CACHE_TAGS.orders)` gives immediate order visibility.
 - `SUPABASE_SECRET_KEY` and PayMob secrets are read only in server code; no secret or hardcoded API key reaches a Client Component.
 

@@ -32,12 +32,12 @@ export function QuantityStepper({
       <Button
         variant="ghost"
         size={size}
-        className={cn("px-0", isCompact ? "size-9" : "size-11")}
+        className={cn("px-0!", isCompact ? "size-11" : "size-12")}
         disabled={value <= min}
         aria-label={decreaseLabel}
         onClick={() => onChange(value - 1)}
       >
-        <MinusIcon className={isCompact ? "size-5" : "size-6"} />
+        <MinusIcon className={isCompact ? "size-6" : "size-7"} />
       </Button>
       <span
         aria-live="polite"
@@ -51,12 +51,12 @@ export function QuantityStepper({
       <Button
         variant="ghost"
         size={size}
-        className={cn("px-0", isCompact ? "size-9" : "size-11")}
+        className={cn("px-0!", isCompact ? "size-11" : "size-12")}
         disabled={value >= max}
         aria-label={increaseLabel}
         onClick={() => onChange(value + 1)}
       >
-        <PlusIcon className={isCompact ? "size-5" : "size-6"} />
+        <PlusIcon className={isCompact ? "size-6" : "size-7"} />
       </Button>
     </div>
   );

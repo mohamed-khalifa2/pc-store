@@ -3,11 +3,9 @@ import type { AuthError } from "@supabase/supabase-js";
 export const AUTH_MESSAGES = {
   invalidCredentials: "That email and password don't match. Please try again.",
   emailNotConfirmed: "Please confirm your email address before signing in.",
-  accountExists: "An account with that email already exists. Try signing in instead.",
   rateLimited: "Too many attempts. Please wait a moment and try again.",
-  checkEmail: "Check your inbox to confirm your email address, then sign in.",
+  notAdmin: "This account does not have administrator access.",
   checkFields: "Please fix the highlighted fields and try again.",
-  oauthFailed: "We could not open Google sign-in. Please try again or use your email.",
   generic: "Something went wrong. Please try again.",
 } as const;
 
@@ -27,11 +25,6 @@ const MESSAGE_RULES: readonly MessageRule[] = [
     codes: ["email_not_confirmed"],
     fragments: ["email not confirmed"],
     message: AUTH_MESSAGES.emailNotConfirmed,
-  },
-  {
-    codes: ["user_already_exists", "identity_already_exists"],
-    fragments: ["already registered", "already exists"],
-    message: AUTH_MESSAGES.accountExists,
   },
   {
     codes: ["over_request_rate_limit", "rate_limit_exceeded"],

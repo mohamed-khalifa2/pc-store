@@ -1,8 +1,7 @@
 import { resolveAssetUrl } from "@/lib/format/asset-url";
 import { STORAGE_BUCKETS } from "@/lib/constants";
 
-import { ScrollHeroLoader } from "@/features/home/components/ScrollHeroLoader";
-import { getHeroSteps } from "@/features/scroll-hero/lib/hero-steps-from-content";
+import { HeroBanner } from "@/features/home/components/hero/HeroBanner";
 import { HOME_LAYOUT } from "@/features/home/config/layout";
 import { SITE_CONTENT_KEYS } from "@/features/site-content/config/keys";
 import { getSiteText } from "@/features/site-content/lib/get-site-text";
@@ -20,12 +19,11 @@ export function HomeHeroSection({ content }: HomeHeroSectionProps) {
   const imageSrc = imagePath ? resolveAssetUrl(imagePath, STORAGE_BUCKETS.siteAssets, "") : "";
 
   return (
-    <ScrollHeroLoader
+    <HeroBanner
       title={title}
       subtitle={subtitle}
       imageSrc={imageSrc || undefined}
       imageAlt={imageAlt || undefined}
-      steps={getHeroSteps(content)}
     />
   );
 }

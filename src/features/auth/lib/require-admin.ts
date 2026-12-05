@@ -9,7 +9,7 @@ export async function requireAdmin(): Promise<VerifiedClaims> {
   const claims = await getVerifiedClaims();
 
   if (!claims || claims.appMetadataRole !== ADMIN_ROLE) {
-    redirect(ROUTES.login);
+    redirect(ROUTES.admin);
   }
 
   return claims;

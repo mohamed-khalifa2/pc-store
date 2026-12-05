@@ -2,16 +2,16 @@
 
 import { z } from "zod";
 
-import { requireUser } from "@/features/auth/lib/require-user";
 import { PAYMENT_COPY } from "@/features/checkout/config/payment-copy";
 import { SHIPPING_KEYS } from "@/features/checkout/config/shipping-keys";
 import { saveOrderPayment } from "@/features/checkout/lib/order-payment";
 import { canRetryCardPayment } from "@/features/checkout/lib/retry-eligible";
 import { getPaymentProvider } from "@/features/checkout/payments";
 import { ORDER_COPY } from "@/features/orders/config/copy";
+import { canAccessOrder } from "@/features/orders/lib/order-access";
 import { shippingAddressSchema } from "@/features/orders/schemas/order";
 import { PAYMENT_PROVIDERS, PAYMENT_STATUS } from "@/lib/constants";
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export type RetryPaymentResult = { ok: true; paymentUrl: string } | { ok: false; message: string };
 
@@ -21,10 +21,12 @@ export async function retryOrderPayment(rawOrderId: string): Promise<RetryPaymen
     return { ok: false, message: ORDER_COPY.detailNotFound };
   }
 
-  await requireUser();
+  if (!(await canAccessOrder(orderId.data))) {
+    return { ok: false, message: ORDER_COPY.detailNotFound };
+  }
 
-  const supabase = await createClient();
-  const { data: order, error } = await supabase
+  const admin = createAdminClient();
+  const { data: order, error } = await admin
     .from("orders")
     .select(
       "id, order_number, total_egp, status, payment_provider, payment_status, shipping_address, customer_email",

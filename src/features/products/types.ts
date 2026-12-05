@@ -40,6 +40,7 @@ export type CheckoutProductData = {
   priceEgp: number;
   stock: number;
   specs: Json;
+  imageUrl: string;
 };
 
 export type ProductListResult = {

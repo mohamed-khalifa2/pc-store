@@ -8,8 +8,6 @@ export const DEFAULT_SITE_URL = "http://localhost:3000";
 export const ADMIN_ROLE = "admin";
 export const ADMIN_PATH_PREFIX = "/admin";
 
-export const NEXT_PARAM = "next";
-
 export const CACHE_TAGS = {
   products: "products",
   categories: "categories",
@@ -25,7 +23,7 @@ export const STORAGE_BUCKETS = {
 } as const;
 
 export const BLUR_PLACEHOLDER =
-  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PHJlY3Qgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiBmaWxsPSIjMGEwYTBhIi8+PGNpcmNsZSBjeD0iOCIgY3k9IjgiIHI9IjMiIGZpbGw9IiNiOGZmMmUiLz48L3N2Zz4=";
+  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiI+PHJlY3Qgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiBmaWxsPSIjMGEwYTBhIi8+PGNpcmNsZSBjeD0iOCIgY3k9IjgiIHI9IjciIGZpbGw9IiMxNTE1MTUiLz48L3N2Zz4=";
 
 export const ROUTES = {
   home: "/",
@@ -42,12 +40,6 @@ export const ROUTES = {
   about: "/about",
   terms: "/terms",
   refundPolicy: "/refund-policy",
-  login: "/login",
-  signup: "/signup",
-  authCallback: "/auth/callback",
-  account: "/account",
-  accountProfile: "/account/profile",
-  accountOrders: "/account/orders",
   admin: "/admin",
 } as const;
 
@@ -61,8 +53,6 @@ export const NAV_LABELS = {
   cart: "Cart",
   cartItem: "item",
   cartItems: "items",
-  login: "Log in",
-  register: "Create account",
 } as const;
 
 export const FOOTER_LABELS = {
@@ -135,6 +125,7 @@ export const ORDER_STATUS_LABELS = {
 export const CHECKOUT_FIELDS = {
   fullName: "fullName",
   phone: "phone",
+  email: "email",
   governorate: "governorate",
   city: "city",
   address: "address",

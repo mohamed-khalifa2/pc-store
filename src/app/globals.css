@@ -30,21 +30,8 @@
   --duration-slow: 700ms;
   --animate-marquee: marquee 28s linear infinite;
   --animate-hero-float: hero-float 7s ease-in-out infinite;
-  --animate-hero-glow: hero-glow 11s ease-in-out infinite;
   --animate-fade-in: fade-in var(--duration-normal) var(--ease-out-expo) both;
   --animate-drawer-in: drawer-in var(--duration-normal) var(--ease-out-expo) both;
-  --animate-account-item: account-item 320ms var(--ease-out-expo) both;
-
-  @keyframes account-item {
-    from {
-      opacity: 0;
-      transform: translateY(-6px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
 
   @keyframes marquee {
     to {
@@ -79,18 +66,6 @@
     }
     50% {
       transform: translate3d(0, -14px, 0) rotate(0.6deg);
-    }
-  }
-
-  @keyframes hero-glow {
-    0%,
-    100% {
-      transform: translate3d(0, 0, 0) scale(1);
-      opacity: 0.65;
-    }
-    50% {
-      transform: translate3d(3%, -4%, 0) scale(1.12);
-      opacity: 1;
     }
   }
 }

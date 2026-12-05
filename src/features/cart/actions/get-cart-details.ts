@@ -2,9 +2,7 @@
 
 import { cartItemsSchema, type CartItem } from "@/features/cart/schemas/cart";
 import { cartDetailLinesSchema, type CartDetailLine } from "@/features/cart/schemas/cart-details";
-import { DEFAULT_PRODUCT_IMAGE } from "@/features/products/config/defaults";
-import { getProductsByIds } from "@/features/products/queries/get-products-by-ids";
-import type { CheckoutProductData } from "@/features/products/types";
+import { getCartProductsByIds } from "@/features/cart/queries/get-cart-products-by-ids";
 
 export async function getCartDetails(items: CartItem[]): Promise<CartDetailLine[]> {
   const parsed = cartItemsSchema.safeParse(items);
@@ -13,10 +11,8 @@ export async function getCartDetails(items: CartItem[]): Promise<CartDetailLine[
   }
 
   const safeItems = uniqueCartItems(parsed.data);
-  const products = await getProductsByIds(safeItems.map((item) => item.productId)).catch(() => []);
-  const productsById = new Map<string, CheckoutProductData>(
-    products.map((product) => [product.id, product] as const),
-  );
+  const products = await getCartProductsByIds(safeItems.map((item) => item.productId));
+  const productsById = new Map(products.map((product) => [product.id, product] as const));
 
   const lines = safeItems.flatMap<CartDetailLine>((item) => {
     const product = productsById.get(item.productId);
@@ -26,7 +22,7 @@ export async function getCartDetails(items: CartItem[]): Promise<CartDetailLine[
       {
         id: product.id,
         name: product.name,
-        imageUrl: DEFAULT_PRODUCT_IMAGE,
+        imageUrl: product.imageUrl,
         priceEgp: product.priceEgp,
         stock: product.stock,
         quantity: item.quantity,

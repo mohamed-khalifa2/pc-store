@@ -1,24 +1,9 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-import { ADMIN_PATH_PREFIX, ADMIN_ROLE, NEXT_PARAM, ROUTES } from "@/lib/constants";
+import { ADMIN_PATH_PREFIX } from "@/lib/constants";
 import { getEnv } from "@/lib/env";
 import type { Database } from "@/lib/supabase/types";
-
-const SECURITY_HEADERS = ["cache-control", "pragma", "expires"] as const;
-
-function copyResponseState(source: NextResponse, target: NextResponse): void {
-  for (const cookie of source.cookies.getAll()) {
-    target.cookies.set(cookie);
-  }
-
-  for (const key of SECURITY_HEADERS) {
-    const value = source.headers.get(key);
-    if (value) {
-      target.headers.set(key, value);
-    }
-  }
-}
 
 function isAdminRoute(pathname: string): boolean {
   return pathname === ADMIN_PATH_PREFIX || pathname.startsWith(`${ADMIN_PATH_PREFIX}/`);
@@ -61,25 +46,13 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
     },
   );
 
-  const { data } = await supabase.auth.getClaims();
-  const role = data?.claims.app_metadata?.role;
-  const isAdmin = typeof role === "string" && role === ADMIN_ROLE;
+  // Refreshes the staff session cookie. Authorization is enforced by the
+  // admin layout guard, server actions, and RLS, not by a proxy redirect.
+  await supabase.auth.getClaims();
 
-  if (isAdminRoute(request.nextUrl.pathname) && !isAdmin) {
-    const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = ROUTES.login;
-    redirectUrl.searchParams.set(
-      NEXT_PARAM,
-      `${request.nextUrl.pathname}${request.nextUrl.search}`,
-    );
-
-    const redirectResponse = NextResponse.redirect(redirectUrl);
-    copyResponseState(supabaseResponse, redirectResponse);
-    applyNoStoreHeaders(redirectResponse);
-    return redirectResponse;
+  if (isAdminRoute(request.nextUrl.pathname)) {
+    applyNoStoreHeaders(supabaseResponse);
   }
-
-  if (isAdminRoute(request.nextUrl.pathname)) applyNoStoreHeaders(supabaseResponse);
 
   return supabaseResponse;
 }

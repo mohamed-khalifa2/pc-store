@@ -8,7 +8,7 @@ import type { Json } from "@/lib/supabase/types";
 export const PLACE_ORDER_RPC = "place_order" as const;
 
 export type PlaceOrderRpcInput = {
-  p_user_id: string;
+  p_user_id: string | null;
   p_items: Json;
   p_shipping_address: Json;
   p_customer_email: string | null;

@@ -6,10 +6,11 @@ import { CHECKOUT_FIELDS, PAYMENT_PROVIDERS } from "@/lib/constants";
 
 type PaymentOptionsProps = {
   error?: string;
+  selected?: string;
   paymobAvailable: boolean;
 };
 
-export function PaymentOptions({ error, paymobAvailable }: PaymentOptionsProps) {
+export function PaymentOptions({ error, selected, paymobAvailable }: PaymentOptionsProps) {
   return (
     <fieldset className="border-surface-800 bg-surface-900/40 rounded-card border p-6 sm:p-8">
       <legend className="text-accent px-2 text-xs font-black tracking-[0.35em] uppercase">
@@ -35,7 +36,7 @@ export function PaymentOptions({ error, paymobAvailable }: PaymentOptionsProps) 
                 type="radio"
                 name={CHECKOUT_FIELDS.paymentProvider}
                 value={option.id}
-                defaultChecked={index === 0}
+                defaultChecked={selected ? option.id === selected : index === 0}
                 disabled={!available}
                 className="accent-accent mt-1"
               />

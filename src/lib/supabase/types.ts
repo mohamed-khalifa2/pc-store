@@ -287,7 +287,7 @@ export type Database = {
           status: string;
           total_egp: number;
           updated_at: string;
-          user_id: string;
+          user_id: string | null;
         };
         ComputedFields: never;
         Insert: {
@@ -308,7 +308,7 @@ export type Database = {
           status?: string;
           total_egp: number;
           updated_at?: string;
-          user_id: string;
+          user_id?: string | null;
         };
         Update: {
           billing_address?: Json | null;
@@ -328,7 +328,7 @@ export type Database = {
           status?: string;
           total_egp?: number;
           updated_at?: string;
-          user_id?: string;
+          user_id?: string | null;
         };
         Relationships: [];
       };

@@ -1,10 +1,7 @@
 import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/constants";
 
-import { HERO_STEPS } from "@/features/scroll-hero/config/steps";
 import { SITE_CONTENT_KEYS } from "@/features/site-content/config/keys";
 import type { SiteContent } from "@/features/site-content/types";
-
-const [power, precision, delivery] = HERO_STEPS;
 
 export const DEFAULT_SITE_CONTENT: SiteContent = {
   [SITE_CONTENT_KEYS.name]: SITE_NAME,
@@ -20,22 +17,10 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   [SITE_CONTENT_KEYS.socialFacebook]: "https://facebook.com",
   [SITE_CONTENT_KEYS.socialInstagram]: "https://instagram.com",
   [SITE_CONTENT_KEYS.socialX]: "https://x.com",
-  [SITE_CONTENT_KEYS.heroTitle]: power ? `${power.title} ${power.accent}` : "Built for power",
-  [SITE_CONTENT_KEYS.heroSubtitle]: power?.body ?? "",
+  [SITE_CONTENT_KEYS.heroTitle]: "Built for power",
+  [SITE_CONTENT_KEYS.heroSubtitle]:
+    "Every case, board, and cooler is picked to hold serious performance.",
   [SITE_CONTENT_KEYS.heroImage]: "",
   [SITE_CONTENT_KEYS.heroImageAlt]: "",
   [SITE_CONTENT_KEYS.bundlesDefinitions]: "[]",
-  [SITE_CONTENT_KEYS.step1Eyebrow]: power?.eyebrow ?? "",
-  [SITE_CONTENT_KEYS.step1Title]: power?.title ?? "",
-  [SITE_CONTENT_KEYS.step1Accent]: power?.accent ?? "",
-  [SITE_CONTENT_KEYS.step1Body]: power?.body ?? "",
-  [SITE_CONTENT_KEYS.step2Eyebrow]: precision?.eyebrow ?? "",
-  [SITE_CONTENT_KEYS.step2Title]: precision?.title ?? "",
-  [SITE_CONTENT_KEYS.step2Accent]: precision?.accent ?? "",
-  [SITE_CONTENT_KEYS.step2Body]: precision?.body ?? "",
-  [SITE_CONTENT_KEYS.step3Eyebrow]: delivery?.eyebrow ?? "",
-  [SITE_CONTENT_KEYS.step3Title]: delivery?.title ?? "",
-  [SITE_CONTENT_KEYS.step3Accent]: delivery?.accent ?? "",
-  [SITE_CONTENT_KEYS.step3Body]: delivery?.body ?? "",
-  [SITE_CONTENT_KEYS.step3Cta]: delivery?.ctaLabel ?? "Shop components",
 };

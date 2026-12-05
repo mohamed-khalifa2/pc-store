@@ -17,19 +17,6 @@ export const SITE_CONTENT_KEYS = {
   heroImage: "home.hero.image",
   heroImageAlt: "home.hero.image_alt",
   bundlesDefinitions: "bundles.definitions",
-  step1Eyebrow: "scroll.step.1.eyebrow",
-  step1Title: "scroll.step.1.title",
-  step1Accent: "scroll.step.1.accent",
-  step1Body: "scroll.step.1.body",
-  step2Eyebrow: "scroll.step.2.eyebrow",
-  step2Title: "scroll.step.2.title",
-  step2Accent: "scroll.step.2.accent",
-  step2Body: "scroll.step.2.body",
-  step3Eyebrow: "scroll.step.3.eyebrow",
-  step3Title: "scroll.step.3.title",
-  step3Accent: "scroll.step.3.accent",
-  step3Body: "scroll.step.3.body",
-  step3Cta: "scroll.step.3.cta",
 } as const;
 
 export type SiteContentKey = (typeof SITE_CONTENT_KEYS)[keyof typeof SITE_CONTENT_KEYS];

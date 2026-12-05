@@ -2,10 +2,13 @@
 
 import { startTransition, useEffect, useMemo, useState } from "react";
 
-import { getCartDetails } from "@/features/cart/actions/get-cart-details";
-import { parseCartItemsJson } from "@/features/cart/schemas/cart";
+import {
+  areCartDetailsCached,
+  getCachedCartDetailLines,
+  loadMissingCartDetails,
+} from "@/features/cart/lib/cart-details-cache";
+import { parseCartItemsJson, type CartItem } from "@/features/cart/schemas/cart";
 import type { CartDetailLine } from "@/features/cart/schemas/cart-details";
-import type { CartItem } from "@/features/cart/schemas/cart";
 
 type CartDetailsStatus = "loading" | "ready" | "error";
 
@@ -14,39 +17,53 @@ type CartDetailsState = {
   lines: CartDetailLine[];
 };
 
-type CartDetailsCache = CartDetailsState & {
-  key: string;
-  status: Exclude<CartDetailsStatus, "loading">;
+type CartDetailsRequest = {
+  productIdsKey: string;
+  status: CartDetailsStatus;
 };
 
-const EMPTY_CACHE: CartDetailsCache = { key: "", lines: [], status: "ready" };
+function productIdsKey(items: CartItem[]): string {
+  return items
+    .map((item) => item.productId)
+    .sort()
+    .join("|");
+}
 
 export function useCartDetails(items: CartItem[]): CartDetailsState {
   const key = JSON.stringify(items);
   const safeItems = useMemo(() => parseCartItemsJson(key), [key]);
-  const [cache, setCache] = useState<CartDetailsCache>(EMPTY_CACHE);
+  const idsKey = productIdsKey(safeItems);
+  const [request, setRequest] = useState<CartDetailsRequest>({
+    productIdsKey: "",
+    status: "ready",
+  });
 
   useEffect(() => {
-    if (safeItems.length === 0) return;
+    if (safeItems.length === 0 || areCartDetailsCached(safeItems)) return;
 
     let active = true;
     startTransition(() => {
-      void getCartDetails(safeItems)
-        .then((lines) => {
-          if (active) setCache({ key, lines, status: "ready" });
+      void loadMissingCartDetails(safeItems)
+        .then(() => {
+          if (active) setRequest({ productIdsKey: idsKey, status: "ready" });
         })
         .catch(() => {
-          if (active) setCache({ key, lines: [], status: "error" });
+          if (active) setRequest({ productIdsKey: idsKey, status: "error" });
         });
     });
 
     return () => {
       active = false;
     };
-  }, [key, safeItems]);
+  }, [idsKey, safeItems]);
+
+  const lines = useMemo(() => getCachedCartDetailLines(safeItems), [safeItems]);
 
   if (safeItems.length === 0) return { status: "ready", lines: [] };
-  if (cache.key !== key) return { status: "loading", lines: [] };
+  if (areCartDetailsCached(safeItems)) return { status: "ready", lines };
+  if (request.productIdsKey === idsKey && request.status === "error") {
+    return { status: "error", lines: [] };
+  }
 
-  return cache;
+  return { status: "loading", lines: [] };
 }

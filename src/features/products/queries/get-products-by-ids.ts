@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { createPublicClient } from "@/lib/supabase/server";
 
+import { firstImageUrl, loadProductImages } from "@/features/products/queries/load-product-images";
 import { checkoutCatalogRowSchema } from "@/features/products/schemas/checkout";
 import type { CheckoutProductData } from "@/features/products/types";
 
@@ -27,6 +28,11 @@ export async function getProductsByIds(ids: string[]): Promise<CheckoutProductDa
     const parsed = z.array(checkoutCatalogRowSchema).safeParse(data ?? []);
     if (!parsed.success) return [];
 
+    const images = await loadProductImages(
+      client,
+      parsed.data.map((row) => row.id),
+    );
+
     return parsed.data.map((row) => ({
       id: row.id,
       name: row.name,
@@ -34,6 +40,7 @@ export async function getProductsByIds(ids: string[]): Promise<CheckoutProductDa
       priceEgp: row.price_egp,
       stock: row.stock,
       specs: row.specs,
+      imageUrl: firstImageUrl(images, row.id),
     }));
   } catch {
     return [];
